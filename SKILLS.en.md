@@ -2,7 +2,7 @@
 
 [← Back to README](README.en.md) · [中文](SKILLS.md)
 
-`skills/` currently contains the following 26 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
+`skills/` currently contains the following 28 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
 
 **Contents**:
 
@@ -69,6 +69,8 @@
 | [`aminer-exp-extraction`](skills/aminer-exp-extraction/SKILL.md) | Extract experiment methods, datasets, metrics, and key results from paper Markdown as JSON | "extract methods / datasets / metrics from this paper's Markdown" | Requires `BIGMODEL_API_KEY`; no AMiner token | Stable |
 | [`scientific-taxonomy`](skills/scientific-taxonomy/SKILL.md) | Organize a batch of papers into a clear hierarchical taxonomy (Markdown) from titles and abstracts | "organize these papers into a coherent taxonomy" | Optional; only when AMiner fills missing metadata | Stable |
 | [`paper-source-trace`](skills/paper-source-trace/SKILL.md) | Trace a paper's claims to their citation sources, explain citation intent, and generate citation maps | "trace key claims to their sources" | Optional; only for AMiner enrichment | Stable |
+| [`paper-reference-extraction`](skills/paper-reference-extraction/SKILL.md) | Turn a paper's reference list into text-grounded structured records (title, authors, year, venue, DOI / arXiv), locate every in-text citation, flag uncited and duplicate entries, and export JSON / BibTeX / Markdown | "extract the references of this paper", "convert the bibliography to BibTeX" | Not required; runs locally | Beta |
+| [`paper-insight-classification`](skills/paper-insight-classification/SKILL.md) | Evaluate how much a paper adds beyond its cited references (InsightEval): classify sentences as context / citation / opinion, score opinion sentences on depth / breadth / height, and build a paper-level insight report | "evaluate the insight of this paper", "extract and classify the opinion sentences" | Not required; optional evidence lookup uses free scholarly APIs (network) | Beta |
 
 **Example prompts**:
 
@@ -76,6 +78,8 @@
 - Extract experiments from Markdown (`aminer-exp-extraction`): Read this paper's Markdown file and extract the experiment methods, datasets, metrics, and key results as one JSON file.
 - Organize a paper collection (`scientific-taxonomy`): Group these paper titles and abstracts into a coherent hierarchical taxonomy and save it as taxonomy.md.
 - Trace a paper's sources (`paper-source-trace`): Analyze this PDF. Trace each key claim to its citation context and source, explain the citation intent, and generate the Markdown, JSON, SVG, and HTML outputs.
+- Structure a reference list (`paper-reference-extraction`): Extract all references of this paper as structured records, flag uncited and duplicate entries, and export a BibTeX file.
+- Evaluate a paper's insight (`paper-insight-classification`): Classify the sentences of this survey, score its opinion sentences against the references they cite on depth, breadth and height, and give me an insight report.
 
 ## Research reports
 
@@ -130,6 +134,8 @@
 | A conservative reference audit where "unresolved" is not "fabricated" | `structured-reference-audit` | `pdf-citation-verifier` |
 | Whether a citation faithfully represents the cited source | `citation-faithfulness` | `pdf-citation-verifier` |
 | Tracing claims to sources and citation intent, with a citation map | `paper-source-trace` | `citation-faithfulness` |
+| Turn a reference list into structured data or BibTeX, without judging whether entries exist | `paper-reference-extraction` | `pdf-citation-verifier` (it judges whether references exist) |
+| How much a paper adds beyond its cited references (insight gain) | `paper-insight-classification` | `citation-faithfulness` (it checks whether a citation is supported by its source) |
 | Audit potentially missing direct experimental baselines | `baseline-finder` | `aminer-deep-search` (it gathers candidate papers; it does not assess baseline coverage) |
 | Audit potentially missing related work in a specific manuscript | `related-work-audit` | `aminer-deep-search` (it gathers papers; it does not compare them with the manuscript bibliography) |
 | Convert a PDF to full-text Markdown | `aminer-pdf-ocr` | `aminer-exp-extraction` (only when the input is already Markdown) |
