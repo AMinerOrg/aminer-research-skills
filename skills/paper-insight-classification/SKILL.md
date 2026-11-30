@@ -1,11 +1,13 @@
 ---
 name: paper-insight-classification
-version: 0.1.0
+name_zh: 论文洞察（Insight）分类
+version: 0.2.0
 author: Community contribution
 description: >
   [Activation] Use this skill when the user gives a paper (PDF / Word / text) and asks how insightful it is relative to the literature it cites — e.g. "evaluate the insight of this paper", "how much does this paper add beyond its references", "extract and classify the opinion sentences", "compare the depth of human-written and AI-generated surveys", "评估论文的 insight / 洞察 / 见解", "抽取观点句并分类", or mentions InsightEval.
   [Capability] Implements the InsightEval method (SIGIR'26 demo). Scripts parse the paper into sentences with sections and citation markers and build labeling batches; the agent classifies every sentence as context / citation / opinion, then scores each opinion sentence against evidence from the references it cites on Depth / Breadth / Height (1-5) and types each section as descriptive / comparative / analytical. A final script produces a paper-level insight report (JSON / Markdown / CSV) with composite scores, low / medium / high levels, distributions, top and bottom sentences and caveats. Optional evidence lookup uses free scholarly APIs; no API key required.
   [Routing] Do NOT use this skill to check whether citations are faithful to their sources (`citation-faithfulness`), whether references exist (`pdf-citation-verifier`, `structured-reference-audit`), or to extract the reference list itself (`paper-reference-extraction`, whose `references.json` is the recommended input here). It judges the text relative to its cited references; it does not judge whether the experiments or conclusions are correct.
+homepage: https://github.com/AMinerOrg/aminer-research-skills/tree/main/skills/paper-insight-classification
 metadata:
   {
     "openclaw":
@@ -30,11 +32,16 @@ Insight is not novelty: it is the **gain in understanding a paper provides over 
 
 Scripts do the parsing, batching, evidence lookup and aggregation. **You** do the classification and scoring, which need judgment. Read [references/rubric.md](references/rubric.md) before labeling: it has the definitions, edge cases, scoring anchors and worked examples.
 
-## Requirements
+## Environment check
 
-- Python ≥ 3.10 and `pip install -r requirements.txt` (PyMuPDF).
-- Input: `.pdf`, `.docx`, `.txt`, `.md`. Scanned PDFs need OCR first (e.g. `aminer-pdf-ocr`).
-- Network only for the optional evidence lookup (`fetch_evidence.py`).
+No API key is needed. Check the one dependency before running anything (script paths are relative to this skill directory):
+
+```bash
+python3 -c "import pymupdf; print('PyMuPDF', pymupdf.__version__)" || python3 -m pip install -r requirements.txt
+```
+
+- Python ≥ 3.10. Input: `.pdf`, `.docx`, `.txt`, `.md`. Scanned PDFs need OCR first (e.g. `aminer-pdf-ocr`).
+- Network only for the optional evidence lookup (`fetch_evidence.py`: arXiv, OpenAlex, Semantic Scholar; all free). Optional variables: `SCHOLAR_MAILTO` (OpenAlex polite pool), `SEMANTIC_SCHOLAR_API_KEY` (higher Semantic Scholar rate limit); check them with `[ -z "${SCHOLAR_MAILTO+x}" ] && echo "SCHOLAR_MAILTO missing" || echo "SCHOLAR_MAILTO exists"`.
 
 ## Workflow
 
@@ -47,10 +54,12 @@ Run `paper-reference-extraction` to produce `<work>/out/references.json`. With i
 ### 1. Parse and batch
 
 ```bash
-python scripts/prepare_sentences.py <paper.pdf> --references <work>/out/references.json -o <work>/sentences.json
+python3 scripts/prepare_sentences.py <paper.pdf> --references <work>/out/references.json -o <work>/sentences.json
 ```
 
-Writes `sentences.json` and `<work>/stage1/batch_NNN.txt` (40 sentences each, in reading order). Read the summary: sentence count, citing sentences, rule-prior distribution, warnings. Zero sentences usually means a scanned PDF — say so.
+Writes `sentences.json` and `<work>/stage1/batch_NNN.txt` (40 sentences each, in reading order). Read the summary: sentence count, citing sentences, rule-prior distribution, skipped back matter, warnings. Zero sentences usually means a scanned PDF — say so.
+
+Back matter after the reference list (appendix prompts, examples, trajectories, extra results, checklists) is skipped, except sections titled like related work / background / discussion / limitations / future work / broader impact, which carry the paper's argument. Add `--include-appendix` only when the user wants the whole appendix analyzed.
 
 ### 2. Stage 1 — sentence types (you)
 
@@ -65,7 +74,7 @@ Ids inside `range` that are not listed are `context`; `range` declares which sen
 ### 3. (Optional, online) Fetch the cited abstracts
 
 ```bash
-python scripts/fetch_evidence.py <work>/sentences.json --stage1 <work>/labels -o <work>/evidence.json
+python3 scripts/fetch_evidence.py <work>/sentences.json --stage1 <work>/labels -o <work>/evidence.json
 ```
 
 Looks up only the references used by opinion sentences (arXiv id → OpenAlex → Semantic Scholar). A record is accepted only when its title matches (similarity ≥ 0.9) and the year / first author do not contradict it; otherwise `matched=false`. The nearest other paper is never substituted. Without network access, or if you hold the cited papers' full text, write `evidence.json` yourself in the format of [references/output-schema.md](references/output-schema.md) (`passages` are supported). Skipping this step is allowed, but confidence will be lower and the report says so.
@@ -73,7 +82,7 @@ Looks up only the references used by opinion sentences (arXiv id → OpenAlex �
 ### 4. Build the scoring batches
 
 ```bash
-python scripts/prepare_scoring.py <work>/sentences.json --stage1 <work>/labels --evidence <work>/evidence.json
+python3 scripts/prepare_scoring.py <work>/sentences.json --stage1 <work>/labels --evidence <work>/evidence.json
 ```
 
 Writes `<work>/stage2/batch_NNN.txt` (8 opinion sentences each, with the previous sentence and evidence excerpts), `stage2/plan.json` and `<work>/sections.txt`. For papers with many opinion sentences (> 60) add `--max-opinions 60` to sample evenly, and state in your final report that scoring was sampled.
@@ -102,7 +111,7 @@ Keys are section `idx` values. Only listed sections (with citations, ≥ 3 sente
 ### 7. Aggregate, add an overall assessment, re-run
 
 ```bash
-python scripts/aggregate_insight.py <work>/sentences.json --stage1 <work>/labels --scores <work>/scores \
+python3 scripts/aggregate_insight.py <work>/sentences.json --stage1 <work>/labels --scores <work>/scores \
   --sections <work>/labels/sections.json --summary <work>/summary.md --outdir <work>/out
 ```
 
@@ -110,12 +119,34 @@ On the first run `summary.md` does not exist yet and the report shows a placehol
 
 ### 8. Report to the user
 
-Give: paper title, sentence-type distribution, number of scored opinion sentences (and whether sampled), composite score and level, the three dimension means and the profile, section type / level distributions, the 2–3 highest and lowest opinion sentences with rationales, **every caveat** (evidence coverage, share of `confidence=low`, default thresholds), and the output paths. Frame it as "insight signal relative to the cited references", not a verdict on the paper.
+Give: paper title, sentence-type distribution, number of scored opinion sentences (and whether sampled), composite score and level, the three dimension means and the profile, section type / level distributions, the 2–3 highest and lowest opinion sentences with rationales, **every caveat** (evidence coverage, share of `confidence=low`, default thresholds), and the output paths. Frame it as "insight signal relative to the cited references", not a verdict on the paper. If the user asked for other file names or formats, convert the files in `<work>/out` rather than re-scoring.
+
+## Run constraints
+
+- Label every stage-1 batch and score every stage-2 batch; the report flags uncovered sentences, and paper-level numbers from a partial run are not comparable.
+- Score each opinion only against the evidence shown (and, with no evidence, against common knowledge of the field with `confidence: low`). Never invent the content of a cited paper.
+- Keep the rubric's discipline: reward added content, not tone; Depth ≤ 2 for anything the evidence already says; no 5 without evidence; name the `R#` in every rationale.
+- Report sampling (`--max-opinions`), evidence coverage and the default thresholds with the numbers. The scores are an LLM's relative judgments, not a verdict on the paper.
 
 ## Conventions
 
 - Composite = weighted mean of the three scores (equal weights by default, kept on the 1–5 scale). Levels: `< 2.5` low, `< 3.5` medium, otherwise high. The paper reports level shares but publishes no thresholds, so these are this skill's defaults — say so when you report.
 - For orientation, the paper's Table 1 (survey papers, Qwen3-32B) has means around Depth 2.9–3.0, Breadth 2.5, Height 2.8–3.0.
+
+## File Map
+
+| File | Role |
+| --- | --- |
+| `scripts/prepare_sentences.py` | Step 1: paper → `sentences.json` (sections, citations, rule prior) + stage-1 batches |
+| `scripts/fetch_evidence.py` | Step 3 (optional, online): abstracts of the references cited by opinion sentences |
+| `scripts/prepare_scoring.py` | Step 4: stage-2 scoring batches with evidence, `plan.json`, section digest |
+| `scripts/aggregate_insight.py` | Step 7: paper-level report (JSON / Markdown / CSV) |
+| `scripts/insight_lib.py` | Label-file readers and scoring formulas shared by the scripts |
+| `scripts/_common.py` | UTF-8 console output and JSON IO |
+| `scripts/pdfparse/` | Vendored parser (same as in `paper-reference-extraction`): sections, paragraphs, back matter, citation linking |
+| `references/rubric.md` | Definitions, edge cases, scoring anchors and worked examples |
+| `references/output-schema.md` | Formats of the label files and the generated files |
+| `tests/` | Offline tests (`python3 -m pytest tests -q`) |
 
 ## Related skills
 
@@ -127,5 +158,5 @@ Give: paper title, sentence-type distribution, number of scored opinion sentence
 Scripts need only the standard library plus PyMuPDF (through the vendored parser in `scripts/pdfparse/`).
 
 ```bash
-python -m pytest tests -q
+python3 -m pytest tests -q
 ```

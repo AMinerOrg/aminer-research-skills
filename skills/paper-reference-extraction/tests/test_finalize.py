@@ -195,3 +195,142 @@ def test_end_to_end_pdf(tmp_path):
     data = fr.load_json(raw)
     assert data["stats"]["references"] == 2
     assert data["references"][1]["raw"].startswith("John Smith")
+
+
+# ----------------------------------------------------------------------------- parser regressions (arXiv evaluation)
+from pdfparse.models import Paragraph, Reference  # noqa: E402
+from pdfparse.references import (  # noqa: E402
+    YEAR_RE, _split_bracket, extract_citations, quick_fields, split_references_from_text,
+)
+from pdfparse.text_utils import normalize_text  # noqa: E402
+
+
+def _cited(text: str, raws: list[str]) -> list[list[int]]:
+    refs = [Reference(id=i, raw=r) for i, r in enumerate(raws, 1)]
+    cits, _ = extract_citations([Paragraph(1, 1, "Intro", text)], refs, "en")
+    return [c.ref_ids for c in cits]
+
+
+def test_dangling_markers_ignore_intervals():
+    paras = [Paragraph(1, 1, "Intro", "Scores lie in [0, 1] and prior work [3] differs from [1].")]
+    assert ex.dangling_numeric_markers(paras, {1, 2}) == [3]
+
+
+def test_author_year_whole_word_surname_and_suffix():
+    raws = ["Weize Chen, Yusheng Su, and Chen Qian. 2023b. AgentVerse: facilitating multi-agent collaboration.",
+            "Jason Wei, Xuezhi Wang, and Dale Schuurmans. 2022. Chain-of-thought prompting elicits reasoning.",
+            "Dake Chen, Hanbin Wang, and Haoyang Zhang. 2023a. GameGPT: multi-agent collaborative framework."]
+    # "Wei" must not hit "Weize"; "2023b" must pick the entry printed with 2023b
+    assert _cited("CoT helps (Wei et al., 2022). AgentVerse (Chen et al., 2023b) scales it.", raws) == [[2], [1]]
+
+
+def test_et_al_and_ampersand_pick_different_entries():
+    raws = ["Antonia Creswell and Murray Shanahan. Faithful reasoning using large language models. 2022.",
+            "Antonia Creswell, Murray Shanahan, and Irina Higgins. Selection-inference: exploiting LLMs. 2022."]
+    assert _cited("Selection-Inference (Creswell et al., 2022) splits reasoning.", raws) == [[2]]
+    assert _cited("Faithful reasoning (Creswell & Shanahan, 2022) decomposes it.", raws) == [[1]]
+
+
+def test_bare_year_after_semicolon_reuses_surname():
+    raws = ["J. Schmidhuber. Evolutionary principles in self-referential learning. 1987.",
+            "J. Schmidhuber. A self-referential weight matrix. 1993a."]
+    assert _cited("Meta learning (Schmidhuber, 1987; 1993a) is old.", raws) == [[1, 2]]
+
+
+def test_bracket_author_year_labels_and_citations():
+    refs = split_references_from_text(
+        "[Agashe et al., 2023] Saaket Agashe, Yue Fan, and Xin Eric Wang. Evaluating multi-agent coordination, 2023.\n"
+        "[Chen et al., 2023a] Guangyao Chen, Siwei Dong, and Yu Shu. AutoAgents: a framework, 2023.\n"
+        "[Chen et al., 2023b] Weize Chen, Yusheng Su, and Jingwei Zuo. AgentVerse: multi-agent collaboration, 2023.\n")
+    assert [r.label for r in refs] == ["[Agashe et al., 2023]", "[Chen et al., 2023a]", "[Chen et al., 2023b]"]
+    assert refs[0].raw.startswith("Saaket Agashe")
+    cits, style = extract_citations(
+        [Paragraph(1, 1, "Intro", "Coordination is hard [Agashe et al., 2023; Chen et al., 2023b].")], refs, "en")
+    assert cits[0].ref_ids == [1, 3] and style == "author-year"
+
+
+def test_label_split_must_start_at_the_top():
+    entries = [f"Author {i}, Other Person. A title about agents number {i}. In Proceedings, 2023." for i in range(30)]
+    appendix = ["[1] textbox 'Search' focused: True", "[2] link 'Find directions'", "[3] heading 'Results'"]
+    assert _split_bracket(entries + appendix) is None
+
+
+def test_year_is_not_taken_from_arxiv_ids():
+    ref = quick_fields(Reference(id=1, raw="T. Brown. Language models are few-shot learners. arXiv:2005.14165, 2020."))
+    assert ref.year == 2020 and ref.arxiv == "2005.14165"
+    assert "2005" not in YEAR_RE.findall("arXiv preprint arXiv:2005.14165")
+
+
+def test_backtick_grave_accent_is_repaired():
+    assert normalize_text("Baptiste Rozi`ere and Gr`egoire") == "Baptiste Rozière and Grègoire"
+    assert normalize_text("run `ls` now") == "run `ls` now"
+
+
+def test_pdf_appendix_after_references_is_not_swallowed(tmp_path):
+    """ICLR-style appendix heading (all caps, not bold, slightly smaller) after the reference list, followed by
+    "[1] textbox ..." lines: the references must stop there and the [n] lines must not hijack the split."""
+    pymupdf = pytest.importorskip("pymupdf")
+    doc = pymupdf.open()
+    page = doc.new_page()
+    y = 72.0
+
+    def put(text: str, size: float = 10, font: str = "helv", gap: float = 14) -> None:
+        nonlocal y
+        page.insert_text((72, y), text, fontsize=size, fontname=font)
+        y += gap
+
+    put("Agents That Reflect", 18, "hebo", 40)
+    put("1 INTRODUCTION", 9.5, "helv", 18)
+    for s in ["Language agents act in interactive environments (Yao et al., 2023) and improve over time.",
+              "They can reflect on their failures in words (Shinn et al., 2023) instead of updating weights.",
+              "Earlier models learned to call tools on their own (Schick et al., 2023) during pretraining."]:
+        put(s, gap=13)
+    y += 20
+    put("REFERENCES", 9.5, "helv", 18)
+    for first, second in [
+            ("Timo Schick, Jane Dwivedi-Yu, and Roberto Dessi. Toolformer: language models can teach", "themselves to use tools. In NeurIPS, 2023."),
+            ("Noah Shinn, Federico Cassano, and Beck Labash. Reflexion: language agents with verbal", "reinforcement learning. In NeurIPS, 2023."),
+            ("Shunyu Yao, Jeffrey Zhao, and Dian Yu. ReAct: synergizing reasoning and acting in language", "models. In ICLR, 2023.")]:
+        put(first, gap=12)
+        put(second, gap=20)
+    y += 10
+    put("A ADDITIONAL RESULTS", 9.5, "helv", 18)
+    for s in ["[1] textbox 'Search' focused: True required: False", "[2] link 'Find directions between two points'",
+              "[3] heading 'Search Results'"]:
+        put(s, gap=13)
+    pdf = tmp_path / "paper.pdf"
+    doc.save(str(pdf))
+    doc.close()
+
+    raw = tmp_path / "raw.json"
+    run(SKILL / "scripts" / "extract_references.py", pdf, "-o", raw)
+    data = fr.load_json(raw)
+    assert [r["raw"].split(",")[0] for r in data["references"]] == ["Timo Schick", "Noah Shinn", "Shunyu Yao"]
+    assert data["citation_style"] == "author-year"
+    assert all(r["cite_count"] == 1 for r in data["references"]) and data["stats"]["uncited_ref_ids"] == []
+
+
+@pytest.mark.parametrize("raw, doi, url", [
+    ("A. B. ELI5. In ACL, 2019. doi: 10.18653/v1/P19-1346. URL https://aclanthology.org/P19-1346.",
+     "10.18653/v1/P19-1346", "https://aclanthology.org/P19-1346"),
+    ("X. Y. IQA. In CVPR, 2018. doi: 10.1109/CVPR. 2018.00430. URL http://openaccess.thecvf.com/x.html",
+     "10.1109/CVPR.2018.00430", "http://openaccess.thecvf.com/x.html"),
+    ("J. K. Comm ACM, 1981. doi:10.1145/358886.358895 arXiv:https://doi.org/10.1145/358886.358895",
+     "10.1145/358886.358895", "https://doi.org/10.1145/358886.358895"),
+    ("Q. ICSE, 2024. doi: 10.1145/3597503.3623342. URL https://doi. org/10.1145/3597503.3623342.",
+     "10.1145/3597503.3623342", "https://doi.org/10.1145/3597503.3623342"),
+    ("OpenAI. Introducing ChatGPT. https://openai.com/blog/chatgpt. 2022.", "", "https://openai.com/blog/chatgpt"),
+])
+def test_wrapped_doi_and_url_are_glued_only_when_they_continue(raw, doi, url):
+    ref = quick_fields(Reference(id=1, raw=raw))
+    assert (ref.doi, ref.url) == (doi, url)
+
+
+@pytest.mark.parametrize("raw, arxiv, doi", [
+    ("Webgpt: browser-assisted question-answering, 2021. URL https://arxiv. org/abs/2112.09332.", "2112.09332", ""),
+    ("Evaluating code. ArXiv preprint, abs/2107.03374, 2021. URL https://arxiv.org/abs/2107. 03374.", "2107.03374", ""),
+    ("AI Magazine 22, 2 (2001), 15. https://doi.org/10. 1609/aimag.v22i2.1558", "", "10.1609/aimag.v22i2.1558"),
+])
+def test_identifiers_inside_wrapped_links(raw, arxiv, doi):
+    ref = quick_fields(Reference(id=1, raw=raw))
+    assert (ref.arxiv, ref.doi) == (arxiv, doi)

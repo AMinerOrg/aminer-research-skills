@@ -39,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _common import dump_json, load_json, setup_io  # noqa: E402
 from insight_lib import load_stage1  # noqa: E402
 
-UA = "paper-insight-classification/0.1 (aminer-open-skill)"
+UA = "paper-insight-classification/0.2 (aminer-research-skills)"
 TITLE_SIM = 0.9
 
 
@@ -98,7 +98,7 @@ def _accept(ref: dict, cand: dict) -> bool:
 def from_arxiv(ref: dict) -> dict | None:
     if not ref.get("arxiv"):
         return None
-    txt = http_get("http://export.arxiv.org/api/query", {"id_list": re.sub(r"v\d+$", "", ref["arxiv"]), "max_results": 1})
+    txt = http_get("https://export.arxiv.org/api/query", {"id_list": re.sub(r"v\d+$", "", ref["arxiv"]), "max_results": 1})
     if not txt:
         return None
     try:

@@ -23,26 +23,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _common import dump_json, setup_io  # noqa: E402
-
-_NUM_CITE = re.compile(r"[\[［]\s*(\d{1,3}(?:\s*[,，;；\-–—~]\s*\d{1,3})*)\s*[\]］]")
-
-
-def _numbers(spec: str) -> list[int]:
-    nums: list[int] = []
-    for part in re.split(r"[,，;；]", spec):
-        rng = re.split(r"\s*[\-–—~]\s*", part.strip())
-        try:
-            if len(rng) == 2 and 0 < int(rng[0]) <= int(rng[1]) <= int(rng[0]) + 60:
-                nums.extend(range(int(rng[0]), int(rng[1]) + 1))
-            elif len(rng) == 1 and rng[0]:
-                nums.append(int(rng[0]))
-        except ValueError:
-            continue
-    return nums
+from pdfparse.references import NUM_CITE_RE, expand_numbers, extract_citations  # noqa: E402  (no PyMuPDF needed)
 
 
 def dangling_numeric_markers(paragraphs, ref_ids: set[int]) -> list[int]:
-    """Numeric markers that appear in the body but have no entry in the reference list."""
+    """Numeric markers that appear in the body but have no entry in the reference list.
+
+    Brackets containing 0 are intervals or indices ("[0, 1]"), not citations: they are skipped, exactly as the
+    citation matcher skips them.
+    """
     if not ref_ids:
         return []
     top = max(ref_ids)
@@ -50,10 +39,11 @@ def dangling_numeric_markers(paragraphs, ref_ids: set[int]) -> list[int]:
     for p in paragraphs:
         if p.kind not in ("body", "abstract", "caption"):
             continue
-        for m in _NUM_CITE.finditer(p.text):
-            for n in _numbers(m.group(1)):
-                if n not in ref_ids and n <= top + 30:
-                    bad.add(n)
+        for m in NUM_CITE_RE.finditer(p.text):
+            nums = expand_numbers(m.group(1))
+            if 0 in nums:
+                continue
+            bad.update(n for n in nums if n not in ref_ids and n <= top + 30)
     return sorted(bad)
 
 
@@ -97,6 +87,19 @@ def repair_links(d: dict) -> list[str]:
     return hints
 
 
+def entries_text(refs: list[dict], batch: int = 15) -> str:
+    """Compact reading copy for the agent: "[id] raw", grouped in structuring batches (far smaller than the JSON)."""
+    lines = [f"# {len(refs)} reference entries. Structure them batch by batch (fields and rules: SKILL.md step 2).", ""]
+    for k in range(0, len(refs), batch):
+        chunk = refs[k:k + batch]
+        lines.append(f"## batch {k // batch + 1}: ids {chunk[0]['id']}-{chunk[-1]['id']}")
+        for r in chunk:
+            hint = "  [hint: link may be truncated]" if "link_may_be_truncated" in r.get("hints", []) else ""
+            lines.append(f"[{r['id']}] {r['raw']}{hint}")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def build_output(doc, input_path: Path, samples: int) -> dict:
     cited: dict[int, list[dict]] = {}
     for c in doc.citations:
@@ -105,6 +108,12 @@ def build_output(doc, input_path: Path, samples: int) -> dict:
                 {"citation_id": c.id, "section": c.section, "page": c.page, "sentence": c.sentence}
             )
 
+    # citations that only occur in tables, footnotes or figure text: not citing sentences, but the entry is cited
+    elsewhere: set[int] = set()
+    if doc.aux_paragraphs and doc.references:
+        aux_citations, _ = extract_citations(doc.aux_paragraphs, doc.references, doc.lang)
+        elsewhere = {rid for c in aux_citations for rid in c.ref_ids}
+
     has_body = bool(doc.paragraphs)
     refs = []
     for r in doc.references:
@@ -112,12 +121,14 @@ def build_output(doc, input_path: Path, samples: int) -> dict:
         hits = cited.get(r.id, [])
         d["cite_count"] = len(hits)
         d["cited_in"] = hits[:samples]
+        d["cited_outside_body"] = not hits and r.id in elsewhere
         d["hints"] = repair_links(d)
         refs.append(d)
 
     warnings = list(doc.warnings)
-    uncited = [r["id"] for r in refs if has_body and doc.citations and r["cite_count"] == 0]
-    dangling = dangling_numeric_markers(doc.paragraphs, {r.id for r in doc.references}) if has_body else []
+    uncited = [r["id"] for r in refs if has_body and doc.citations and r["cite_count"] == 0 and not r["cited_outside_body"]]
+    numeric = doc.citation_style in ("numeric", "superscript")
+    dangling = dangling_numeric_markers(doc.paragraphs, {r.id for r in doc.references}) if has_body and numeric else []
     if doc.citation_style == "author-year":
         warnings.append("Author-year style: body citations are matched to the list by surname + year, "
                         "so cite_count / uncited are best-effort")
@@ -141,6 +152,7 @@ def build_output(doc, input_path: Path, samples: int) -> dict:
             "references": len(refs),
             "citing_sentences": len(doc.citations),
             "uncited_ref_ids": uncited,
+            "cited_outside_body_ids": [r["id"] for r in refs if r["cited_outside_body"]],
             "dangling_markers": dangling,
             "with_doi": sum(1 for r in refs if r["doi"]),
             "with_arxiv": sum(1 for r in refs if r["arxiv"]),
@@ -176,18 +188,22 @@ def main() -> int:
     out = build_output(doc, args.input.resolve(), args.samples)
     target = args.output or Path.cwd() / f"{args.input.stem}.references.raw.json"
     dump_json(out, target)
+    entries_path = target.parent / "entries.txt"
+    if out["references"]:
+        entries_path.write_text(entries_text(out["references"]), encoding="utf-8")
 
     st = out["stats"]
     print(f"Paper: {doc.title or args.input.name} ({doc.pages} pages, {doc.lang}, citation style {doc.citation_style})")
     print(f"References: {st['references']} | DOI {st['with_doi']} | arXiv {st['with_arxiv']} | "
           f"URL {st['with_url']} | year {st['with_year']}")
     print(f"Citing sentences: {st['citing_sentences']} | listed but uncited: {st['uncited_ref_ids'] or 'none'} | "
+          f"cited only in tables/footnotes/figures: {len(st['cited_outside_body_ids'])} | "
           f"dangling markers: {st['dangling_markers'] or 'none'}")
     for w in out["warnings"]:
         print(f"WARNING: {w}")
     for r in out["references"][:3]:
         print(f"  [{r['id']}] {r['raw'][:110]}")
-    print(f"Wrote {target}")
+    print(f"Wrote {target}" + (f" and {entries_path} (id + raw text, for structuring)" if out["references"] else ""))
     return 0 if out["references"] else 1
 
 

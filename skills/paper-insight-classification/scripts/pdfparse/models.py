@@ -12,7 +12,8 @@ class Paragraph:
     page: int  # 1-based
     section: str
     text: str
-    kind: str = "body"  # body | abstract | caption
+    kind: str = "body"  # body | abstract | caption | aux (table / footnote / figure text)
+    back_matter: bool = False  # after the reference list (appendices, checklists, ...)
 
     @property
     def chars(self) -> int:
@@ -69,14 +70,18 @@ class ParsedDocument:
     citations: list[Citation] = field(default_factory=list)
     references_text: str = ""  # 参考文献区原文（规则切分失败时交给 LLM）
     warnings: list[str] = field(default_factory=list)
+    # 正文之外被跳过的文字（表格、脚注、图内文字）：只用于判断“列而未引”，不进入引用句
+    aux_paragraphs: list[Paragraph] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "ParsedDocument":
-        doc = cls(**{k: v for k, v in d.items() if k not in ("paragraphs", "sections", "references", "citations")})
+        nested = ("paragraphs", "sections", "references", "citations", "aux_paragraphs")
+        doc = cls(**{k: v for k, v in d.items() if k not in nested})
         doc.paragraphs = [Paragraph(**p) for p in d.get("paragraphs", [])]
+        doc.aux_paragraphs = [Paragraph(**p) for p in d.get("aux_paragraphs", [])]
         doc.sections = [Section(**s) for s in d.get("sections", [])]
         doc.references = [Reference(**r) for r in d.get("references", [])]
         doc.citations = [Citation(**c) for c in d.get("citations", [])]

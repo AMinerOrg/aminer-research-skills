@@ -27,6 +27,13 @@ SKIP_SECTION = re.compile(
     re.I,
 )
 
+# Back matter (after the reference list) is skipped, except sections that carry the paper's argument
+KEEP_BACK_MATTER = re.compile(
+    r"related\s+work|literature|background|discussion|limitation|future\s+work|outlook|broader\s+impact|"
+    r"相关(?:工作|研究)|讨论|局限|展望",
+    re.I,
+)
+
 _EN_STRONG = re.compile(
     r"\b(however|nevertheless|nonetheless|crucially|importantly|notably|surprisingly|interestingly|in contrast|by contrast|"
     r"we (?:argue|contend|posit|hypothesi[sz]e|believe|claim|conjecture)|we (?:suggest|propose) that|"
@@ -79,7 +86,7 @@ def _short(text: str, lang: str) -> bool:
     return len(text) < 10 if lang == "zh" else len(text.split()) < 5
 
 
-def build(doc, refs_table: dict[int, dict]) -> dict:
+def build(doc, refs_table: dict[int, dict], include_appendix: bool = False) -> dict:
     from pdfparse.text_utils import split_sentences  # noqa: E402
 
     cit = {(c.paragraph_id, c.sentence): c for c in doc.citations}
@@ -88,10 +95,13 @@ def build(doc, refs_table: dict[int, dict]) -> dict:
     sec_idx: dict[str, int] = {}
     sentences: list[dict] = []
     para_refs: dict[int, set[int]] = {}
-    skipped_short = skipped_section = 0
+    skipped_short = skipped_section = skipped_back = 0
 
     for p in doc.paragraphs:
         if p.kind not in ("body", "abstract"):
+            continue
+        if p.back_matter and not include_appendix and not KEEP_BACK_MATTER.search(p.section or ""):
+            skipped_back += 1  # after the reference list: prompts, examples, extra results, checklists
             continue
         if SKIP_SECTION.match(p.section or ""):
             skipped_section += 1
@@ -128,6 +138,7 @@ def build(doc, refs_table: dict[int, dict]) -> dict:
         "stats": {
             "sentences": len(sentences), "citing_sentences": sum(1 for s in sentences if s["ref_ids"]),
             "skipped_short": skipped_short, "skipped_section_paragraphs": skipped_section,
+            "skipped_back_matter_paragraphs": skipped_back,
             "sections": len(sections), "references": len(refs_table), "by_rule": by_rule,
         },
         "warnings": list(doc.warnings),
@@ -179,6 +190,9 @@ def main() -> int:
     ap.add_argument("-o", "--output", type=Path, default=Path("sentences.json"))
     ap.add_argument("--batch-dir", type=Path, help="stage-1 batch directory (default <output dir>/stage1)")
     ap.add_argument("--batch-size", type=int, default=40, help="sentences per batch (default 40)")
+    ap.add_argument("--include-appendix", action="store_true",
+                    help="classify all back matter after the reference list; by default only back-matter sections "
+                         "titled like related work / discussion / limitations / future work are kept")
     args = ap.parse_args()
 
     if not args.input.is_file():
@@ -211,7 +225,7 @@ def main() -> int:
         for r in doc.references
     }
 
-    data = build(doc, refs_table)
+    data = build(doc, refs_table, args.include_appendix)
     if not args.references and doc.references:
         data["warnings"].append("No --references given: reference titles are rule-based guesses and evidence retrieval "
                                 "will be weaker (run paper-reference-extraction first)")
@@ -232,6 +246,9 @@ def main() -> int:
     print(f"Paper: {doc.title or args.input.name} ({doc.pages} pages, {doc.lang}, citation style {data['citation_style']})")
     print(f"Sentences {st['sentences']} (citing {st['citing_sentences']}, skipped as too short {st['skipped_short']}) | "
           f"sections {st['sections']} | references {st['references']}")
+    if st["skipped_back_matter_paragraphs"]:
+        print(f"Skipped {st['skipped_back_matter_paragraphs']} back-matter paragraphs after the reference list "
+              "(appendix prompts / examples / extra results; --include-appendix keeps them)")
     print(f"Rule prior: context {st['by_rule']['context']} | citation {st['by_rule']['citation']} | opinion {st['by_rule']['opinion']}")
     for w in data["warnings"]:
         print(f"WARNING: {w}")

@@ -63,7 +63,7 @@ def _title_ok(title: str, raw: str) -> bool:
 
 def _author_ok(name: str, raw: str, raw_tokens: set[str]) -> bool:
     name = name.strip()
-    if not name or re.search(r"\bet\.?\s*al\b|^等$", name, re.I):
+    if not name or re.search(r"\bet\.?\s*al\b|^等$|^(?:and\s+)?others$", name, re.I):
         return False
     if _CJK.search(name):
         return compact(name) in compact(raw)
@@ -106,7 +106,7 @@ def apply_grounded(base: dict, item: dict) -> tuple[dict, list[str]]:
             dropped.append(f"authors×{n_claimed - len(authors)}")
     elif item.get("authors"):
         dropped.append("authors")
-    out["authors_truncated"] = bool(re.search(r"\bet\.?\s*al\b|等", raw, re.I))
+    out["authors_truncated"] = bool(re.search(r"\bet\.?\s*al\b|等|,\s*others\b", raw, re.I))
 
     if item.get("year") not in (None, "", "null"):
         try:
@@ -272,6 +272,7 @@ def finalize(raw_doc: dict, enriched: dict[int, dict]) -> dict:
                 ref[extra] = base[extra]
         ref["title_source"] = "source" if ref["title"] else ""
         ref["cite_count"] = base.get("cite_count", 0)
+        ref["cited_outside_body"] = bool(base.get("cited_outside_body"))
         ref["cited_in"] = base.get("cited_in", [])
         ref["issues"] = list(base.get("hints", []))
         item = enriched.get(base["id"])

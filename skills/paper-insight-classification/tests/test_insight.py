@@ -209,3 +209,19 @@ def test_aggregate_flags_gaps():
     text = " ".join(rep["caveats"])
     assert "no stage-1 label" in text and "excluded" in text and "no score" in text and "only 1 opinion" in text
     assert rep["overall"]["n_scored"] == 1 and rep["unscored_opinion_ids"] == [2]
+
+
+def test_back_matter_is_skipped_except_argument_sections():
+    from pdfparse.models import Paragraph, ParsedDocument
+
+    doc = ParsedDocument(title="T", lang="en", paragraphs=[
+        Paragraph(1, 1, "1 Introduction", "Language agents can plan with tools and they improve with feedback over time."),
+        Paragraph(2, 9, "A Related Work", "Unlike prior planners, these agents learn from their own failures in natural language.",
+                  back_matter=True),
+        Paragraph(3, 10, "C Prompts", "You are a helpful assistant that writes Python code for the user request below.",
+                  back_matter=True),
+    ])
+    data = pre.build(doc, {})
+    assert [s["section"] for s in data["sentences"]] == ["1 Introduction", "A Related Work"]
+    assert data["stats"]["skipped_back_matter_paragraphs"] == 1
+    assert len(pre.build(doc, {}, include_appendix=True)["sentences"]) == 3

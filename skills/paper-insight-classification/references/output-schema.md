@@ -52,7 +52,8 @@ Keys are reference ids (the same ids as in `references.json` / the `refs` table 
 ```jsonc
 {
   "source": {"title": "...", "type": "pdf", "pages": 6}, "lang": "en", "citation_style": "numeric",
-  "stats": {"sentences": 136, "citing_sentences": 25, "skipped_short": 13, "sections": 19, "references": 27,
+  "stats": {"sentences": 136, "citing_sentences": 25, "skipped_short": 13, "skipped_section_paragraphs": 4,
+            "skipped_back_matter_paragraphs": 52, "sections": 19, "references": 27,
             "by_rule": {"context": 99, "citation": 24, "opinion": 13}},
   "warnings": [],
   "sections": [{"idx": 2, "title": "1 Introduction", "level": 1, "sentences": 19, "citing": 1, "ref_ids": [10, 13]}],
@@ -64,7 +65,9 @@ Keys are reference ids (the same ids as in `references.json` / the `refs` table 
 }
 ```
 
-Skipped: acknowledgments, references, appendices, ethics statements, figure / table captions, very short or non-text sentences.
+Skipped: acknowledgments, references, appendices, ethics statements, figure / table captions, very short or non-text sentences,
+and back matter after the reference list (unless its section is titled like related work / background / discussion /
+limitations / future work / broader impact, or `--include-appendix` is given).
 
 ### `stage2/plan.json`
 

@@ -44,6 +44,9 @@ _RULER_NUM = re.compile(r"^\d{1,4}$")
 _REF_HEAD = re.compile(r"^\s*(?:\d{1,2}\.?\s*|[IVX]{1,5}\.\s*)?(references?|bibliography|literature cited|works cited|参\s*考\s*文\s*献|引用文献)\s*[:：]?\s*(?:\d{1,4})?\s*$", re.I)
 _FIG_CAPTION = re.compile(r"^\s*(?:fig(?:ure)?\.?|table|tab\.|图|表)\s*\d+\s*[.:：|]", re.I)
 _END_REF_HEAD = re.compile(r"^\s*(?:[A-Z]\.?\s*|\d{1,2}\.?\s*)?(appendix|appendices|supplementary|附\s*录|checklist|NeurIPS Paper Checklist)\b", re.I)
+# Appendix-style numbering: "A ADDITIONAL RESULTS", "A.1 GPT-3 EXPERIMENTS", "B Experiment details"
+_LETTER_NO = re.compile(r"^\s*[A-Z](?:\.\d{1,2}){0,3}\.?\s+(?=[A-Z])")
+_YEAR_OR_LABEL = re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)|^\s*\[\d+\]")
 _ABSTRACT_HEAD = re.compile(r"^\s*(abstract|摘\s*要)\s*[:：.—-]?\s*$", re.I)
 _ABSTRACT_INLINE = re.compile(r"^\s*(abstract|摘\s*要)\s*[:：.—–-]\s*", re.I)
 _CAPTION = re.compile(r"^\s*(fig(?:ure)?\.?|table|tab\.|algorithm|图|表|算法)\s*[\dA-Z]+(?:[.:：\-]\d+)?\s*[.:：|]?", re.I)
@@ -58,6 +61,7 @@ class _Line:
     x1: float
     y1: float
     size: float
+    bold: float = 0.0  # share of bold characters in this line
 
 
 @dataclass
@@ -111,8 +115,10 @@ def _ruler_lines(raw_lines: list[dict], page_w: float, known_sides: set[int]) ->
     return found
 
 
-def _extract_blocks(doc: pymupdf.Document) -> tuple[list[_Block], float]:
+def _extract_blocks(doc: pymupdf.Document) -> tuple[list[_Block], float, list[tuple[int, str]]]:
+    """Text blocks, body font size, and rotated lines (arXiv side stamp, landscape tables) as (page, text)."""
     blocks: list[_Block] = []
+    rotated: list[tuple[int, str]] = []
     size_counter: Counter[float] = Counter()
     ruler_sides: set[int] = set()
     for pno, page in enumerate(doc):
@@ -128,11 +134,16 @@ def _extract_blocks(doc: pymupdf.Document) -> tuple[list[_Block], float]:
                 if tuple(ln["bbox"]) in ruler:
                     continue
                 dx, dy = ln.get("dir", (1, 0))
-                if abs(dy) > 0.2 or dx < 0:  # 竖排/旋转文字（arXiv 侧边水印等）
+                if abs(dy) > 0.2 or dx < 0:  # 竖排/旋转文字（arXiv 侧边水印、横排的大表格）：不进正文
+                    t = normalize_text("".join(sp.get("text", "") for sp in ln.get("spans", []))).strip()
+                    if t:
+                        rotated.append((pno + 1, t))
                     continue
                 parts: list[str] = []
                 spans = ln.get("spans", [])
                 base_size = max((s["size"] for s in spans if s.get("text", "").strip()), default=0)
+                line_sizes: Counter[float] = Counter()
+                line_bold = line_chars = 0
                 for sp in spans:
                     t = normalize_text(sp.get("text", ""))
                     if not t:
@@ -146,15 +157,20 @@ def _extract_blocks(doc: pymupdf.Document) -> tuple[list[_Block], float]:
                     parts.append(t)
                     n = len(t.strip())
                     total_chars += n
+                    line_chars += n
                     if _is_bold(sp):
                         bold_chars += n
+                        line_bold += n
                     # 按字形宽度加权（一个汉字约等于两个拉丁字母宽）：否则英文参考文献的字符数会压过中文正文
-                    sizes[round(sp["size"] * 2) / 2] += max(sp["bbox"][2] - sp["bbox"][0], 0.0)
-                text = "".join(parts).strip()
+                    width = max(sp["bbox"][2] - sp["bbox"][0], 0.0)
+                    sizes[round(sp["size"] * 2) / 2] += width
+                    line_sizes[round(sp["size"] * 2) / 2] += width
+                # 再整体归一化一次：LaTeX 常把重音符号和字母放进不同 span（J¨arvelin），逐 span 归一化合不回去
+                text = normalize_text("".join(parts)).strip()
                 if not text:
                     continue
-                lsize = sizes.most_common(1)[0][0] if sizes else base_size
-                blk.lines.append(_Line(text, *ln["bbox"], size=lsize))
+                lsize = line_sizes.most_common(1)[0][0] if line_sizes else base_size
+                blk.lines.append(_Line(text, *ln["bbox"], size=lsize, bold=line_bold / max(line_chars, 1)))
             if not blk.lines or total_chars == 0:
                 continue
             if ruler:  # 行号被剔除后，块外框要按剩余行重算，否则块仍被撑到页边
@@ -165,7 +181,7 @@ def _extract_blocks(doc: pymupdf.Document) -> tuple[list[_Block], float]:
             size_counter.update(sizes)
             blocks.append(blk)
     body_size = size_counter.most_common(1)[0][0] if size_counter else 10.0
-    return blocks, body_size
+    return blocks, body_size, rotated
 
 
 def _plain(text: str) -> str:
@@ -203,6 +219,64 @@ def _merge_fragments(lines: list[_Line]) -> list[_Line]:
                 continue
         out.append(ln)
     return out
+
+
+def _sub_block(b: _Block, lines: list[_Line]) -> _Block:
+    nb = _Block(b.page, min(ln.x0 for ln in lines), min(ln.y0 for ln in lines), max(ln.x1 for ln in lines),
+                max(ln.y1 for ln in lines), lines=list(lines), page_h=b.page_h, page_w=b.page_w)
+    weight: Counter[float] = Counter()
+    for ln in lines:
+        weight[ln.size] += max(ln.x1 - ln.x0, 0.0)
+    nb.size = weight.most_common(1)[0][0] if weight else b.size
+    chars = sum(len(ln.text) for ln in lines)
+    nb.bold_ratio = sum(ln.bold * len(ln.text) for ln in lines) / max(chars, 1)
+    return nb
+
+
+def _split_leading_headings(blocks: list[_Block], body_size: float) -> list[_Block]:
+    """Some templates (IJCAI, AAAI, ...) put a heading line and the paragraph under it in one PyMuPDF block
+    ("7 Conclusion LLM-based ...", "References [Agashe et al., 2023] ..."): split such a first line off so the
+    heading is recognized. The first line must be a heading by text (reference heading) or by style (bold or larger
+    than the rest of the block) plus numbering / a section keyword."""
+    out: list[_Block] = []
+    for b in blocks:
+        # the first visual line may be several PyMuPDF lines on the same baseline ("2" + "Background")
+        k = 1
+        while k < len(b.lines) and min(b.lines[0].y1, b.lines[k].y1) - max(b.lines[0].y0, b.lines[k].y0) \
+                > 0.5 * (b.lines[0].y1 - b.lines[0].y0):
+            k += 1
+        if k < len(b.lines):
+            head, rest = b.lines[:k], b.lines[k:]
+            t = " ".join(_plain(ln.text).strip() for ln in head)
+            head_chars = sum(len(ln.text) for ln in head)
+            head_bold = sum(ln.bold * len(ln.text) for ln in head) / max(head_chars, 1)
+            rest_chars = sum(len(ln.text) for ln in rest)
+            rest_bold = sum(ln.bold * len(ln.text) for ln in rest) / max(rest_chars, 1)
+            head_size = max(ln.size for ln in head)
+            styled = (head_bold >= 0.6 and rest_bold < 0.3) or head_size >= body_size + 0.9 > rest[0].size
+            heading = bool(_REF_HEAD.match(t)) or (
+                styled and len(t) <= 80 and not ends_sentence(t)
+                and bool(_NUMBERING.match(t) or _KEYWORDS_EN.match(t) or _KEYWORDS_ZH.match(t))
+            )
+            if heading:
+                out.extend((_sub_block(b, head), _sub_block(b, rest)))
+                continue
+        out.append(b)
+    return out
+
+
+def _caps_ratio(text: str) -> float:
+    letters = [c for c in text if c.isalpha() and c.isascii()]
+    return sum(c.isupper() for c in letters) / len(letters) if letters else 0.0
+
+
+def _ends_references(b: _Block, plain: str, is_head: bool) -> bool:
+    """Inside the reference list: does this block start a new (appendix / supplementary) section?"""
+    if _YEAR_OR_LABEL.search(plain) or len(plain) > 90 or len(_merge_fragments(b.lines)) > 2:
+        return False  # looks like (part of) an entry
+    if _END_REF_HEAD.match(plain):
+        return True
+    return is_head and (b.bold_ratio >= 0.6 or bool(_LETTER_NO.match(plain)))
 
 
 def _repeated_margin_texts(blocks: list[_Block], n_pages: int) -> set[str]:
@@ -256,6 +330,12 @@ def _is_heading(b: _Block, body_size: float) -> bool:
         return False
     if _REF_HEAD.match(text) or _ABSTRACT_HEAD.match(text):
         return True
+    # ICLR-style small caps: "2 REACT: SYNERGIZING REASONING + ACTING", "A.1 GPT-3 EXPERIMENTS" are neither bold nor
+    # larger than the body text; numbering + all capitals + one visual line is the signal
+    if (_NUMBERING.match(text) or _LETTER_NO.match(text)) and _caps_ratio(text) >= 0.85 and len(text) <= 90 \
+            and len(_merge_fragments(b.lines)) == 1 and b.size >= body_size - 2.5 and not ends_sentence(text) \
+            and len(re.findall(r"[A-Za-z]{3,}", text)) >= 1 and sum(c.isalpha() for c in text) >= 5:
+        return True
     styled = b.bold_ratio >= 0.6 or b.size >= body_size + 0.9
     kw = bool(_KEYWORDS_EN.match(text) or _KEYWORDS_ZH.match(text))
     if kw and len(text) <= 60:
@@ -292,13 +372,23 @@ def _split_block_paragraphs(b: _Block, body_size: float) -> list[str]:
     return [join_lines(p) for p in paras if p]
 
 
-def _resolve_superscripts(paragraphs: list[Paragraph]) -> str:
-    """判断上标数字是否为引用：方括号引用很少而上标数字很多时，视为上标引用制。"""
+_AY_HINT = re.compile(
+    r"[(\[][^()\[\]]{0,300}?\b[A-Z][A-Za-z'’\-]+(?:\s+et\s+al\.?|\s+(?:and|&)\s+[A-Z][A-Za-z'’\-]+)?,?\s+(?:19|20)\d{2}[a-z]?\b"
+    r"|\b[A-Z][A-Za-z'’\-]+\s+et\s+al\.?\s*[(\[](?:19|20)\d{2}"
+)
+
+
+def _resolve_superscripts(paragraphs: list[Paragraph], extra: list[Paragraph] = ()) -> str:
+    """判断上标数字是否为引用：方括号引用很少、作者-年份引用也很少而上标数字很多时，视为上标引用制。
+    作者-年份制论文里的上标数字是脚注编号，不能当成引用（否则脚注 1 会被连到第 1 条参考文献）。
+    只依据正文段落判断，判断结果同样作用于 extra（表格、脚注等辅助文字）。"""
     body = "\n".join(p.text for p in paragraphs)
-    n_bracket = len(re.findall(r"\[\d{1,3}(?:\s*[,\-–]\s*\d{1,3})*\]", _plain(body)))
+    plain = _plain(body)
+    n_bracket = len(re.findall(r"\[\d{1,3}(?:\s*[,\-–]\s*\d{1,3})*\]", plain))
+    n_author_year = len(_AY_HINT.findall(plain))
     sup_tokens = _SUP_RE.findall(body)
     n_sup_cite = sum(1 for t in sup_tokens if _SUP_CITE_RE.match(t))
-    as_cite = n_bracket < 5 and n_sup_cite >= 6
+    as_cite = n_bracket < 5 and n_author_year < 5 and n_sup_cite >= 6
 
     def repl(m: re.Match) -> str:
         t = m.group(1).strip()
@@ -309,7 +399,7 @@ def _resolve_superscripts(paragraphs: list[Paragraph]) -> str:
             return t
         return ""
 
-    for p in paragraphs:
+    for p in (*paragraphs, *extra):
         p.text = re.sub(r"\s{2,}", " ", _SUP_RE.sub(repl, p.text)).strip()
     return "superscript" if as_cite else ""
 
@@ -324,10 +414,11 @@ def parse_pdf(path: str | Path) -> ParsedDocument:
 
 def _parse(doc: pymupdf.Document) -> ParsedDocument:
     out = ParsedDocument(pages=len(doc), source="pdf")
-    blocks, body_size = _extract_blocks(doc)
+    blocks, body_size, rotated = _extract_blocks(doc)
     if not blocks:
         out.warnings.append("PDF 中没有可提取的文字（可能是扫描件，需要 OCR）")
         return out
+    blocks = _split_leading_headings(blocks, body_size)
     margin_texts = _repeated_margin_texts(blocks, len(doc))
 
     # ---- 标题 ----
@@ -348,8 +439,10 @@ def _parse(doc: pymupdf.Document) -> ParsedDocument:
 
     section = "Front"
     in_refs = False
+    after_refs = False  # everything after the reference list is back matter (appendices, checklists, ...)
     ref_blocks: list[_Block] = []
     paragraphs: list[Paragraph] = []
+    aux: list[Paragraph] = []
     open_para: Paragraph | None = None  # 可与下一块合并的段落
     open_geom: tuple[int, int, float, float] | None = None  # (页, 栏, 末行 x1, 块底 y1)
     seen_heading = False
@@ -373,6 +466,9 @@ def _parse(doc: pymupdf.Document) -> ParsedDocument:
         first = _plain(text)[:1]
         if ends_paragraph(prev):
             return False
+        # a paragraph cannot end on "," / ";" or inside an open bracket: "[Chen et al., 2023b; | Kaiya et al., 2023]"
+        if prev.rstrip()[-1:] in ",;([" or prev.count("[") > prev.count("]") or prev.count("(") > prev.count(")"):
+            return True
         zh = cjk_ratio(prev[-40:]) > 0.3
         return first.islower() or first in ",;)]，；）、" or bool(re.match(r"[一-鿿]", first or "")) or (zh and first.isalnum())
 
@@ -390,7 +486,7 @@ def _parse(doc: pymupdf.Document) -> ParsedDocument:
                 open_para.text = join_lines([open_para.text, text])
             return
         pid += 1
-        open_para = Paragraph(pid, page, section, text, kind)
+        open_para = Paragraph(pid, page, section, text, kind, back_matter=after_refs)
         paragraphs.append(open_para)
 
     for b in blocks:
@@ -415,15 +511,13 @@ def _parse(doc: pymupdf.Document) -> ParsedDocument:
 
         is_head = _is_heading(b, body_size)
         if in_refs:
-            # 参考文献区在附录/补充材料标题处结束；整块加粗且不含年份的短行也视为新章节
-            ends_refs = is_head and (
-                _END_REF_HEAD.match(plain)
-                or (b.bold_ratio >= 0.6 and not re.search(r"(19|20)\d{2}|^\s*\[\d+\]", plain))
-            )
-            if not ends_refs:
+            # 参考文献区在附录/补充材料标题处结束（"Appendix"、"A ADDITIONAL RESULTS"、加粗且不含年份的短标题）
+            if not _ends_references(b, plain, is_head):
                 ref_blocks.append(b)
                 continue
             in_refs = False
+            after_refs = True
+            is_head = True
 
         if is_head:
             if _REF_HEAD.match(plain):
@@ -438,16 +532,17 @@ def _parse(doc: pymupdf.Document) -> ParsedDocument:
             continue
 
         if _CAPTION.match(plain) or (plain.startswith("(a)") and re.search(r"\b(Figure|Fig\.|Table)\s*\d+[.:]", plain)):
+            body_para = open_para if open_para is not None and open_para.kind != "caption" else None
             add_para(text, b.page, "caption")
-            open_para = None
+            open_para = body_para  # a figure between two halves of a paragraph must not end the paragraph
             continue
-        # 脚注 / 表格 / 图中文字：字号明显小于正文
-        if b.size < body_size - 1.2:
-            continue
-        if b.size < body_size - 0.6 and b.y0 > b.page_h * 0.7:
+        # 脚注 / 表格 / 图中文字：字号明显小于正文。不进正文，但留作辅助文字（判断“列而未引”时要看表格里的引用）
+        if b.size < body_size - 1.2 or (b.size < body_size - 0.6 and b.y0 > b.page_h * 0.7):
+            aux.append(Paragraph(0, b.page, section, text, "aux", back_matter=after_refs))
             continue
         letters = sum(c.isalpha() for c in plain)
         if (letters < len(plain) * 0.45 or len(plain) < 3) and not (open_para is not None and is_continuation(b, text)):
+            aux.append(Paragraph(0, b.page, section, text, "aux", back_matter=after_refs))
             continue  # 公式、表格数字（但“段[10]。”这类续行要保留）
 
         kind = "abstract" if section.lower().startswith("abstract") or re.match(r"摘\s*要", section) else "body"
@@ -465,7 +560,9 @@ def _parse(doc: pymupdf.Document) -> ParsedDocument:
         open_geom = (b.page, _col(b, last.x0), last.x1, b.y1)
 
     ref_lines = _reference_lines(ref_blocks)
-    style_hint = _resolve_superscripts(paragraphs)
+    aux.extend(Paragraph(0, page, "", text, "aux") for page, text in rotated)
+    style_hint = _resolve_superscripts(paragraphs, aux)
+    out.aux_paragraphs = [p for p in aux if p.text]
     # 过滤过短段落（标题残片、孤立公式）
     min_len = 12
     kept = [p for p in paragraphs if len(p.text) >= min_len]

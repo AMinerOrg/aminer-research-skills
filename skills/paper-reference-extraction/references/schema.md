@@ -8,8 +8,10 @@
   "citation_style": "numeric | author-year | superscript | unknown",
   "stats": {
     "references": 27, "citing_sentences": 25,
-    "uncited_ref_ids": [15],          // in the list but never cited in the body (only reported when citation markers were matched)
-    "dangling_markers": [31],         // cited in the body but missing from the list (numeric style)
+    "uncited_ref_ids": [15],          // in the list but cited nowhere: body, captions, tables, footnotes, figure text
+                                      // (only reported when citation markers were matched at all)
+    "cited_outside_body_ids": [22],   // cited only in tables / footnotes / figure text (not counted as uncited)
+    "dangling_markers": [31],         // cited in the body but missing from the list (numeric styles only)
     "with_doi": 7, "with_arxiv": 9, "with_url": 16, "with_year": 27
   },
   "warnings": ["..."],
@@ -19,13 +21,19 @@
       "doi": "", "arxiv": "", "url": "", "year": 2025,        // rule-based extraction
       "title": "", "authors": [], "venue": "", "kind": "",     // empty: you fill them in
       "hints": ["link_may_be_truncated"],
-      "cite_count": 3,
+      "cite_count": 3,                                          // citing sentences in the body text
+      "cited_outside_body": false,                              // true: cited only in tables / footnotes / figures
       "cited_in": [{"citation_id": 4, "section": "Introduction", "page": 1, "sentence": "..."}]   // at most --samples items
     }
   ],
   "references_text": "raw text of the reference section (only when no entries were split or there are warnings)"
 }
 ```
+
+## `entries.txt` (extract_references.py)
+
+Reading copy for the agent: one line `[id] raw text` per entry, grouped under `## batch N: ids a-b` headers of 15 entries.
+Entries whose link may be cut at the end carry `[hint: link may be truncated]`.
 
 ## `enriched.json` (written by the agent)
 
@@ -52,7 +60,7 @@ Same top level as `references.raw.json`; each `references[]` item becomes:
   "id": 1, "label": "[1]", "title": "...", "authors": ["..."], "authors_truncated": false,
   "year": 2025, "venue": "...", "doi": "", "arxiv": "", "url": "", "kind": "conference",
   "volume": "", "issue": "", "pages": "", "publisher": "",
-  "raw": "...", "cite_count": 2, "cited_in": [],
+  "raw": "...", "cite_count": 2, "cited_outside_body": false, "cited_in": [],
   "title_source": "agent | source | fallback",
   "enriched": true,
   "quality": "complete | partial | poor",

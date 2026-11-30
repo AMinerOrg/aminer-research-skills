@@ -12,6 +12,7 @@ _SPACING_ACCENTS = {
     "ˇ": "̌", "˘": "̆", "˚": "̊", "¯": "̄", "˝": "̋", "ˋ": "̀",
 }
 _ACCENT_RE = re.compile("([" + "".join(_SPACING_ACCENTS) + r"])\s?([A-Za-zıȷ])")
+_GRAVE_RE = re.compile(r"(?<=[A-Za-z])`([aeiouAEIOU])")
 _CJK_RE = re.compile(r"[一-鿿㐀-䶿]")
 _WS_RE = re.compile(r"[ \t  -​　]+")
 
@@ -20,6 +21,8 @@ def normalize_text(s: str) -> str:
     for k, v in _LIGATURES.items():
         s = s.replace(k, v)
     s = _ACCENT_RE.sub(lambda m: unicodedata.normalize("NFC", m.group(2).replace("ı", "i") + _SPACING_ACCENTS[m.group(1)]), s)
+    # some LaTeX fonts print \`e as an ASCII backtick before the vowel: "Rozi`ere" -> "Rozière" (only inside a word)
+    s = _GRAVE_RE.sub(lambda m: unicodedata.normalize("NFC", m.group(1) + "\u0300"), s)
     s = s.replace("­", "")  # 软连字符
     s = _WS_RE.sub(" ", s)
     return s
