@@ -35,7 +35,7 @@ No API key and no network access are needed. Check the one dependency before run
 python3 -c "import pymupdf; print('PyMuPDF', pymupdf.__version__)" || python3 -m pip install -r requirements.txt
 ```
 
-- Python ≥ 3.10. `scripts/pdfparse/` is a vendored layout-aware paper parser (PyMuPDF only).
+- Python ≥ 3.10. `scripts/pdfparse/` is a bundled layout-aware paper parser (PyMuPDF only).
 - Input: `.pdf`, `.docx`, `.txt`, `.md`. Scanned PDFs have no text layer and need OCR first (e.g. `aminer-pdf-ocr`).
 - Citation styles: numeric `[3]` / `[1-4]`, superscript, author-year `(Yao et al., 2023)` / `Yao et al. (2023a)`, bracketed author-year `[Yao et al., 2023]` (IJCAI), Chinese `（张三等，2020）`.
 
@@ -102,7 +102,7 @@ Give a short summary: paper title, number of references, quality distribution (c
 
 ## Output
 
-See [references/schema.md](references/schema.md). Each record in `references.json` is a superset of a plain reference (`id, label, title, authors, year, venue, doi, arxiv, url, kind, raw`) with `volume / issue / pages / publisher / cite_count / cited_in / quality / issues` added, so it can feed other skills directly — for example `paper-insight-classification --references`.
+See [references/schema.md](references/schema.md). Each record in `references.json` is a superset of a plain reference (`id, label, title, authors, year, venue, doi, arxiv, url, kind, raw`) with `volume / issue / pages / publisher / cite_count / cited_in / quality / issues` added, so it can feed other skills directly — for example `paper-insight-classification`, whose `scripts/prepare_sentences.py` takes it with `--references`.
 
 ## File Map
 
@@ -111,7 +111,7 @@ See [references/schema.md](references/schema.md). Each record in `references.jso
 | `scripts/extract_references.py` | Step 1: paper → `references.raw.json` + `entries.txt` (split entries, rule-extracted identifiers, citation statistics) |
 | `scripts/finalize_references.py` | Step 3: merge the agent's fields, check grounding, export JSON / BibTeX / Markdown |
 | `scripts/_common.py` | UTF-8 console output and JSON IO shared by the scripts |
-| `scripts/pdfparse/` | Vendored parser: `parser.py` (layout → sections, paragraphs, reference region), `references.py` (splitting, identifiers, in-text citation linking), `text_utils.py`, `inputs.py` (PDF / DOCX / text), `models.py` |
+| `scripts/pdfparse/` | Bundled parser, identical to the copy in `paper-insight-classification` (keep both in sync): `parser.py` (layout → sections, paragraphs, reference region), `references.py` (splitting, identifiers, in-text citation linking), `text_utils.py`, `inputs.py` (PDF / DOCX / text), `models.py` |
 | `references/schema.md` | Field-by-field description of every output file |
 | `tests/` | Offline tests (`python3 -m pytest tests -q`) |
 

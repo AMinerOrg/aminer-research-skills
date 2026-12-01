@@ -102,7 +102,7 @@ python3 scripts/finalize_references.py <work>/references.raw.json --enriched <wo
 
 ## 输出
 
-见 [references/schema.md](references/schema.md)（英文）。`references.json` 里的每条记录是普通参考文献（`id, label, title, authors, year, venue, doi, arxiv, url, kind, raw`）的超集，另有 `volume / issue / pages / publisher / cite_count / cited_in / quality / issues`，可直接喂给其他技能，例如 `paper-insight-classification --references`。
+见 [references/schema.md](references/schema.md)（英文）。`references.json` 里的每条记录是普通参考文献（`id, label, title, authors, year, venue, doi, arxiv, url, kind, raw`）的超集，另有 `volume / issue / pages / publisher / cite_count / cited_in / quality / issues`，可直接喂给其他技能，例如 `paper-insight-classification` 的 `scripts/prepare_sentences.py --references`。
 
 ## 文件说明（File Map）
 
@@ -111,7 +111,7 @@ python3 scripts/finalize_references.py <work>/references.raw.json --enriched <wo
 | `scripts/extract_references.py` | 第 1 步：论文 → `references.raw.json` + `entries.txt`（切分条目、规则抽取标识符、正文被引统计） |
 | `scripts/finalize_references.py` | 第 3 步：合并 Agent 填写的字段、逐字段校验原文依据、导出 JSON / BibTeX / Markdown |
 | `scripts/_common.py` | 各脚本共用的 UTF-8 输出与 JSON 读写 |
-| `scripts/pdfparse/` | 内置解析器：`parser.py`（版面 → 章节、段落、参考文献区）、`references.py`（切分、标识符、正文引用定位）、`text_utils.py`、`inputs.py`（PDF / DOCX / 文本）、`models.py` |
+| `scripts/pdfparse/` | 内置解析器，与 `paper-insight-classification` 中的拷贝完全相同（修改时两份需同步）：`parser.py`（版面 → 章节、段落、参考文献区）、`references.py`（切分、标识符、正文引用定位）、`text_utils.py`、`inputs.py`（PDF / DOCX / 文本）、`models.py` |
 | `references/schema.md` | 各输出文件的字段说明 |
 | `tests/` | 离线测试（`python3 -m pytest tests -q`） |
 

@@ -144,7 +144,7 @@ Give: paper title, sentence-type distribution, number of scored opinion sentence
 | `scripts/aggregate_insight.py` | Step 7: paper-level report (JSON / Markdown / CSV) |
 | `scripts/insight_lib.py` | Label-file readers and scoring formulas shared by the scripts |
 | `scripts/_common.py` | UTF-8 console output and JSON IO |
-| `scripts/pdfparse/` | Vendored parser (same as in `paper-reference-extraction`): sections, paragraphs, back matter, citation linking |
+| `scripts/pdfparse/` | Bundled parser, identical to the copy in `paper-reference-extraction` (keep both in sync): sections, paragraphs, back matter, citation linking |
 | `references/rubric.md` | Definitions, edge cases, scoring anchors and worked examples |
 | `references/output-schema.md` | Formats of the label files and the generated files |
 | `tests/` | Offline tests (`python3 -m pytest tests -q`) |
@@ -156,7 +156,7 @@ Give: paper title, sentence-type distribution, number of scored opinion sentence
 
 ## Development
 
-Scripts need only the standard library plus PyMuPDF (through the vendored parser in `scripts/pdfparse/`).
+Scripts need only the standard library plus PyMuPDF (through the bundled parser in `scripts/pdfparse/`).
 
 ```bash
 python3 -m pytest tests -q

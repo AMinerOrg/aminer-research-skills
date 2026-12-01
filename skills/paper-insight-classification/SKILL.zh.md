@@ -144,7 +144,7 @@ python3 scripts/aggregate_insight.py <work>/sentences.json --stage1 <work>/label
 | `scripts/aggregate_insight.py` | 第 7 步：论文级报告（JSON / Markdown / CSV） |
 | `scripts/insight_lib.py` | 各脚本共用的标注文件读取与评分公式 |
 | `scripts/_common.py` | UTF-8 输出与 JSON 读写 |
-| `scripts/pdfparse/` | 内置解析器（与 `paper-reference-extraction` 相同）：章节、段落、附录识别、引用定位 |
+| `scripts/pdfparse/` | 内置解析器，与 `paper-reference-extraction` 中的拷贝完全相同（修改时两份需同步）：章节、段落、附录识别、引用定位 |
 | `references/rubric.md` | 定义、边界情形、评分锚点与示例 |
 | `references/output-schema.md` | 标注文件与生成文件的格式 |
 | `tests/` | 离线测试（`python3 -m pytest tests -q`） |
