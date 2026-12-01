@@ -1,0 +1,10 @@
+{
+  "functional_cases": 10,
+  "total_cases": 10,
+  "public_cases": 0,
+  "new_cases": [
+    "s16-false-value",
+    "s20-timezones",
+    "s21-domain"
+  ]
+}

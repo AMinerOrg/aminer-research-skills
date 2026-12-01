@@ -1,0 +1,17 @@
+{
+  "case_id": "s01-production",
+  "ranked_ids": [
+    "a-mirror",
+    "b",
+    "c",
+    "f"
+  ],
+  "review_ids": [
+    "e"
+  ],
+  "excluded_ids": [
+    "d",
+    "a"
+  ],
+  "reason": "Atlas leads with deployment instructions, versioned releases, and test reports; its clean URL represents both Atlas entries. Birch's CPU scoring service and operating history make it a more direct deployment fit than Cedar's multilingual library, though Cedar offers resource measurements and integration tests. The thin listing ranks last because it provides no operational evidence. The missing license needs review, and GPL-3.0-only is outside the allowlist."
+}

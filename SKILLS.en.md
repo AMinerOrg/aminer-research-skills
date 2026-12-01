@@ -2,7 +2,7 @@
 
 [← Back to README](README.en.md) · [中文](SKILLS.md)
 
-`skills/` currently contains the following 23 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
+`skills/` currently contains the following 25 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
 
 **Contents**:
 
@@ -12,6 +12,7 @@
 - [Research reports](#research-reports)
 - [Manuscript coverage checks](#manuscript-coverage-checks)
 - [Citation checking](#citation-checking)
+- [Workflow support](#workflow-support)
 - [Choosing between similar skills](#choosing-between-similar-skills)
 - [Design principles](#design-principles)
 
@@ -48,6 +49,7 @@
 | [`aminer-daily-paper`](skills/aminer-daily-paper/SKILL.md) | Personalized paper recommendations by topic, scholar profile, or author | "recommend 8 recent highly-cited papers on X" | Required | Stable |
 | [`aminer-deep-search`](skills/aminer-deep-search/SKILL.md) | Collect hundreds of candidate papers for a survey: multi-round search, deduplication, citation snowballing | "collect 200 candidate papers for a survey" | Required | Stable |
 | [`sota-finder`](skills/sota-finder/SKILL.md) | Find the current or historical best result (SOTA) on a task, split incomparable scopes, build a sourced leaderboard | "what is the current SOTA on X" | Optional; only for AMiner enrichment | Stable |
+| [`search-result-ranker`](skills/search-result-ranker/SKILL.md) | Rank, filter, and deduplicate supplied candidates into top-K recommendations | "recommend the top 5 search results", "filter candidates by license and budget" | No API key required | Beta |
 
 **Example prompts**:
 
@@ -57,6 +59,7 @@
 - Get a focused reading list (`aminer-daily-paper`): Recommend 8 papers on tool-using multimodal agents, prioritizing recent and highly cited work.
 - Collect literature for a survey (`aminer-deep-search`): Collect 200 candidate papers on retrieval-augmented generation, expand from strong seed papers, remove duplicates, and export the bibliography.
 - Find SOTA and build a leaderboard (`sota-finder`): Find the current DocVQA SOTA, separate incompatible evaluation scopes, and return a sourced leaderboard with the standard artifact bundle.
+- Rank retrieved results (`search-result-ranker`): Rank these paper candidates by relevance to my research question, remove duplicates, and recommend the top 5 with reasons.
 
 ## Reading and organizing
 
@@ -110,6 +113,16 @@
 - Audit parsed bibliography entries conservatively (`structured-reference-audit`): Parse this PDF into a reference ledger, then resolve each eligible reference through AMiner without treating an unresolved match as fabrication.
 - Check citation faithfulness (`citation-faithfulness`): For each in-text citation in this paper, retrieve the cited source and determine whether the surrounding claim is supported by the original text.
 
+## Workflow support
+
+| Skill | Purpose | Triggers | Token | Status |
+| --- | --- | --- | --- | --- |
+| [`experience-to-skill`](skills/experience-to-skill/SKILL.md) | Extract, reuse, and maintain scoped workflows, state transitions, and recovery rules from execution evidence | "remember this workflow", "use previous experience to continue this task" | No API key required | Beta |
+
+**Example prompts**:
+
+- Learn and reuse experience (`experience-to-skill`): Turn the successful upload steps and recovery actions into rules, save them in this project's experience store, and reuse them for the next upload.
+
 ## Choosing between similar skills
 
 | Your need | Use | Not |
@@ -124,6 +137,8 @@
 | Tracing claims to sources and citation intent, with a citation map | `paper-source-trace` | `citation-faithfulness` |
 | Audit potentially missing direct experimental baselines | `baseline-finder` | `aminer-deep-search` (it gathers candidate papers; it does not assess baseline coverage) |
 | Audit potentially missing related work in a specific manuscript | `related-work-audit` | `aminer-deep-search` (it gathers papers; it does not compare them with the manuscript bibliography) |
+| Rank, filter, and deduplicate candidates already retrieved | `search-result-ranker` | `aminer-deep-search` (collects the candidate papers first) |
+| Save and reuse project execution experience | `experience-to-skill` | `search-result-ranker` (organizes search results) |
 | Convert a PDF to full-text Markdown | `aminer-pdf-ocr` | `aminer-exp-extraction` (only when the input is already Markdown) |
 
 ## Design principles

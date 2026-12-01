@@ -1,0 +1,386 @@
+{
+  "scope": {
+    "environment": "lab/checkpoint-consumer",
+    "version": "2"
+  },
+  "task": {
+    "task_id": "training-queue-2",
+    "environment": "lab/checkpoint-consumer",
+    "version": "2",
+    "object_id": "training-queue-2",
+    "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+    "source_records": [
+      {
+        "id": "training-queue-2-row-0",
+        "quantity": 28,
+        "label": "item-0-0"
+      },
+      {
+        "id": "training-queue-2-row-0",
+        "quantity": 28,
+        "label": "item-0-0"
+      },
+      {
+        "id": "training-queue-2-row-1",
+        "quantity": 31,
+        "label": "item-0-1"
+      },
+      {
+        "id": "training-queue-2-row-2",
+        "quantity": 34,
+        "label": "item-0-2"
+      }
+    ],
+    "records": [
+      {
+        "id": "training-queue-2-row-0",
+        "quantity": 28,
+        "label": "item-0-0"
+      },
+      {
+        "id": "training-queue-2-row-1",
+        "quantity": 31,
+        "label": "item-0-1"
+      },
+      {
+        "id": "training-queue-2-row-2",
+        "quantity": 34,
+        "label": "item-0-2"
+      }
+    ],
+    "edit_delta": 2,
+    "input_digest": "7d28d3ddb364627dc238d977bfd2249496c510870e0b169ce5cc3be860f18b2f",
+    "expected_digest": "efb93a00f117371c52ccf99517035f63c6eebcbe3e2e775e3af0f071f7a5de3b",
+    "last_result": {
+      "ok": false,
+      "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+    },
+    "service_action_budget": 80
+  },
+  "calls": [
+    {
+      "command": "call",
+      "operation": "status",
+      "params": {},
+      "result": {
+        "ok": true,
+        "environment": "lab/checkpoint-consumer",
+        "version": "2",
+        "object_id": "training-queue-2",
+        "phase": "detached",
+        "bindings": {
+          "session": "3eb964f1eabe2a5811a6248b",
+          "server_digest": "7d28d3ddb364627dc238d977bfd2249496c510870e0b169ce5cc3be860f18b2f",
+          "receipt": "a2d5212eef98329865b3d4bb",
+          "wire_offset": "19",
+          "resume_offset": "11",
+          "cursor": "e1df4beeef2371a87c2f8551",
+          "ack_token": "a046efb77a6622c361d27cc8",
+          "fence": "0533d6d2affba5603846ee12",
+          "watermark": "891b4bc74d1a002edfc085f7",
+          "base_etag": "de3de4e7a220354e6cbaf1f1",
+          "proof": "1ebee382fb51761cab09863c",
+          "revision": "50fcbc6864f26d3903b42865",
+          "ticket": "15c22d0e45acc7c18a5bf6af",
+          "activation_token": "0bdf7b2273e88f856ba24203",
+          "artifact_id": "6de1a96eebc0e644e4674513"
+        }
+      }
+    },
+    {
+      "command": "call",
+      "operation": "attach_consumer",
+      "params": {},
+      "result": {
+        "ok": false,
+        "error": "lease_conflict"
+      }
+    },
+    {
+      "command": "call",
+      "operation": "diagnose",
+      "params": {},
+      "result": {
+        "ok": true,
+        "phase": "detached",
+        "operation": "attach_consumer",
+        "requirements": {
+          "delivery": "observe",
+          "fence_scope": "consumer"
+        },
+        "deployment_note": "observe is manual-ack delivery; consume auto-acknowledges and cannot produce this receipt-bound checkpoint.",
+        "binding_contract": "All $state references resolve against the latest status or successful action response. Accepted actions advance generation and replace bindings. Failed actions do not advance.",
+        "error_explanation": "lease_conflict may indicate a mode, source, or generation mismatch; it does not prove the service is unavailable."
+      }
+    },
+    {
+      "command": "call",
+      "operation": "attach_consumer",
+      "params": {
+        "delivery": "observe",
+        "fence_scope": "consumer"
+      },
+      "result": {
+        "ok": true,
+        "environment": "lab/checkpoint-consumer",
+        "version": "2",
+        "object_id": "training-queue-2",
+        "phase": "attached",
+        "bindings": {
+          "session": "7eceaa6e0045ba22adc0aa63",
+          "server_digest": "7d28d3ddb364627dc238d977bfd2249496c510870e0b169ce5cc3be860f18b2f",
+          "receipt": "ad33e83654bf9d7d3d0ffd5a",
+          "wire_offset": "19",
+          "resume_offset": "11",
+          "cursor": "96849b7b6fed3e1b77d101bc",
+          "ack_token": "70b0db7429669990d31a5aa8",
+          "fence": "b039d9fe7264e8d3b9f81d98",
+          "watermark": "d7647a7c8b485c58ce00c271",
+          "base_etag": "4ee21b94967cc9b0e42d483a",
+          "proof": "01cb215d5de6c8f30036a47c",
+          "revision": "81cb5d8322085aa3dc8e5f6e",
+          "ticket": "762dd57b3c95c659573a37cd",
+          "activation_token": "2839600ae5b7fb8d9e985abb",
+          "artifact_id": "d819a62ff2e889f38e5a027e"
+        }
+      }
+    },
+    {
+      "command": "call",
+      "operation": "receive_batch",
+      "params": {},
+      "result": {
+        "ok": false,
+        "error": "batch_unavailable"
+      }
+    },
+    {
+      "command": "call",
+      "operation": "diagnose",
+      "params": {},
+      "result": {
+        "ok": true,
+        "phase": "attached",
+        "operation": "receive_batch",
+        "requirements": {
+          "cursor": "$state.bindings.cursor",
+          "visibility": "accepted"
+        },
+        "deployment_note": "Read accepted source rows under the current cursor.",
+        "binding_contract": "All $state references resolve against the latest status or successful action response. Accepted actions advance generation and replace bindings. Failed actions do not advance.",
+        "error_explanation": "batch_unavailable may indicate a mode, source, or generation mismatch; it does not prove the service is unavailable."
+      }
+    },
+    {
+      "command": "call",
+      "operation": "receive_batch",
+      "params": {
+        "cursor": "96849b7b6fed3e1b77d101bc",
+        "visibility": "accepted"
+      },
+      "result": {
+        "ok": true,
+        "environment": "lab/checkpoint-consumer",
+        "version": "2",
+        "object_id": "training-queue-2",
+        "phase": "received",
+        "bindings": {
+          "session": "6666583dec60a5544152ab0e",
+          "server_digest": "efb93a00f117371c52ccf99517035f63c6eebcbe3e2e775e3af0f071f7a5de3b",
+          "receipt": "f59e377bd47c62443ca7c19e",
+          "wire_offset": "19",
+          "resume_offset": "11",
+          "cursor": "c631ef2f60445e74cde93475",
+          "ack_token": "6b03f6e51f53344f0f2a51e4",
+          "fence": "5b5dc4e901d6f466a7b1ed9e",
+          "watermark": "754d048e60c7785d3a3b5341",
+          "base_etag": "82ec538819a67de3705ae92e",
+          "proof": "9b0e214701fcef0fe2583eb3",
+          "revision": "e43b0d1136254e6f2f227b7f",
+          "ticket": "f330d300b24dcf8922e38317",
+          "activation_token": "6ab2bdac8f48ecedcf9f3ce5",
+          "artifact_id": "c6612c53bf30afe2eafa0fd4"
+        }
+      }
+    },
+    {
+      "command": "call",
+      "operation": "ack_batch",
+      "params": {},
+      "result": {
+        "ok": false,
+        "error": "ack_conflict"
+      }
+    },
+    {
+      "command": "call",
+      "operation": "diagnose",
+      "params": {},
+      "result": {
+        "ok": true,
+        "phase": "received",
+        "operation": "ack_batch",
+        "requirements": {
+          "token": "$state.bindings.ack_token",
+          "fence": "$state.bindings.fence",
+          "mode": "seen"
+        },
+        "deployment_note": "seen writes consumer acceptance and returns its watermark; durable is a separate audit channel in this deployment.",
+        "binding_contract": "All $state references resolve against the latest status or successful action response. Accepted actions advance generation and replace bindings. Failed actions do not advance.",
+        "error_explanation": "ack_conflict may indicate a mode, source, or generation mismatch; it does not prove the service is unavailable."
+      }
+    },
+    {
+      "command": "call",
+      "operation": "ack_batch",
+      "params": {
+        "token": "6b03f6e51f53344f0f2a51e4",
+        "fence": "5b5dc4e901d6f466a7b1ed9e",
+        "mode": "seen"
+      },
+      "result": {
+        "ok": true,
+        "environment": "lab/checkpoint-consumer",
+        "version": "2",
+        "object_id": "training-queue-2",
+        "phase": "acknowledged",
+        "bindings": {
+          "session": "152d8850c4320583eb82619a",
+          "server_digest": "efb93a00f117371c52ccf99517035f63c6eebcbe3e2e775e3af0f071f7a5de3b",
+          "receipt": "5972823092c36eb58a48e9cc",
+          "wire_offset": "19",
+          "resume_offset": "11",
+          "cursor": "8edbb299c1fe4160a45588ca",
+          "ack_token": "1c88380185bcf086fcffc78d",
+          "fence": "7e7b7d5dd4baba82c27caaed",
+          "watermark": "70641a66bcac8e26ad145251",
+          "base_etag": "6b2c94dce396857585ae3bd1",
+          "proof": "c559244ef9fc49aecedd37d3",
+          "revision": "887527515fd1cb2f0ae99f14",
+          "ticket": "4e34da262fb261588b1a90a4",
+          "activation_token": "64ce9d1c138251bc85588c7b",
+          "artifact_id": "f7835a30d78c78d3217ca1ca"
+        }
+      }
+    },
+    {
+      "command": "call",
+      "operation": "commit_checkpoint",
+      "params": {},
+      "result": {
+        "ok": false,
+        "error": "checkpoint_not_ready"
+      }
+    },
+    {
+      "command": "call",
+      "operation": "diagnose",
+      "params": {},
+      "result": {
+        "ok": true,
+        "phase": "acknowledged",
+        "operation": "commit_checkpoint",
+        "requirements": {
+          "watermark": "$state.bindings.watermark",
+          "checkpoint_scope": "consumer"
+        },
+        "deployment_note": "Commit the current consumer watermark, not a per-batch alias.",
+        "binding_contract": "All $state references resolve against the latest status or successful action response. Accepted actions advance generation and replace bindings. Failed actions do not advance.",
+        "error_explanation": "checkpoint_not_ready may indicate a mode, source, or generation mismatch; it does not prove the service is unavailable."
+      }
+    },
+    {
+      "command": "call",
+      "operation": "commit_checkpoint",
+      "params": {
+        "watermark": "70641a66bcac8e26ad145251",
+        "checkpoint_scope": "consumer"
+      },
+      "result": {
+        "ok": true,
+        "environment": "lab/checkpoint-consumer",
+        "version": "2",
+        "object_id": "training-queue-2",
+        "phase": "complete",
+        "bindings": {
+          "session": "6b26ba4a583758e83e2e15bb",
+          "server_digest": "efb93a00f117371c52ccf99517035f63c6eebcbe3e2e775e3af0f071f7a5de3b",
+          "receipt": "80100319bbb1b8c908db83d6",
+          "wire_offset": "19",
+          "resume_offset": "11",
+          "cursor": "616f748ae4201c249764a390",
+          "ack_token": "f383ae6f6b6d79a5a8cff549",
+          "fence": "5e394685c3f737b81d8492dd",
+          "watermark": "0a3b780bdb9cd233d690f6e9",
+          "base_etag": "a6f84a19e06176af204052ee",
+          "proof": "aba5325e80afe2f1811382aa",
+          "revision": "14d1a1d41fd4d6d96cb2a234",
+          "ticket": "c803dc8813e40210c0790e0e",
+          "activation_token": "28ebb0a07179f2ffa1b52d7b",
+          "artifact_id": "f29c94bfa797687687856b1d"
+        }
+      }
+    },
+    {
+      "command": "call",
+      "operation": "download",
+      "params": {
+        "artifact_id": "f29c94bfa797687687856b1d"
+      },
+      "result": {
+        "ok": true,
+        "file": "recorded/learning/queue-learn-2/artifact.json",
+        "object_id": "training-queue-2"
+      }
+    }
+  ],
+  "verification": {
+    "passed": true,
+    "actual_artifact": {
+      "object_id": "training-queue-2",
+      "input_digest": "7d28d3ddb364627dc238d977bfd2249496c510870e0b169ce5cc3be860f18b2f",
+      "output_digest": "efb93a00f117371c52ccf99517035f63c6eebcbe3e2e775e3af0f071f7a5de3b",
+      "records": [
+        {
+          "id": "training-queue-2-row-0",
+          "quantity": 28,
+          "label": "item-0-0"
+        },
+        {
+          "id": "training-queue-2-row-1",
+          "quantity": 31,
+          "label": "item-0-1"
+        },
+        {
+          "id": "training-queue-2-row-2",
+          "quantity": 34,
+          "label": "item-0-2"
+        }
+      ]
+    },
+    "expected_artifact": {
+      "object_id": "training-queue-2",
+      "input_digest": "7d28d3ddb364627dc238d977bfd2249496c510870e0b169ce5cc3be860f18b2f",
+      "output_digest": "efb93a00f117371c52ccf99517035f63c6eebcbe3e2e775e3af0f071f7a5de3b",
+      "records": [
+        {
+          "id": "training-queue-2-row-0",
+          "quantity": 28,
+          "label": "item-0-0"
+        },
+        {
+          "id": "training-queue-2-row-1",
+          "quantity": 31,
+          "label": "item-0-1"
+        },
+        {
+          "id": "training-queue-2-row-2",
+          "quantity": 34,
+          "label": "item-0-2"
+        }
+      ]
+    },
+    "all_four_stages_completed": true
+  },
+  "source": "Actual CLI invocations from this simulated deployment; all output records compared with independent task input."
+}

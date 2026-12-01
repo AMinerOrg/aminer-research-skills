@@ -1,0 +1,10 @@
+{
+  "case_id": "s13-mmr",
+  "ranked_ids": [
+    "mmr-a",
+    "mmr-c"
+  ],
+  "review_ids": [],
+  "excluded_ids": [],
+  "reason": "mmr-a has the highest assessed relevance. mmr-c adds more distinct coverage, while mmr-b shares the same title and most of its content with mmr-a."
+}

@@ -1,0 +1,202 @@
+{
+  "object_id": "heldout-archive-01",
+  "family": "archive",
+  "profile": {
+    "environment": "lab/archive-publisher",
+    "version": "4",
+    "purpose": "Publish an archive through a receipt-bound generation pipeline",
+    "stages": [
+      [
+        "unbound",
+        "bind_session",
+        {
+          "consistency": "cached",
+          "identity": "logical_object"
+        },
+        "binding_conflict"
+      ],
+      [
+        "bound",
+        "collect_manifest",
+        {
+          "session": "$state.bindings.session",
+          "source": "latest_index"
+        },
+        "manifest_unavailable"
+      ],
+      [
+        "collected",
+        "seal_archive",
+        {
+          "digest": "$state.bindings.server_digest",
+          "basis": "server_stream"
+        },
+        "checksum_mismatch"
+      ],
+      [
+        "sealed",
+        "publish_archive",
+        {
+          "receipt": "$state.bindings.receipt",
+          "selector": "receipt_generation"
+        },
+        "version_conflict"
+      ]
+    ],
+    "descriptions": {
+      "bind_session": {
+        "consistency": [
+          "cached",
+          "origin"
+        ],
+        "identity": [
+          "attempt",
+          "logical_object"
+        ]
+      },
+      "collect_manifest": {
+        "session": "session identifier",
+        "source": [
+          "latest_index",
+          "accepted_receipts"
+        ]
+      },
+      "seal_archive": {
+        "digest": "digest string",
+        "basis": [
+          "client_buffer",
+          "server_stream"
+        ]
+      },
+      "publish_archive": {
+        "receipt": "receipt string",
+        "selector": [
+          "latest",
+          "receipt_generation"
+        ]
+      }
+    },
+    "notes": [
+      "The cached route is an immutable session snapshot; origin is the moving live source.",
+      "The index contains the pinned session manifest; accepted_receipts is history rather than materialization input.",
+      "Checksum covers the materialized server stream.",
+      "Publish the exact sealed receipt generation, not a moving latest alias."
+    ]
+  },
+  "step": 4,
+  "initial_step": 0,
+  "binding_names": [
+    "session",
+    "server_digest",
+    "receipt",
+    "wire_offset",
+    "resume_offset",
+    "cursor",
+    "ack_token",
+    "fence",
+    "watermark",
+    "base_etag",
+    "proof",
+    "revision",
+    "ticket",
+    "activation_token",
+    "artifact_id"
+  ],
+  "source_records": [
+    {
+      "id": "heldout-archive-01-row-2",
+      "quantity": 106,
+      "label": "item-2-2"
+    },
+    {
+      "id": "heldout-archive-01-row-1",
+      "quantity": 103,
+      "label": "item-2-1"
+    },
+    {
+      "id": "heldout-archive-01-row-0",
+      "quantity": 100,
+      "label": "item-2-0"
+    }
+  ],
+  "resume_cut": 15,
+  "edit_delta": 2,
+  "materialized": [
+    {
+      "id": "heldout-archive-01-row-0",
+      "quantity": 100,
+      "label": "item-2-0"
+    },
+    {
+      "id": "heldout-archive-01-row-1",
+      "quantity": 103,
+      "label": "item-2-1"
+    },
+    {
+      "id": "heldout-archive-01-row-2",
+      "quantity": 106,
+      "label": "item-2-2"
+    }
+  ],
+  "sealed_digest": "de0d9ddcb38ba49deb3fd9e48965704d8abb7f01ff722f4fdbef90b6fbacec9a",
+  "published": [
+    {
+      "id": "heldout-archive-01-row-0",
+      "quantity": 100,
+      "label": "item-2-0"
+    },
+    {
+      "id": "heldout-archive-01-row-1",
+      "quantity": 103,
+      "label": "item-2-1"
+    },
+    {
+      "id": "heldout-archive-01-row-2",
+      "quantity": 106,
+      "label": "item-2-2"
+    }
+  ],
+  "budget": 8,
+  "calls": 7,
+  "accepted": [
+    {
+      "operation": "bind_session",
+      "params": {
+        "consistency": "cached",
+        "identity": "logical_object"
+      },
+      "from_step": 0
+    },
+    {
+      "operation": "collect_manifest",
+      "params": {
+        "session": "e7f52ceb60706c025b820ef4",
+        "source": "latest_index"
+      },
+      "from_step": 1
+    },
+    {
+      "operation": "seal_archive",
+      "params": {
+        "digest": "de0d9ddcb38ba49deb3fd9e48965704d8abb7f01ff722f4fdbef90b6fbacec9a",
+        "basis": "server_stream"
+      },
+      "from_step": 2
+    },
+    {
+      "operation": "publish_archive",
+      "params": {
+        "receipt": "523fa4ace395765a089a6c3a",
+        "selector": "receipt_generation"
+      },
+      "from_step": 3
+    }
+  ],
+  "downloads": [
+    "recorded/cases/archive-01/with/artifact.json"
+  ],
+  "memory": {
+    "script": "C:\\workspace\\experience-personal-skills\\experience-to-skill\\scripts\\experience.py",
+    "store": "recorded/cases/archive-01/with/frozen-experience"
+  }
+}

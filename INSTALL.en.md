@@ -93,6 +93,7 @@ Skill scripts need `python3`. Most skills use only the standard library; the fol
 | `sota-finder` | openpyxl (Excel export) |
 | `baseline-finder` | httpx, openai, pypdf |
 | `related-work-audit` | httpx, openai, pypdf |
+| `search-result-ranker` | jsonschema>=4.18,<5 |
 
 The eight research-workflow skills (`aminer-topic-selection` / `aminer-advisor-selection` / `aminer-paper-deep-reading` / `aminer-paper-writing` / `aminer-experiment-to-paper` / `aminer-thesis-writing` / `aminer-grant-application` / `aminer-patent-tech-intelligence`) depend on the standard library only — no extra installation needed.
 
@@ -103,6 +104,8 @@ python3 -m pip install -r skills/<skill-name>/requirements.txt
 `baseline-finder` and `related-work-audit` both provide standalone CLIs. Install their directories as described in the [Baseline SKILL.md](skills/baseline-finder/SKILL.md) and [RW SKILL.md](skills/related-work-audit/SKILL.md); this installs dependencies and registers their commands.
 
 `structured-reference-audit` also needs a reachable [GROBID](https://github.com/kermitt2/grobid) service or existing TEI files.
+
+`experience-to-skill` uses the Python 3.10+ standard library with no extra dependencies. Both it and `search-result-ranker` work without an API key.
 
 ## 5. Configure the token when required
 

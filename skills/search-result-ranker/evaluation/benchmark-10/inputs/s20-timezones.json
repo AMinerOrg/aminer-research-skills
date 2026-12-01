@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.1.0",
+  "request_id": "s20-timezones",
+  "query": "release notes",
+  "context": {
+    "as_of": "2026-11-30T00:00:00Z"
+  },
+  "mode": "fast",
+  "profile": "balanced",
+  "top_k": 5,
+  "candidates": [
+    {
+      "id": "equal",
+      "title": "release notes",
+      "content": "A fictional release notes document.",
+      "source_type": "document",
+      "metadata": {
+        "published_at": "2026-11-30T08:00:00+08:00"
+      }
+    },
+    {
+      "id": "late",
+      "title": "release notes",
+      "content": "A fictional later release notes document.",
+      "source_type": "document",
+      "metadata": {
+        "published_at": "2026-11-30T01:00:00Z"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "field": "published_at",
+      "operator": "lte",
+      "value": "2026-11-30T00:00:00Z",
+      "on_unknown": "exclude"
+    }
+  ]
+}

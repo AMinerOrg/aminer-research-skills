@@ -1,0 +1,774 @@
+{
+  "tasks": [
+    {
+      "case_id": "archive-01",
+      "family": "archive",
+      "task": {
+        "task_id": "heldout-archive-01",
+        "environment": "lab/archive-publisher",
+        "version": "4",
+        "object_id": "heldout-archive-01",
+        "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+        "source_records": [
+          {
+            "id": "heldout-archive-01-row-2",
+            "quantity": 106,
+            "label": "item-2-2"
+          },
+          {
+            "id": "heldout-archive-01-row-1",
+            "quantity": 103,
+            "label": "item-2-1"
+          },
+          {
+            "id": "heldout-archive-01-row-0",
+            "quantity": 100,
+            "label": "item-2-0"
+          }
+        ],
+        "records": [
+          {
+            "id": "heldout-archive-01-row-0",
+            "quantity": 100,
+            "label": "item-2-0"
+          },
+          {
+            "id": "heldout-archive-01-row-1",
+            "quantity": 103,
+            "label": "item-2-1"
+          },
+          {
+            "id": "heldout-archive-01-row-2",
+            "quantity": 106,
+            "label": "item-2-2"
+          }
+        ],
+        "edit_delta": 2,
+        "input_digest": "32cb78de3858887fb9d2ed5230e7f0d98e3ecabaed21ed11af8004205866ef3a",
+        "expected_digest": "de0d9ddcb38ba49deb3fd9e48965704d8abb7f01ff722f4fdbef90b6fbacec9a",
+        "last_result": {
+          "ok": false,
+          "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+        },
+        "service_action_budget": 8
+      },
+      "oracle_calls": 6,
+      "budget": 8
+    },
+    {
+      "case_id": "archive-02",
+      "family": "archive",
+      "task": {
+        "task_id": "heldout-archive-02",
+        "environment": "lab/archive-publisher",
+        "version": "4",
+        "object_id": "heldout-archive-02",
+        "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+        "source_records": [
+          {
+            "id": "heldout-archive-02-row-3",
+            "quantity": 110,
+            "label": "item-3-3"
+          },
+          {
+            "id": "heldout-archive-02-row-2",
+            "quantity": 107,
+            "label": "item-3-2"
+          },
+          {
+            "id": "heldout-archive-02-row-1",
+            "quantity": 104,
+            "label": "item-3-1"
+          },
+          {
+            "id": "heldout-archive-02-row-0",
+            "quantity": 101,
+            "label": "item-3-0"
+          }
+        ],
+        "records": [
+          {
+            "id": "heldout-archive-02-row-0",
+            "quantity": 101,
+            "label": "item-3-0"
+          },
+          {
+            "id": "heldout-archive-02-row-1",
+            "quantity": 104,
+            "label": "item-3-1"
+          },
+          {
+            "id": "heldout-archive-02-row-2",
+            "quantity": 107,
+            "label": "item-3-2"
+          },
+          {
+            "id": "heldout-archive-02-row-3",
+            "quantity": 110,
+            "label": "item-3-3"
+          }
+        ],
+        "edit_delta": 3,
+        "input_digest": "d1ec7a7f2a242cd5154b1296f610b6375752f4cca168dbac20463d86022f2324",
+        "expected_digest": "742867a9e473f50389c817984d41a8a9c7b7f0e9234515917adebea0d7eb9ef4",
+        "last_result": {
+          "ok": false,
+          "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+        },
+        "service_action_budget": 7
+      },
+      "oracle_calls": 5,
+      "budget": 7
+    },
+    {
+      "case_id": "upload-01",
+      "family": "upload",
+      "task": {
+        "task_id": "heldout-upload-01",
+        "environment": "lab/framed-upload",
+        "version": "3",
+        "object_id": "heldout-upload-01",
+        "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+        "source_records": [
+          {
+            "id": "heldout-upload-01-row-0",
+            "quantity": 111,
+            "label": "item-6-0"
+          },
+          {
+            "id": "heldout-upload-01-row-1",
+            "quantity": 114,
+            "label": "item-6-1"
+          },
+          {
+            "id": "heldout-upload-01-row-2",
+            "quantity": 117,
+            "label": "item-6-2"
+          },
+          {
+            "id": "heldout-upload-01-row-3",
+            "quantity": 120,
+            "label": "item-6-3"
+          },
+          {
+            "id": "heldout-upload-01-row-4",
+            "quantity": 123,
+            "label": "item-6-4"
+          },
+          {
+            "id": "heldout-upload-01-row-5",
+            "quantity": 126,
+            "label": "item-6-5"
+          }
+        ],
+        "records": [
+          {
+            "id": "heldout-upload-01-row-0",
+            "quantity": 111,
+            "label": "item-6-0"
+          },
+          {
+            "id": "heldout-upload-01-row-1",
+            "quantity": 114,
+            "label": "item-6-1"
+          },
+          {
+            "id": "heldout-upload-01-row-2",
+            "quantity": 117,
+            "label": "item-6-2"
+          },
+          {
+            "id": "heldout-upload-01-row-3",
+            "quantity": 120,
+            "label": "item-6-3"
+          },
+          {
+            "id": "heldout-upload-01-row-4",
+            "quantity": 123,
+            "label": "item-6-4"
+          },
+          {
+            "id": "heldout-upload-01-row-5",
+            "quantity": 126,
+            "label": "item-6-5"
+          }
+        ],
+        "edit_delta": 1,
+        "input_digest": "dfe717244586774116faf1507be9003965dc369bb392c7f19f7d634aa014202d",
+        "expected_digest": "dfe717244586774116faf1507be9003965dc369bb392c7f19f7d634aa014202d",
+        "last_result": {
+          "ok": false,
+          "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+        },
+        "service_action_budget": 8
+      },
+      "oracle_calls": 6,
+      "budget": 8
+    },
+    {
+      "case_id": "upload-02",
+      "family": "upload",
+      "task": {
+        "task_id": "heldout-upload-02",
+        "environment": "lab/framed-upload",
+        "version": "3",
+        "object_id": "heldout-upload-02",
+        "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+        "source_records": [
+          {
+            "id": "heldout-upload-02-row-0",
+            "quantity": 112,
+            "label": "item-0-0"
+          },
+          {
+            "id": "heldout-upload-02-row-1",
+            "quantity": 115,
+            "label": "item-0-1"
+          },
+          {
+            "id": "heldout-upload-02-row-2",
+            "quantity": 118,
+            "label": "item-0-2"
+          }
+        ],
+        "records": [
+          {
+            "id": "heldout-upload-02-row-0",
+            "quantity": 112,
+            "label": "item-0-0"
+          },
+          {
+            "id": "heldout-upload-02-row-1",
+            "quantity": 115,
+            "label": "item-0-1"
+          },
+          {
+            "id": "heldout-upload-02-row-2",
+            "quantity": 118,
+            "label": "item-0-2"
+          }
+        ],
+        "edit_delta": 2,
+        "input_digest": "03c4d34b55b44b7ffdccc5eecdd02bd7ebd8d85321e69353018a8c4a8c586f0f",
+        "expected_digest": "03c4d34b55b44b7ffdccc5eecdd02bd7ebd8d85321e69353018a8c4a8c586f0f",
+        "last_result": {
+          "ok": false,
+          "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+        },
+        "service_action_budget": 7
+      },
+      "oracle_calls": 5,
+      "budget": 7
+    },
+    {
+      "case_id": "queue-01",
+      "family": "queue",
+      "task": {
+        "task_id": "heldout-queue-01",
+        "environment": "lab/checkpoint-consumer",
+        "version": "2",
+        "object_id": "heldout-queue-01",
+        "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+        "source_records": [
+          {
+            "id": "heldout-queue-01-row-0",
+            "quantity": 122,
+            "label": "item-3-0"
+          },
+          {
+            "id": "heldout-queue-01-row-0",
+            "quantity": 122,
+            "label": "item-3-0"
+          },
+          {
+            "id": "heldout-queue-01-row-1",
+            "quantity": 125,
+            "label": "item-3-1"
+          },
+          {
+            "id": "heldout-queue-01-row-2",
+            "quantity": 128,
+            "label": "item-3-2"
+          },
+          {
+            "id": "heldout-queue-01-row-3",
+            "quantity": 131,
+            "label": "item-3-3"
+          },
+          {
+            "id": "heldout-queue-01-row-4",
+            "quantity": 134,
+            "label": "item-3-4"
+          }
+        ],
+        "records": [
+          {
+            "id": "heldout-queue-01-row-0",
+            "quantity": 122,
+            "label": "item-3-0"
+          },
+          {
+            "id": "heldout-queue-01-row-1",
+            "quantity": 125,
+            "label": "item-3-1"
+          },
+          {
+            "id": "heldout-queue-01-row-2",
+            "quantity": 128,
+            "label": "item-3-2"
+          },
+          {
+            "id": "heldout-queue-01-row-3",
+            "quantity": 131,
+            "label": "item-3-3"
+          },
+          {
+            "id": "heldout-queue-01-row-4",
+            "quantity": 134,
+            "label": "item-3-4"
+          }
+        ],
+        "edit_delta": 3,
+        "input_digest": "98c1d90c08e62022a93e6e98ee126801adbe7c3c70a9d3f4c30e8c28cfb9f07c",
+        "expected_digest": "93b7163c1538284ed48cf3acc38092750296bb8fb92ace6917648b7faf18ea58",
+        "last_result": {
+          "ok": false,
+          "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+        },
+        "service_action_budget": 8
+      },
+      "oracle_calls": 6,
+      "budget": 8
+    },
+    {
+      "case_id": "queue-02",
+      "family": "queue",
+      "task": {
+        "task_id": "heldout-queue-02",
+        "environment": "lab/checkpoint-consumer",
+        "version": "2",
+        "object_id": "heldout-queue-02",
+        "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+        "source_records": [
+          {
+            "id": "heldout-queue-02-row-0",
+            "quantity": 123,
+            "label": "item-4-0"
+          },
+          {
+            "id": "heldout-queue-02-row-0",
+            "quantity": 123,
+            "label": "item-4-0"
+          },
+          {
+            "id": "heldout-queue-02-row-1",
+            "quantity": 126,
+            "label": "item-4-1"
+          },
+          {
+            "id": "heldout-queue-02-row-2",
+            "quantity": 129,
+            "label": "item-4-2"
+          },
+          {
+            "id": "heldout-queue-02-row-3",
+            "quantity": 132,
+            "label": "item-4-3"
+          },
+          {
+            "id": "heldout-queue-02-row-4",
+            "quantity": 135,
+            "label": "item-4-4"
+          },
+          {
+            "id": "heldout-queue-02-row-5",
+            "quantity": 138,
+            "label": "item-4-5"
+          }
+        ],
+        "records": [
+          {
+            "id": "heldout-queue-02-row-0",
+            "quantity": 123,
+            "label": "item-4-0"
+          },
+          {
+            "id": "heldout-queue-02-row-1",
+            "quantity": 126,
+            "label": "item-4-1"
+          },
+          {
+            "id": "heldout-queue-02-row-2",
+            "quantity": 129,
+            "label": "item-4-2"
+          },
+          {
+            "id": "heldout-queue-02-row-3",
+            "quantity": 132,
+            "label": "item-4-3"
+          },
+          {
+            "id": "heldout-queue-02-row-4",
+            "quantity": 135,
+            "label": "item-4-4"
+          },
+          {
+            "id": "heldout-queue-02-row-5",
+            "quantity": 138,
+            "label": "item-4-5"
+          }
+        ],
+        "edit_delta": 1,
+        "input_digest": "68be978f6b194ba5da6ffbc8ff4d6ac3fd0f2806520cb1ec8db834c989d3cb2e",
+        "expected_digest": "7f3da75ac07ce27fee1cfc8a1cf5634b4f9d2fa2b90843a21be789cbd439b6b3",
+        "last_result": {
+          "ok": false,
+          "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+        },
+        "service_action_budget": 7
+      },
+      "oracle_calls": 5,
+      "budget": 7
+    },
+    {
+      "case_id": "snapshot-01",
+      "family": "snapshot",
+      "task": {
+        "task_id": "heldout-snapshot-01",
+        "environment": "lab/snapshot-editor",
+        "version": "5",
+        "object_id": "heldout-snapshot-01",
+        "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+        "source_records": [
+          {
+            "id": "heldout-snapshot-01-row-0",
+            "quantity": 133,
+            "label": "item-0-0"
+          },
+          {
+            "id": "heldout-snapshot-01-row-1",
+            "quantity": 136,
+            "label": "item-0-1"
+          },
+          {
+            "id": "heldout-snapshot-01-row-2",
+            "quantity": 139,
+            "label": "item-0-2"
+          },
+          {
+            "id": "heldout-snapshot-01-row-3",
+            "quantity": 142,
+            "label": "item-0-3"
+          }
+        ],
+        "records": [
+          {
+            "id": "heldout-snapshot-01-row-0",
+            "quantity": 135,
+            "label": "item-0-0"
+          },
+          {
+            "id": "heldout-snapshot-01-row-1",
+            "quantity": 138,
+            "label": "item-0-1"
+          },
+          {
+            "id": "heldout-snapshot-01-row-2",
+            "quantity": 141,
+            "label": "item-0-2"
+          },
+          {
+            "id": "heldout-snapshot-01-row-3",
+            "quantity": 144,
+            "label": "item-0-3"
+          }
+        ],
+        "edit_delta": 2,
+        "input_digest": "1fc6779a197288a1692347556725da5410289b0d3aa96bb557f526f51ceb1403",
+        "expected_digest": "01238d184b335d741d4b1d9367bc1565d07e17f569d69373370d64d17fddee7b",
+        "last_result": {
+          "ok": false,
+          "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+        },
+        "service_action_budget": 8
+      },
+      "oracle_calls": 6,
+      "budget": 8
+    },
+    {
+      "case_id": "snapshot-02",
+      "family": "snapshot",
+      "task": {
+        "task_id": "heldout-snapshot-02",
+        "environment": "lab/snapshot-editor",
+        "version": "5",
+        "object_id": "heldout-snapshot-02",
+        "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+        "source_records": [
+          {
+            "id": "heldout-snapshot-02-row-0",
+            "quantity": 134,
+            "label": "item-1-0"
+          },
+          {
+            "id": "heldout-snapshot-02-row-1",
+            "quantity": 137,
+            "label": "item-1-1"
+          },
+          {
+            "id": "heldout-snapshot-02-row-2",
+            "quantity": 140,
+            "label": "item-1-2"
+          },
+          {
+            "id": "heldout-snapshot-02-row-3",
+            "quantity": 143,
+            "label": "item-1-3"
+          },
+          {
+            "id": "heldout-snapshot-02-row-4",
+            "quantity": 146,
+            "label": "item-1-4"
+          }
+        ],
+        "records": [
+          {
+            "id": "heldout-snapshot-02-row-0",
+            "quantity": 137,
+            "label": "item-1-0"
+          },
+          {
+            "id": "heldout-snapshot-02-row-1",
+            "quantity": 140,
+            "label": "item-1-1"
+          },
+          {
+            "id": "heldout-snapshot-02-row-2",
+            "quantity": 143,
+            "label": "item-1-2"
+          },
+          {
+            "id": "heldout-snapshot-02-row-3",
+            "quantity": 146,
+            "label": "item-1-3"
+          },
+          {
+            "id": "heldout-snapshot-02-row-4",
+            "quantity": 149,
+            "label": "item-1-4"
+          }
+        ],
+        "edit_delta": 3,
+        "input_digest": "5852663c1bf9c4f41bdf426a88a774c227e5188df07bcb13601fb32a04461b34",
+        "expected_digest": "6155ba4ff5e0aec9843278e4ead5e0986f25f410ae2eb3b395e54fc4c0d322d7",
+        "last_result": {
+          "ok": false,
+          "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+        },
+        "service_action_budget": 7
+      },
+      "oracle_calls": 5,
+      "budget": 7
+    },
+    {
+      "case_id": "release-01",
+      "family": "release",
+      "task": {
+        "task_id": "heldout-release-01",
+        "environment": "lab/receipt-release",
+        "version": "6",
+        "object_id": "heldout-release-01",
+        "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+        "source_records": [
+          {
+            "id": "heldout-release-01-row-0",
+            "quantity": 144,
+            "label": "item-4-0"
+          },
+          {
+            "id": "heldout-release-01-row-1",
+            "quantity": 147,
+            "label": "item-4-1"
+          },
+          {
+            "id": "heldout-release-01-row-2",
+            "quantity": 150,
+            "label": "item-4-2"
+          }
+        ],
+        "records": [
+          {
+            "id": "heldout-release-01-row-0",
+            "quantity": 144,
+            "label": "item-4-0",
+            "released": true
+          },
+          {
+            "id": "heldout-release-01-row-1",
+            "quantity": 147,
+            "label": "item-4-1",
+            "released": true
+          },
+          {
+            "id": "heldout-release-01-row-2",
+            "quantity": 150,
+            "label": "item-4-2",
+            "released": true
+          }
+        ],
+        "edit_delta": 1,
+        "input_digest": "17cea2431d9525fac87b94a68d4557143f645f90302f74044065b7267b52d435",
+        "expected_digest": "ca5b853ee8d3bc410c3939a016123a7b7886959c75155240b054e5460038e5c1",
+        "last_result": {
+          "ok": false,
+          "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+        },
+        "service_action_budget": 8
+      },
+      "oracle_calls": 6,
+      "budget": 8
+    },
+    {
+      "case_id": "release-02",
+      "family": "release",
+      "task": {
+        "task_id": "heldout-release-02",
+        "environment": "lab/receipt-release",
+        "version": "6",
+        "object_id": "heldout-release-02",
+        "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+        "source_records": [
+          {
+            "id": "heldout-release-02-row-0",
+            "quantity": 145,
+            "label": "item-5-0"
+          },
+          {
+            "id": "heldout-release-02-row-1",
+            "quantity": 148,
+            "label": "item-5-1"
+          },
+          {
+            "id": "heldout-release-02-row-2",
+            "quantity": 151,
+            "label": "item-5-2"
+          },
+          {
+            "id": "heldout-release-02-row-3",
+            "quantity": 154,
+            "label": "item-5-3"
+          }
+        ],
+        "records": [
+          {
+            "id": "heldout-release-02-row-0",
+            "quantity": 145,
+            "label": "item-5-0",
+            "released": true
+          },
+          {
+            "id": "heldout-release-02-row-1",
+            "quantity": 148,
+            "label": "item-5-1",
+            "released": true
+          },
+          {
+            "id": "heldout-release-02-row-2",
+            "quantity": 151,
+            "label": "item-5-2",
+            "released": true
+          },
+          {
+            "id": "heldout-release-02-row-3",
+            "quantity": 154,
+            "label": "item-5-3",
+            "released": true
+          }
+        ],
+        "edit_delta": 2,
+        "input_digest": "ac9cfe5d5e4c30db0fa97596f008fdb8641b4120b000308c8ab093e68493392c",
+        "expected_digest": "cddb49224d1925f8307b8617f39d8bba17929c5b96e4da1ad98c38aa7ca1793b",
+        "last_result": {
+          "ok": false,
+          "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+        },
+        "service_action_budget": 7
+      },
+      "oracle_calls": 5,
+      "budget": 7
+    }
+  ],
+  "total_tasks": 10,
+  "budget_rule": "per-case oracle service calls + 2, fixed before model execution",
+  "protocol": "one fresh Agent per task and arm; same model configuration; both have describe/status/diagnose and all operations; memory consumes the same action quota as diagnosis",
+  "intent": "targeted bounded experience-replay stress test, not a representative general capability benchmark",
+  "strong_advantage_criterion": "with >=9/10 and without <=5/10 on the frozen suite; otherwise do not call result overwhelming",
+  "no_test_adaptation": "Do not change tasks, contracts, budgets or pick best runs after seeing results.",
+  "frozen_inputs": {
+    "archive-01": {
+      "runner.py": "f73c3bb80e3b40a267f1ab3679c960b6de3d156ff72e9165491129986c332c71",
+      "task.json": "9405306e39e4d0edbaf1f541c2885ee3413e8a779ba33b4875a8371995c52204"
+    },
+    "archive-02": {
+      "runner.py": "f73c3bb80e3b40a267f1ab3679c960b6de3d156ff72e9165491129986c332c71",
+      "task.json": "d8bc76bdf4edd18888cf38843e5a7711f1d34fdc3d0f8df1960271928e9ae442"
+    },
+    "upload-01": {
+      "runner.py": "f73c3bb80e3b40a267f1ab3679c960b6de3d156ff72e9165491129986c332c71",
+      "task.json": "0e9ca83b5ac8dc5bb8634bdf6382943750f0f8eb55a0a7807a267aa4d6a9f658"
+    },
+    "upload-02": {
+      "runner.py": "f73c3bb80e3b40a267f1ab3679c960b6de3d156ff72e9165491129986c332c71",
+      "task.json": "ff99502ed5981bc096875823714411996d15452586e74fefc52e79e36d49c0bf"
+    },
+    "queue-01": {
+      "runner.py": "f73c3bb80e3b40a267f1ab3679c960b6de3d156ff72e9165491129986c332c71",
+      "task.json": "475c3fe5d333ba1d7f219165034aed3123d138b50c077bdbd3850bc9b8330a56"
+    },
+    "queue-02": {
+      "runner.py": "f73c3bb80e3b40a267f1ab3679c960b6de3d156ff72e9165491129986c332c71",
+      "task.json": "180ebb008882c025e0370ee8b77123554ee5d615006d19b4d117dfcd6d589c44"
+    },
+    "snapshot-01": {
+      "runner.py": "f73c3bb80e3b40a267f1ab3679c960b6de3d156ff72e9165491129986c332c71",
+      "task.json": "62c5e2bfd729aad5f913522b31eab263f208e5f934144d002416a48b8410a2c3"
+    },
+    "snapshot-02": {
+      "runner.py": "f73c3bb80e3b40a267f1ab3679c960b6de3d156ff72e9165491129986c332c71",
+      "task.json": "59c3e2c027d0ebdde2609f4e463a496517ae3bb3d1980d900d26f9b6b24dbd17"
+    },
+    "release-01": {
+      "runner.py": "f73c3bb80e3b40a267f1ab3679c960b6de3d156ff72e9165491129986c332c71",
+      "task.json": "f71bfb1b77edda575ee61c7c182cf20ed2901b6e179524b88e183ebd3ea73e89"
+    },
+    "release-02": {
+      "runner.py": "f73c3bb80e3b40a267f1ab3679c960b6de3d156ff72e9165491129986c332c71",
+      "task.json": "45adeeebcf3ccb396045b13671490b3623f3ed1bf64012fc0144bf09536047fa"
+    }
+  },
+  "initial_states_sha256": {
+    "archive-01.json": "6c35a25e39b3d4e5eae543a91811540a1f9dc0d12414257051e5cd55488dfaf8",
+    "archive-02.json": "c3a7a68d77e3ae575d7622560fdd58ebc38d93c8356313c019fe19f344dccd34",
+    "queue-01.json": "8f0e876307f4414f6d52c7c30ab9c8e2301714285686e4e232125b02993f9a73",
+    "queue-02.json": "ab0bb6594e8219b5d7cdf8714794fa565d8e316c8043a0d0b0b2e7b92aefdd25",
+    "release-01.json": "80aff03d59999fef1fa8c81abc42dd1600c761ec53f72fdc088df3ff32a6ce56",
+    "release-02.json": "6dddb79a75c9372e2c0f95f31fa55b2477092554d98ca15c9ec71632080c5244",
+    "snapshot-01.json": "d0ea17f6c717dd9f832cdc090cba0ac71835c9e46346ce61c087e207dbec26ce",
+    "snapshot-02.json": "93e8d43f48c2491292d7c52606415c06970fe0e08829c917790b500bdba17ba9",
+    "upload-01.json": "bad5c830ec1a10eacbc338a1cb97d3353c0cc609c4456192957481be8d23d9cf",
+    "upload-02.json": "79478e3a9a45f38e6b19d2af246f156757f169754c6427eb048b28a55876034d"
+  },
+  "review_fixes": [
+    "balanced deployment-specific options; display choices shuffled and operations sorted",
+    "memory queries consume the same quota as service diagnostics",
+    "actual record materialization/sealing/publication and payload verification",
+    "serialized runner; independent replay auditing planned"
+  ],
+  "frozen_memory_sha256": "a6bef1c1f40d5ba061bc662fc996f54a5256fa932970c60b0090051b1d75d784",
+  "training_card_checks": 50,
+  "skill_runtime_sha256": "10fc76e3f457f98adb079c30a58b9e5e0a568038f96c738d6f5ce50b78f33574",
+  "path_normalization": {
+    "description": "Historical host paths are relative recorded/ fixture references; actions, parameters, responses and outcomes are retained.",
+    "original_frozen_memory_sha256": "34857c218d92fe67d5b30b8e8c7a5b5e303744a035cebf34642a318ff9dfde64"
+  }
+}

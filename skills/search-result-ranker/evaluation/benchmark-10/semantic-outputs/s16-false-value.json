@@ -1,0 +1,76 @@
+{
+  "schema_version": "semantic-1.0",
+  "request_id": "s16-false-value",
+  "mode": "semantic_postprocess",
+  "ranked_results": [
+    {
+      "rank": 1,
+      "id": "internal",
+      "title": "internal handbook",
+      "url": null,
+      "merged_candidate_ids": []
+    }
+  ],
+  "review_required": [],
+  "excluded_results": [
+    {
+      "id": "public",
+      "reason_codes": [
+        "constraint_failed:0"
+      ]
+    },
+    {
+      "id": "missing",
+      "reason_codes": [
+        "constraint_unknown:0:exclude"
+      ]
+    }
+  ],
+  "recommendation_reason": "The internal candidate describes a staff handbook and explicitly sets open_access to false. The public candidate sets it to true, and the constraint excludes missing values.",
+  "warnings": [],
+  "audit": {
+    "request_hash": "4d878496b9109055b5ad5fc5f6f945df94f0d8a59a2c1ed112c5d71dc2e5dbc9",
+    "agent_ranking_hash": "e90373542397958fb486f32501ced3f4d485d1633dba526fbf3326c7d572d79f",
+    "filters": [
+      {
+        "id": "internal",
+        "status": "pass",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "open_access",
+            "state": "pass"
+          }
+        ]
+      },
+      {
+        "id": "public",
+        "status": "exclude",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "open_access",
+            "state": "fail"
+          }
+        ]
+      },
+      {
+        "id": "missing",
+        "status": "exclude",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "open_access",
+            "state": "unknown"
+          }
+        ]
+      }
+    ],
+    "deduplication": [],
+    "unranked_eligible_ids": [],
+    "agent_order_representatives": [
+      "internal"
+    ],
+    "heuristic_reranking_applied": false
+  }
+}

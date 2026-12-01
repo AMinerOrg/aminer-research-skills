@@ -1,0 +1,28 @@
+{
+  "profile": "production",
+  "scenario": "production_technology_selection",
+  "intent": "Prefer reliable deployable rerankers with ongoing maintenance.",
+  "dimensions": [
+    {
+      "id": "relevance",
+      "delta": 0
+    },
+    {
+      "id": "production_readiness",
+      "delta": 0.05
+    },
+    {
+      "id": "maintenance_activity",
+      "delta": 0.02
+    },
+    {
+      "id": "documentation_quality",
+      "delta": -0.03
+    },
+    {
+      "id": "community_health",
+      "delta": -0.04
+    }
+  ],
+  "reasoning_summary": "Production readiness and maintenance are emphasized over community popularity; explicit license allowlist remains a hard gate."
+}

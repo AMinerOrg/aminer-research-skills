@@ -1,0 +1,69 @@
+{
+  "task_id": "training-archive-2",
+  "environment": "lab/archive-publisher",
+  "version": "4",
+  "object_id": "training-archive-2",
+  "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+  "source_records": [
+    {
+      "id": "training-archive-2-row-4",
+      "quantity": 22,
+      "label": "item-3-4"
+    },
+    {
+      "id": "training-archive-2-row-3",
+      "quantity": 19,
+      "label": "item-3-3"
+    },
+    {
+      "id": "training-archive-2-row-2",
+      "quantity": 16,
+      "label": "item-3-2"
+    },
+    {
+      "id": "training-archive-2-row-1",
+      "quantity": 13,
+      "label": "item-3-1"
+    },
+    {
+      "id": "training-archive-2-row-0",
+      "quantity": 10,
+      "label": "item-3-0"
+    }
+  ],
+  "records": [
+    {
+      "id": "training-archive-2-row-0",
+      "quantity": 10,
+      "label": "item-3-0"
+    },
+    {
+      "id": "training-archive-2-row-1",
+      "quantity": 13,
+      "label": "item-3-1"
+    },
+    {
+      "id": "training-archive-2-row-2",
+      "quantity": 16,
+      "label": "item-3-2"
+    },
+    {
+      "id": "training-archive-2-row-3",
+      "quantity": 19,
+      "label": "item-3-3"
+    },
+    {
+      "id": "training-archive-2-row-4",
+      "quantity": 22,
+      "label": "item-3-4"
+    }
+  ],
+  "edit_delta": 2,
+  "input_digest": "2e6350873cd16b06c66d8339a31b4f7d47a37b54d79bac69d40ea5bfe5f251f1",
+  "expected_digest": "13379e03a64cdd5501cab2dc64968905675a08516a799af01b5d8fdab9bb44c6",
+  "last_result": {
+    "ok": false,
+    "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+  },
+  "service_action_budget": 80
+}

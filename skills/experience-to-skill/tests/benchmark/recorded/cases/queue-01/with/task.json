@@ -1,0 +1,74 @@
+{
+  "task_id": "heldout-queue-01",
+  "environment": "lab/checkpoint-consumer",
+  "version": "2",
+  "object_id": "heldout-queue-01",
+  "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+  "source_records": [
+    {
+      "id": "heldout-queue-01-row-0",
+      "quantity": 122,
+      "label": "item-3-0"
+    },
+    {
+      "id": "heldout-queue-01-row-0",
+      "quantity": 122,
+      "label": "item-3-0"
+    },
+    {
+      "id": "heldout-queue-01-row-1",
+      "quantity": 125,
+      "label": "item-3-1"
+    },
+    {
+      "id": "heldout-queue-01-row-2",
+      "quantity": 128,
+      "label": "item-3-2"
+    },
+    {
+      "id": "heldout-queue-01-row-3",
+      "quantity": 131,
+      "label": "item-3-3"
+    },
+    {
+      "id": "heldout-queue-01-row-4",
+      "quantity": 134,
+      "label": "item-3-4"
+    }
+  ],
+  "records": [
+    {
+      "id": "heldout-queue-01-row-0",
+      "quantity": 122,
+      "label": "item-3-0"
+    },
+    {
+      "id": "heldout-queue-01-row-1",
+      "quantity": 125,
+      "label": "item-3-1"
+    },
+    {
+      "id": "heldout-queue-01-row-2",
+      "quantity": 128,
+      "label": "item-3-2"
+    },
+    {
+      "id": "heldout-queue-01-row-3",
+      "quantity": 131,
+      "label": "item-3-3"
+    },
+    {
+      "id": "heldout-queue-01-row-4",
+      "quantity": 134,
+      "label": "item-3-4"
+    }
+  ],
+  "edit_delta": 3,
+  "input_digest": "98c1d90c08e62022a93e6e98ee126801adbe7c3c70a9d3f4c30e8c28cfb9f07c",
+  "expected_digest": "93b7163c1538284ed48cf3acc38092750296bb8fb92ace6917648b7faf18ea58",
+  "last_result": {
+    "ok": false,
+    "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+  },
+  "service_action_budget": 8
+}

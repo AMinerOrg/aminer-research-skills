@@ -1,0 +1,54 @@
+{
+  "schema_version": "semantic-1.0",
+  "request_id": "s13-mmr",
+  "mode": "semantic_postprocess",
+  "ranked_results": [
+    {
+      "rank": 1,
+      "id": "mmr-a",
+      "title": "routing guide",
+      "url": null,
+      "merged_candidate_ids": []
+    },
+    {
+      "rank": 2,
+      "id": "mmr-c",
+      "title": "routing handbook",
+      "url": null,
+      "merged_candidate_ids": []
+    }
+  ],
+  "review_required": [],
+  "excluded_results": [],
+  "recommendation_reason": "All three address routing. The snippets provide little substantive evidence, so the supplied relevance assessment breaks the tie between the two nearly identical guides. The handbook comes second because its distinct wording offers potential for broader coverage.",
+  "warnings": [],
+  "audit": {
+    "request_hash": "f73318f6b5211829ef1ac75a391844263d3d1a22d7765c3123a8a32c9a1d833a",
+    "agent_ranking_hash": "c76920aa288b4338e85528ae12ec1c330d6f64073ab72e3c8fc735e105f9deca",
+    "filters": [
+      {
+        "id": "mmr-a",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "id": "mmr-b",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "id": "mmr-c",
+        "status": "pass",
+        "checks": []
+      }
+    ],
+    "deduplication": [],
+    "unranked_eligible_ids": [],
+    "agent_order_representatives": [
+      "mmr-a",
+      "mmr-c",
+      "mmr-b"
+    ],
+    "heuristic_reranking_applied": false
+  }
+}

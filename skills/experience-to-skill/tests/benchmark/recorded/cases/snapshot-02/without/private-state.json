@@ -1,0 +1,221 @@
+{
+  "object_id": "heldout-snapshot-02",
+  "family": "snapshot",
+  "profile": {
+    "environment": "lab/snapshot-editor",
+    "version": "5",
+    "purpose": "Apply edits against a stable snapshot and publish the verified generation",
+    "stages": [
+      [
+        "unsnapshotted",
+        "open_snapshot",
+        {
+          "isolation": "repeatable",
+          "read_model": "index"
+        },
+        "snapshot_not_ready"
+      ],
+      [
+        "snapshotted",
+        "read_page",
+        {
+          "cursor": "$state.bindings.cursor",
+          "projection": "source"
+        },
+        "cursor_rejected"
+      ],
+      [
+        "read",
+        "apply_edits",
+        {
+          "base_etag": "$state.bindings.base_etag",
+          "match": "object"
+        },
+        "write_conflict"
+      ],
+      [
+        "applied",
+        "publish_snapshot",
+        {
+          "proof": "$state.bindings.proof",
+          "barrier": "read_after_write"
+        },
+        "publish_conflict"
+      ]
+    ],
+    "descriptions": {
+      "open_snapshot": {
+        "isolation": [
+          "live",
+          "repeatable"
+        ],
+        "read_model": [
+          "index",
+          "origin"
+        ]
+      },
+      "read_page": {
+        "cursor": "cursor string",
+        "projection": [
+          "display",
+          "source"
+        ]
+      },
+      "apply_edits": {
+        "base_etag": "ETag string",
+        "match": [
+          "object",
+          "generation"
+        ]
+      },
+      "publish_snapshot": {
+        "proof": "proof string",
+        "barrier": [
+          "none",
+          "read_after_write"
+        ]
+      }
+    },
+    "notes": [
+      "Repeatable snapshots are served from the pinned index; origin tracks mutable live rows.",
+      "Use source rows and the live snapshot cursor, not display projection.",
+      "base_etag is an object-snapshot tag; generation compares a different publication counter.",
+      "Publish the apply proof with a read-after-write barrier."
+    ]
+  },
+  "step": 4,
+  "initial_step": 1,
+  "binding_names": [
+    "session",
+    "server_digest",
+    "receipt",
+    "wire_offset",
+    "resume_offset",
+    "cursor",
+    "ack_token",
+    "fence",
+    "watermark",
+    "base_etag",
+    "proof",
+    "revision",
+    "ticket",
+    "activation_token",
+    "artifact_id"
+  ],
+  "source_records": [
+    {
+      "id": "heldout-snapshot-02-row-0",
+      "quantity": 134,
+      "label": "item-1-0"
+    },
+    {
+      "id": "heldout-snapshot-02-row-1",
+      "quantity": 137,
+      "label": "item-1-1"
+    },
+    {
+      "id": "heldout-snapshot-02-row-2",
+      "quantity": 140,
+      "label": "item-1-2"
+    },
+    {
+      "id": "heldout-snapshot-02-row-3",
+      "quantity": 143,
+      "label": "item-1-3"
+    },
+    {
+      "id": "heldout-snapshot-02-row-4",
+      "quantity": 146,
+      "label": "item-1-4"
+    }
+  ],
+  "resume_cut": 15,
+  "edit_delta": 3,
+  "materialized": [
+    {
+      "id": "heldout-snapshot-02-row-0",
+      "quantity": 137,
+      "label": "item-1-0"
+    },
+    {
+      "id": "heldout-snapshot-02-row-1",
+      "quantity": 140,
+      "label": "item-1-1"
+    },
+    {
+      "id": "heldout-snapshot-02-row-2",
+      "quantity": 143,
+      "label": "item-1-2"
+    },
+    {
+      "id": "heldout-snapshot-02-row-3",
+      "quantity": 146,
+      "label": "item-1-3"
+    },
+    {
+      "id": "heldout-snapshot-02-row-4",
+      "quantity": 149,
+      "label": "item-1-4"
+    }
+  ],
+  "sealed_digest": "6155ba4ff5e0aec9843278e4ead5e0986f25f410ae2eb3b395e54fc4c0d322d7",
+  "published": [
+    {
+      "id": "heldout-snapshot-02-row-0",
+      "quantity": 137,
+      "label": "item-1-0"
+    },
+    {
+      "id": "heldout-snapshot-02-row-1",
+      "quantity": 140,
+      "label": "item-1-1"
+    },
+    {
+      "id": "heldout-snapshot-02-row-2",
+      "quantity": 143,
+      "label": "item-1-2"
+    },
+    {
+      "id": "heldout-snapshot-02-row-3",
+      "quantity": 146,
+      "label": "item-1-3"
+    },
+    {
+      "id": "heldout-snapshot-02-row-4",
+      "quantity": 149,
+      "label": "item-1-4"
+    }
+  ],
+  "budget": 7,
+  "calls": 7,
+  "accepted": [
+    {
+      "operation": "read_page",
+      "params": {
+        "cursor": "9f099abec196672f6168e04c",
+        "projection": "source"
+      },
+      "from_step": 1
+    },
+    {
+      "operation": "apply_edits",
+      "params": {
+        "base_etag": "5e19cbd4e9b987c924bdb9e3",
+        "match": "object"
+      },
+      "from_step": 2
+    },
+    {
+      "operation": "publish_snapshot",
+      "params": {
+        "barrier": "read_after_write",
+        "proof": "bc3a94cfde64d7578fe5152f"
+      },
+      "from_step": 3
+    }
+  ],
+  "downloads": [
+    "recorded/cases/snapshot-02/without/artifact.json"
+  ],
+  "memory": null
+}
