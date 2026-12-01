@@ -1,0 +1,14 @@
+{
+  "case_id": "s06-budget",
+  "ranked_ids": [
+    "free"
+  ],
+  "review_ids": [
+    "unknown"
+  ],
+  "excluded_ids": [
+    "paid",
+    "garden"
+  ],
+  "reason": "The free candidate matches the query and meets the price limit. The offer has no supplied price and requires review. The enterprise candidate exceeds the price limit, and the gardening manual is irrelevant."
+}

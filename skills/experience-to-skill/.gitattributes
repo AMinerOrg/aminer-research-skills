@@ -1,0 +1,2 @@
+* text=auto eol=lf
+tests/benchmark/recorded/** -text whitespace=cr-at-eol

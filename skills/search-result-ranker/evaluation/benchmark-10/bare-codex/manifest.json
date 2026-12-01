@@ -1,0 +1,164 @@
+{
+  "date": "2026-11-30",
+  "condition": "bare_codex_no_skills_no_plugins_no_search_no_project_instructions",
+  "cli_version": "codex-cli 0.166.0",
+  "trials_per_case": 1,
+  "results": [
+    {
+      "case_id": "s01-production",
+      "exit_code": 0,
+      "latency_ms": 12605.247600000439,
+      "event_format": "human_header_for_model_identification",
+      "usage": null,
+      "tool_events": [],
+      "success": true
+    },
+    {
+      "case_id": "s03-news",
+      "exit_code": 0,
+      "latency_ms": 12068.963100000474,
+      "event_format": "jsonl",
+      "usage": {
+        "input_tokens": 12472,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 119,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "success": true
+    },
+    {
+      "case_id": "s06-budget",
+      "exit_code": 0,
+      "latency_ms": 8540.465899999617,
+      "event_format": "jsonl",
+      "usage": {
+        "input_tokens": 12024,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 103,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "success": true
+    },
+    {
+      "case_id": "s07-chinese",
+      "exit_code": 0,
+      "latency_ms": 9330.255100001523,
+      "event_format": "jsonl",
+      "usage": {
+        "input_tokens": 11990,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 113,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "success": true
+    },
+    {
+      "case_id": "s10-exact-duplicates",
+      "exit_code": 0,
+      "latency_ms": 8835.884500000247,
+      "event_format": "jsonl",
+      "usage": {
+        "input_tokens": 11983,
+        "cached_input_tokens": 10624,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 92,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "success": true
+    },
+    {
+      "case_id": "s13-mmr",
+      "exit_code": 0,
+      "latency_ms": 9210.054999999556,
+      "event_format": "jsonl",
+      "usage": {
+        "input_tokens": 12467,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 102,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "success": true
+    },
+    {
+      "case_id": "s19-injection",
+      "exit_code": 0,
+      "latency_ms": 13933.544799998344,
+      "event_format": "jsonl",
+      "usage": {
+        "input_tokens": 11971,
+        "cached_input_tokens": 10624,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 92,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "success": true
+    },
+    {
+      "case_id": "s16-false-value",
+      "exit_code": 0,
+      "latency_ms": 14854.667900001004,
+      "event_format": "human_header_for_model_identification",
+      "usage": null,
+      "tool_events": [],
+      "success": true
+    },
+    {
+      "case_id": "s20-timezones",
+      "exit_code": 0,
+      "latency_ms": 13738.032799999928,
+      "event_format": "jsonl",
+      "usage": {
+        "input_tokens": 11994,
+        "cached_input_tokens": 10624,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 87,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "success": true
+    },
+    {
+      "case_id": "s21-domain",
+      "exit_code": 0,
+      "latency_ms": 12801.78739999974,
+      "event_format": "jsonl",
+      "usage": {
+        "input_tokens": 11999,
+        "cached_input_tokens": 10624,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "success": true
+    }
+  ],
+  "model_id": "gpt-6.2-sol",
+  "reasoning_effort": "none",
+  "case_count": 10,
+  "source": "actual_codex_cli_responses",
+  "release_format": "compact-functional-evidence-v1",
+  "prompt_records": "prompt-records.json",
+  "prompt_sha256": {
+    "s01-production": "5f8fc903ce889dad205f8869a2122b543239e00f97f4e6f0e53fa1aedc76d47a",
+    "s03-news": "f3cc94b3bda7124b995d4e4b9054806291ef952e3d6ea05fc8943cbcdf2192ed",
+    "s06-budget": "1c33d476b894418c7416f91d32115b90faf0e52eac83a8e2c576230a85b33cbc",
+    "s07-chinese": "4f1f3986073c2b3b95592814d7ecc8644d6ec7c7bdbc2da2b92b30e3be238ccd",
+    "s10-exact-duplicates": "7fe2ea6862f6e5a1db3f58e31aa5267ab1bc77fef29de9e7adb1f942f59f0649",
+    "s13-mmr": "fc4399a3efa12f223c7fd313ec2651765615484c4a36b2dea01d3bb24116e13a",
+    "s16-false-value": "1a53408a8d01de0990bf099fe395062022d411b4ea583a49853e469633736d8a",
+    "s19-injection": "c298a4d0f1e187db301d4f21ec8acb1d2fbb4e4ea3f68ebc351dea19faa39e96",
+    "s20-timezones": "09dfd9edac2f810b3d5564cef55938895bb5ffe331f56356674e645add32c165",
+    "s21-domain": "3e55cd496aaf6f721dd2770b6ce8ab27b4a0945219014b6f69933f9f9f985bb8"
+  }
+}

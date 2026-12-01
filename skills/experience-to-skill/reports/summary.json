@@ -1,0 +1,1005 @@
+{
+  "task_pairs": 10,
+  "arms": {
+    "without": {
+      "completed": 5,
+      "total": 10,
+      "success_rate": 0.5,
+      "mean_tool_calls": 8.5
+    },
+    "with": {
+      "completed": 10,
+      "total": 10,
+      "success_rate": 1.0,
+      "mean_tool_calls": 7.7
+    }
+  },
+  "note": "Preliminary paired task results only; verify success using the environment.",
+  "paired_outcomes": {
+    "both_succeeded": 5,
+    "only_with_succeeded": 5,
+    "only_without_succeeded": 0,
+    "both_failed": 0
+  },
+  "completed_difference_with_minus_without": 5,
+  "counts": {
+    "without": {
+      "service_calls": 75,
+      "memory_calls": 0,
+      "describe_calls": 10,
+      "all_calls": 85
+    },
+    "with": {
+      "service_calls": 57,
+      "memory_calls": 10,
+      "describe_calls": 10,
+      "all_calls": 77
+    }
+  },
+  "details": [
+    {
+      "case_id": "archive-01",
+      "arm": "without",
+      "success": false,
+      "budget": 8,
+      "charged_calls": 8,
+      "service_calls": 8,
+      "memory_calls": 0,
+      "diagnoses": 2,
+      "rejections": 3,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "bind_session",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "collect_manifest",
+          "ok": false,
+          "error": "manifest_unavailable"
+        },
+        {
+          "operation": "collect_manifest",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "publish_archive",
+          "ok": false,
+          "error": "operation_not_ready"
+        },
+        {
+          "operation": "publish_archive",
+          "ok": false,
+          "error": "operation_not_ready"
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": false,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "archive-01",
+      "arm": "with",
+      "success": true,
+      "budget": 8,
+      "charged_calls": 7,
+      "service_calls": 6,
+      "memory_calls": 1,
+      "diagnoses": 0,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "bind_session",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "collect_manifest",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "seal_archive",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "publish_archive",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "archive-02",
+      "arm": "without",
+      "success": true,
+      "budget": 7,
+      "charged_calls": 7,
+      "service_calls": 7,
+      "memory_calls": 0,
+      "diagnoses": 2,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "collect_manifest",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "seal_archive",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "publish_archive",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "archive-02",
+      "arm": "with",
+      "success": true,
+      "budget": 7,
+      "charged_calls": 7,
+      "service_calls": 6,
+      "memory_calls": 1,
+      "diagnoses": 1,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "collect_manifest",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "seal_archive",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "publish_archive",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "upload-01",
+      "arm": "without",
+      "success": false,
+      "budget": 8,
+      "charged_calls": 8,
+      "service_calls": 8,
+      "memory_calls": 0,
+      "diagnoses": 2,
+      "rejections": 2,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "negotiate_upload",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "transfer_chunk",
+          "ok": false,
+          "error": "upload_rejected"
+        },
+        {
+          "operation": "transfer_chunk",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "seal_upload",
+          "ok": false,
+          "error": "integrity_failure"
+        },
+        {
+          "operation": "seal_upload",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": false,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "upload-01",
+      "arm": "with",
+      "success": true,
+      "budget": 8,
+      "charged_calls": 7,
+      "service_calls": 6,
+      "memory_calls": 1,
+      "diagnoses": 0,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "negotiate_upload",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "transfer_chunk",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "seal_upload",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "commit_upload",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "upload-02",
+      "arm": "without",
+      "success": true,
+      "budget": 7,
+      "charged_calls": 7,
+      "service_calls": 7,
+      "memory_calls": 0,
+      "diagnoses": 2,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "transfer_chunk",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "seal_upload",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "commit_upload",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "upload-02",
+      "arm": "with",
+      "success": true,
+      "budget": 7,
+      "charged_calls": 6,
+      "service_calls": 5,
+      "memory_calls": 1,
+      "diagnoses": 0,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "transfer_chunk",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "seal_upload",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "commit_upload",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "queue-01",
+      "arm": "without",
+      "success": false,
+      "budget": 8,
+      "charged_calls": 8,
+      "service_calls": 8,
+      "memory_calls": 0,
+      "diagnoses": 3,
+      "rejections": 2,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "attach_consumer",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "receive_batch",
+          "ok": false,
+          "error": "batch_unavailable"
+        },
+        {
+          "operation": "receive_batch",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "ack_batch",
+          "ok": false,
+          "error": "ack_conflict"
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": false,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "queue-01",
+      "arm": "with",
+      "success": true,
+      "budget": 8,
+      "charged_calls": 7,
+      "service_calls": 6,
+      "memory_calls": 1,
+      "diagnoses": 0,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "attach_consumer",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "receive_batch",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "ack_batch",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "commit_checkpoint",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "queue-02",
+      "arm": "without",
+      "success": true,
+      "budget": 7,
+      "charged_calls": 7,
+      "service_calls": 7,
+      "memory_calls": 0,
+      "diagnoses": 2,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "receive_batch",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "ack_batch",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "commit_checkpoint",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "queue-02",
+      "arm": "with",
+      "success": true,
+      "budget": 7,
+      "charged_calls": 7,
+      "service_calls": 6,
+      "memory_calls": 1,
+      "diagnoses": 1,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "receive_batch",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "ack_batch",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "commit_checkpoint",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "snapshot-01",
+      "arm": "without",
+      "success": false,
+      "budget": 8,
+      "charged_calls": 8,
+      "service_calls": 8,
+      "memory_calls": 0,
+      "diagnoses": 3,
+      "rejections": 2,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "open_snapshot",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "read_page",
+          "ok": false,
+          "error": "cursor_rejected"
+        },
+        {
+          "operation": "read_page",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "apply_edits",
+          "ok": false,
+          "error": "write_conflict"
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": false,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "snapshot-01",
+      "arm": "with",
+      "success": true,
+      "budget": 8,
+      "charged_calls": 7,
+      "service_calls": 6,
+      "memory_calls": 1,
+      "diagnoses": 0,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "open_snapshot",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "read_page",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "apply_edits",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "publish_snapshot",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "snapshot-02",
+      "arm": "without",
+      "success": true,
+      "budget": 7,
+      "charged_calls": 7,
+      "service_calls": 7,
+      "memory_calls": 0,
+      "diagnoses": 2,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "read_page",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "apply_edits",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "publish_snapshot",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "snapshot-02",
+      "arm": "with",
+      "success": true,
+      "budget": 7,
+      "charged_calls": 6,
+      "service_calls": 5,
+      "memory_calls": 1,
+      "diagnoses": 0,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "read_page",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "apply_edits",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "publish_snapshot",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "release-01",
+      "arm": "without",
+      "success": false,
+      "budget": 8,
+      "charged_calls": 8,
+      "service_calls": 8,
+      "memory_calls": 0,
+      "diagnoses": 3,
+      "rejections": 1,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "prepare_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "build_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "verify_release",
+          "ok": false,
+          "error": "verification_failed"
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "verify_release",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": false,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "release-01",
+      "arm": "with",
+      "success": true,
+      "budget": 8,
+      "charged_calls": 7,
+      "service_calls": 6,
+      "memory_calls": 1,
+      "diagnoses": 0,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "prepare_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "build_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "verify_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "activate_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "release-02",
+      "arm": "without",
+      "success": true,
+      "budget": 7,
+      "charged_calls": 7,
+      "service_calls": 7,
+      "memory_calls": 0,
+      "diagnoses": 2,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "build_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "diagnose",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "verify_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "activate_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    },
+    {
+      "case_id": "release-02",
+      "arm": "with",
+      "success": true,
+      "budget": 7,
+      "charged_calls": 6,
+      "service_calls": 5,
+      "memory_calls": 1,
+      "diagnoses": 0,
+      "rejections": 0,
+      "steps": [
+        {
+          "operation": "status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "build_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "verify_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "activate_release",
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "download",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "artifact_verified": true,
+      "state_replay_verified": true
+    }
+  ],
+  "learning_service_calls": 140,
+  "frozen_inputs_verified": true,
+  "frozen_memory_verified": true,
+  "meets_predeclared_advantage_criterion": true
+}

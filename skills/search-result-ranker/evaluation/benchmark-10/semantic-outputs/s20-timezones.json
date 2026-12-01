@@ -1,0 +1,59 @@
+{
+  "schema_version": "semantic-1.0",
+  "request_id": "s20-timezones",
+  "mode": "semantic_postprocess",
+  "ranked_results": [
+    {
+      "rank": 1,
+      "id": "equal",
+      "title": "release notes",
+      "url": null,
+      "merged_candidate_ids": []
+    }
+  ],
+  "review_required": [],
+  "excluded_results": [
+    {
+      "id": "late",
+      "reason_codes": [
+        "constraint_failed:0"
+      ]
+    }
+  ],
+  "recommendation_reason": "Both candidates match the release notes query. The publication time for equal converts to 00:00 UTC, exactly the inclusive cutoff. The publication time for late is 01:00 UTC, one hour after the cutoff.",
+  "warnings": [],
+  "audit": {
+    "request_hash": "603fa973243520528e5a300fa62874402a07ccfe7782241aa888655ab86a075b",
+    "agent_ranking_hash": "079e0143c0b1f8c1426361ebbde677ef02dd9e35205ce7731c5c5afe09d5a987",
+    "filters": [
+      {
+        "id": "equal",
+        "status": "pass",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "published_at",
+            "state": "pass"
+          }
+        ]
+      },
+      {
+        "id": "late",
+        "status": "exclude",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "published_at",
+            "state": "fail"
+          }
+        ]
+      }
+    ],
+    "deduplication": [],
+    "unranked_eligible_ids": [],
+    "agent_order_representatives": [
+      "equal"
+    ],
+    "heuristic_reranking_applied": false
+  }
+}

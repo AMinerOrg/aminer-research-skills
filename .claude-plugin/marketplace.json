@@ -146,6 +146,18 @@
       "description": "专利与技术情报：指标对标、URS/SOP 合规文书、专利布局规避；对比文件检索（以申请日为截止）、权利要求与交底书起草、审查意见答复、发明构思梳理",
       "source": "./skills/aminer-patent-tech-intelligence",
       "strict": false
+    },
+    {
+      "name": "experience-to-skill",
+      "description": "将执行证据提炼为可复用的工作流、状态变化和恢复规则，支持学习、复用和修订",
+      "source": "./skills/experience-to-skill",
+      "strict": false
+    },
+    {
+      "name": "search-result-ranker",
+      "description": "对已有检索结果进行语义排序、条件筛选和去重，生成前 K 项推荐与处理说明",
+      "source": "./skills/search-result-ranker",
+      "strict": false
     }
   ]
 }

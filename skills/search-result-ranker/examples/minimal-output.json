@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.1.0",
+  "request_id": "minimal",
+  "status": "degraded",
+  "policy": {
+    "policy_version": "1.1.0",
+    "mode": "adaptive",
+    "profile": "learning",
+    "source": "rule_fallback",
+    "scenario": "learning",
+    "intent": "vector search tutorial",
+    "reasoning_summary": "Selected learning profile from explicit selection or deterministic keyword rules.",
+    "dimensions": [
+      {
+        "id": "clarity",
+        "weight": 0.25,
+        "baseline_weight": 0.25,
+        "lower_bound": 0.25,
+        "upper_bound": 0.25
+      },
+      {
+        "id": "example_completeness",
+        "weight": 0.25,
+        "baseline_weight": 0.25,
+        "lower_bound": 0.25,
+        "upper_bound": 0.25
+      },
+      {
+        "id": "quality",
+        "weight": 0.2,
+        "baseline_weight": 0.2,
+        "lower_bound": 0.2,
+        "upper_bound": 0.2
+      },
+      {
+        "id": "relevance",
+        "weight": 0.3,
+        "baseline_weight": 0.3,
+        "lower_bound": 0.3,
+        "upper_bound": 0.3
+      }
+    ],
+    "hard_constraints": [],
+    "warnings": [
+      "No agent policy proposal supplied; using deterministic scenario profile fallback."
+    ],
+    "planning_key": "cae096c949fce58494eb88b8c7c4693a948d66ca386c4e939b2807c989a305fc",
+    "policy_hash": "5ae34c86db4bf10129f8c53513016ebaa5ef0799fbe3abe109d96dcc4a6118dd"
+  },
+  "ranked_results": [
+    {
+      "rank": 1,
+      "id": "guide",
+      "title": "Vector search tutorial",
+      "url": null,
+      "canonical_url": null,
+      "source_type": "document",
+      "final_score": 0.5525,
+      "weighted_score": 0.5525,
+      "rrf_score": 0.0,
+      "rrf_normalized": 0.0,
+      "mmr_score": 0.442,
+      "confidence": 0.105,
+      "score_breakdown": {
+        "clarity": {
+          "raw_score": null,
+          "effective_score": 0.5,
+          "confidence": 0.0,
+          "state": "unknown",
+          "evaluator": "missing",
+          "evidence": [],
+          "limitation": "No usable evidence; configured prior used."
+        },
+        "example_completeness": {
+          "raw_score": null,
+          "effective_score": 0.5,
+          "confidence": 0.0,
+          "state": "unknown",
+          "evaluator": "missing",
+          "evidence": [],
+          "limitation": "No usable evidence; configured prior used."
+        },
+        "quality": {
+          "raw_score": null,
+          "effective_score": 0.5,
+          "confidence": 0.0,
+          "state": "unknown",
+          "evaluator": "missing",
+          "evidence": [],
+          "limitation": "No usable evidence; configured prior used."
+        },
+        "relevance": {
+          "raw_score": 1.0,
+          "effective_score": 0.675,
+          "confidence": 0.35,
+          "state": "inferred",
+          "evaluator": "lexical_coverage_v1",
+          "evidence": [
+            {
+              "path": "/title",
+              "value": "Vector search tutorial",
+              "source_candidate_id": "guide"
+            },
+            {
+              "path": "/snippet",
+              "value": "A beginner guide to vector search, indexes, similarity and evaluation.",
+              "source_candidate_id": "guide"
+            }
+          ],
+          "limitation": "Lexical coverage fallback does not establish semantic relevance."
+        }
+      },
+      "constraint_status": "pass",
+      "recommendation_reason": "Passes all explicit hard constraints. Recorded scoring signals: relevance=0.675 (lexical_coverage_v1). Unknown dimensions use priors: clarity, example_completeness, quality.",
+      "limitations": [
+        "Lexical coverage fallback does not establish semantic relevance.",
+        "No usable evidence; configured prior used."
+      ],
+      "merged_candidate_ids": [],
+      "source_ranks": []
+    },
+    {
+      "rank": 2,
+      "id": "other",
+      "title": "A gardening guide",
+      "url": null,
+      "canonical_url": null,
+      "source_type": "document",
+      "final_score": 0.4475,
+      "weighted_score": 0.4475,
+      "rrf_score": 0.0,
+      "rrf_normalized": 0.0,
+      "mmr_score": 0.30800000000000005,
+      "confidence": 0.105,
+      "score_breakdown": {
+        "clarity": {
+          "raw_score": null,
+          "effective_score": 0.5,
+          "confidence": 0.0,
+          "state": "unknown",
+          "evaluator": "missing",
+          "evidence": [],
+          "limitation": "No usable evidence; configured prior used."
+        },
+        "example_completeness": {
+          "raw_score": null,
+          "effective_score": 0.5,
+          "confidence": 0.0,
+          "state": "unknown",
+          "evaluator": "missing",
+          "evidence": [],
+          "limitation": "No usable evidence; configured prior used."
+        },
+        "quality": {
+          "raw_score": null,
+          "effective_score": 0.5,
+          "confidence": 0.0,
+          "state": "unknown",
+          "evaluator": "missing",
+          "evidence": [],
+          "limitation": "No usable evidence; configured prior used."
+        },
+        "relevance": {
+          "raw_score": 0.0,
+          "effective_score": 0.325,
+          "confidence": 0.35,
+          "state": "inferred",
+          "evaluator": "lexical_coverage_v1",
+          "evidence": [
+            {
+              "path": "/title",
+              "value": "A gardening guide",
+              "source_candidate_id": "other"
+            },
+            {
+              "path": "/snippet",
+              "value": "How to grow basil and tomatoes.",
+              "source_candidate_id": "other"
+            }
+          ],
+          "limitation": "Lexical coverage fallback does not establish semantic relevance."
+        }
+      },
+      "constraint_status": "pass",
+      "recommendation_reason": "Passes all explicit hard constraints. Recorded scoring signals: relevance=0.325 (lexical_coverage_v1). Unknown dimensions use priors: clarity, example_completeness, quality.",
+      "limitations": [
+        "Lexical coverage fallback does not establish semantic relevance.",
+        "No usable evidence; configured prior used."
+      ],
+      "merged_candidate_ids": [],
+      "source_ranks": []
+    }
+  ],
+  "review_required": [],
+  "excluded_results": [],
+  "warnings": [
+    "No agent policy proposal supplied; using deterministic scenario profile fallback.",
+    "Some dimensions use inferred signals or missing-evidence priors; see per-feature limitations."
+  ],
+  "diagnostics": {
+    "input_count": 2,
+    "passed_filter_count": 2,
+    "eligible_count": 2,
+    "duplicate_count": 0,
+    "excluded_count": 0,
+    "review_count": 0,
+    "returned_count": 2,
+    "source_list_count": 0,
+    "fallback_used": true,
+    "rrf_active": false,
+    "scoring_mode": "deterministic_with_optional_supplied_assessments"
+  },
+  "audit": {
+    "request_hash": "42424becf76eb023f58a65e0449edd86cfc4fd21074e7a113bc4e62c5976c60f",
+    "config_hash": "d147e9858748d6b44d20efea77630978f7639fdc0cae7c8c46ecfeec4fe617c3",
+    "engine_version": "1.1.0",
+    "as_of": "2026-11-25T00:00:00Z",
+    "filters": [
+      {
+        "id": "guide",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "id": "other",
+        "status": "pass",
+        "checks": []
+      }
+    ],
+    "deduplication": [],
+    "scoring": [
+      {
+        "id": "guide",
+        "features": {
+          "clarity": {
+            "raw_score": null,
+            "effective_score": 0.5,
+            "confidence": 0.0,
+            "state": "unknown",
+            "evaluator": "missing",
+            "evidence": [],
+            "limitation": "No usable evidence; configured prior used."
+          },
+          "example_completeness": {
+            "raw_score": null,
+            "effective_score": 0.5,
+            "confidence": 0.0,
+            "state": "unknown",
+            "evaluator": "missing",
+            "evidence": [],
+            "limitation": "No usable evidence; configured prior used."
+          },
+          "quality": {
+            "raw_score": null,
+            "effective_score": 0.5,
+            "confidence": 0.0,
+            "state": "unknown",
+            "evaluator": "missing",
+            "evidence": [],
+            "limitation": "No usable evidence; configured prior used."
+          },
+          "relevance": {
+            "raw_score": 1.0,
+            "effective_score": 0.675,
+            "confidence": 0.35,
+            "state": "inferred",
+            "evaluator": "lexical_coverage_v1",
+            "evidence": [
+              {
+                "path": "/title",
+                "value": "Vector search tutorial",
+                "source_candidate_id": "guide"
+              },
+              {
+                "path": "/snippet",
+                "value": "A beginner guide to vector search, indexes, similarity and evaluation.",
+                "source_candidate_id": "guide"
+              }
+            ],
+            "limitation": "Lexical coverage fallback does not establish semantic relevance."
+          }
+        },
+        "weighted_score": 0.5525,
+        "confidence": 0.105,
+        "rrf_score": 0.0,
+        "rrf_normalized": 0.0,
+        "final_score": 0.5525
+      },
+      {
+        "id": "other",
+        "features": {
+          "clarity": {
+            "raw_score": null,
+            "effective_score": 0.5,
+            "confidence": 0.0,
+            "state": "unknown",
+            "evaluator": "missing",
+            "evidence": [],
+            "limitation": "No usable evidence; configured prior used."
+          },
+          "example_completeness": {
+            "raw_score": null,
+            "effective_score": 0.5,
+            "confidence": 0.0,
+            "state": "unknown",
+            "evaluator": "missing",
+            "evidence": [],
+            "limitation": "No usable evidence; configured prior used."
+          },
+          "quality": {
+            "raw_score": null,
+            "effective_score": 0.5,
+            "confidence": 0.0,
+            "state": "unknown",
+            "evaluator": "missing",
+            "evidence": [],
+            "limitation": "No usable evidence; configured prior used."
+          },
+          "relevance": {
+            "raw_score": 0.0,
+            "effective_score": 0.325,
+            "confidence": 0.35,
+            "state": "inferred",
+            "evaluator": "lexical_coverage_v1",
+            "evidence": [
+              {
+                "path": "/title",
+                "value": "A gardening guide",
+                "source_candidate_id": "other"
+              },
+              {
+                "path": "/snippet",
+                "value": "How to grow basil and tomatoes.",
+                "source_candidate_id": "other"
+              }
+            ],
+            "limitation": "Lexical coverage fallback does not establish semantic relevance."
+          }
+        },
+        "weighted_score": 0.4475,
+        "confidence": 0.105,
+        "rrf_score": 0.0,
+        "rrf_normalized": 0.0,
+        "final_score": 0.4475
+      }
+    ],
+    "unselected_ids": []
+  }
+}

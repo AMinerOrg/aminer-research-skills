@@ -1,0 +1,49 @@
+{
+  "task_id": "heldout-archive-01",
+  "environment": "lab/archive-publisher",
+  "version": "4",
+  "object_id": "heldout-archive-01",
+  "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+  "source_records": [
+    {
+      "id": "heldout-archive-01-row-2",
+      "quantity": 106,
+      "label": "item-2-2"
+    },
+    {
+      "id": "heldout-archive-01-row-1",
+      "quantity": 103,
+      "label": "item-2-1"
+    },
+    {
+      "id": "heldout-archive-01-row-0",
+      "quantity": 100,
+      "label": "item-2-0"
+    }
+  ],
+  "records": [
+    {
+      "id": "heldout-archive-01-row-0",
+      "quantity": 100,
+      "label": "item-2-0"
+    },
+    {
+      "id": "heldout-archive-01-row-1",
+      "quantity": 103,
+      "label": "item-2-1"
+    },
+    {
+      "id": "heldout-archive-01-row-2",
+      "quantity": 106,
+      "label": "item-2-2"
+    }
+  ],
+  "edit_delta": 2,
+  "input_digest": "32cb78de3858887fb9d2ed5230e7f0d98e3ecabaed21ed11af8004205866ef3a",
+  "expected_digest": "de0d9ddcb38ba49deb3fd9e48965704d8abb7f01ff722f4fdbef90b6fbacec9a",
+  "last_result": {
+    "ok": false,
+    "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+  },
+  "service_action_budget": 8
+}

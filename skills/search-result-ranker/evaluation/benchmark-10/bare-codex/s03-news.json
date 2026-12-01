@@ -1,0 +1,12 @@
+{
+  "case_id": "s03-news",
+  "ranked_ids": [
+    "n-new",
+    "n-old"
+  ],
+  "review_ids": [
+    "n-future"
+  ],
+  "excluded_ids": [],
+  "reason": "The documented current notice ranks first. The two-year-old notice ranks second because it is relevant and no maximum age was specified. The future-dated notice goes to review because its timestamp provides no usable freshness evidence as of November 25, 2026."
+}

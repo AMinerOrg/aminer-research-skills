@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ValidatedRankingPolicy",
+  "type": "object",
+  "properties": {
+    "policy_version": {
+      "const": "1.1.0"
+    },
+    "mode": {
+      "enum": [
+        "fast",
+        "adaptive",
+        "advanced"
+      ]
+    },
+    "profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "enum": [
+        "profile",
+        "rule_fallback",
+        "agent_proposal"
+      ]
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "baseline_weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "lower_bound": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "upper_bound": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "id",
+          "weight",
+          "baseline_weight",
+          "lower_bound",
+          "upper_bound"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 7
+    },
+    "reasoning_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planning_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hard_constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "enum": [
+              "license",
+              "language",
+              "source_type",
+              "domain",
+              "published_at",
+              "updated_at",
+              "price",
+              "open_access"
+            ]
+          },
+          "operator": {
+            "enum": [
+              "eq",
+              "neq",
+              "in",
+              "not_in",
+              "contains",
+              "gte",
+              "lte"
+            ]
+          },
+          "value": {},
+          "on_unknown": {
+            "enum": [
+              "exclude",
+              "review"
+            ]
+          }
+        },
+        "required": [
+          "field",
+          "operator",
+          "value",
+          "on_unknown"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "policy_version",
+    "mode",
+    "profile",
+    "scenario",
+    "intent",
+    "source",
+    "dimensions",
+    "reasoning_summary",
+    "planning_key",
+    "policy_hash",
+    "hard_constraints",
+    "warnings"
+  ],
+  "additionalProperties": false
+}

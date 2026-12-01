@@ -3,7 +3,7 @@
   <p>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
     <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.15.0-0969da"></a>
-    <a href="SKILLS.md"><img alt="Skills" src="https://img.shields.io/badge/skills-23-0ea5e9"></a>
+    <a href="SKILLS.md"><img alt="Skills" src="https://img.shields.io/badge/skills-25-0ea5e9"></a>
     <a href="INSTALL.md"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-111827"></a>
     <a href="README.en.md"><img alt="Language" src="https://img.shields.io/badge/language-中文%20%7C%20English-1f6feb"></a>
   </p>
@@ -52,7 +52,7 @@
 
 ## 本地技能
 
-其余 15 个技能安装到本地 Agent（Claude Code、Codex、OpenClaw 等）使用，安装见下方[快速安装](#快速安装)。点击类别后的链接查看完整说明与示例提示词。
+其余 17 个技能安装到本地 Agent（Claude Code、Codex、OpenClaw 等）使用，安装见下方[快速安装](#快速安装)。点击类别后的链接查看完整说明与示例提示词。
 
 **检索与发现** · [示例与详情 →](SKILLS.md#检索与发现)
 
@@ -61,6 +61,7 @@
 - [`aminer-daily-paper`](skills/aminer-daily-paper/SKILL.md)：按主题或学者画像推荐论文
 - [`aminer-deep-search`](skills/aminer-deep-search/SKILL.zh.md)：为综述收集数百篇候选论文
 - [`sota-finder`](skills/sota-finder/SKILL.zh.md)：查找任务的 SOTA 结果，生成带来源的榜单
+- [`search-result-ranker`](skills/search-result-ranker/SKILL.zh.md)：对已有检索结果进行相关性排序、条件筛选和去重，生成推荐清单
 
 **阅读与整理** · [示例与详情 →](SKILLS.md#阅读与整理)
 
@@ -83,6 +84,12 @@
 - [`pdf-citation-verifier`](skills/pdf-citation-verifier/SKILL.zh.md)：核验论文 PDF 的参考文献是否真实存在
 - [`structured-reference-audit`](skills/structured-reference-audit/SKILL.zh.md)：保守核验参考文献，查不到不等于伪造
 - [`citation-faithfulness`](skills/citation-faithfulness/SKILL.zh.md)：检查引用是否忠于被引原文
+
+**工作流辅助** · [示例与详情 →](SKILLS.md#工作流辅助)
+
+- [`experience-to-skill`](skills/experience-to-skill/SKILL.zh.md)：将执行经验整理为可复用规则，支持经验提炼、流程复用和规则维护
+
+这两个本地辅助技能均无需 API Key；`search-result-ranker` 需安装 Python 依赖，见[安装指南](INSTALL.md#4-python-依赖)。
 
 ## 快速安装
 

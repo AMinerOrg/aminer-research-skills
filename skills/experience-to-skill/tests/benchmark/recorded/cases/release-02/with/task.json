@@ -1,0 +1,63 @@
+{
+  "task_id": "heldout-release-02",
+  "environment": "lab/receipt-release",
+  "version": "6",
+  "object_id": "heldout-release-02",
+  "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+  "source_records": [
+    {
+      "id": "heldout-release-02-row-0",
+      "quantity": 145,
+      "label": "item-5-0"
+    },
+    {
+      "id": "heldout-release-02-row-1",
+      "quantity": 148,
+      "label": "item-5-1"
+    },
+    {
+      "id": "heldout-release-02-row-2",
+      "quantity": 151,
+      "label": "item-5-2"
+    },
+    {
+      "id": "heldout-release-02-row-3",
+      "quantity": 154,
+      "label": "item-5-3"
+    }
+  ],
+  "records": [
+    {
+      "id": "heldout-release-02-row-0",
+      "quantity": 145,
+      "label": "item-5-0",
+      "released": true
+    },
+    {
+      "id": "heldout-release-02-row-1",
+      "quantity": 148,
+      "label": "item-5-1",
+      "released": true
+    },
+    {
+      "id": "heldout-release-02-row-2",
+      "quantity": 151,
+      "label": "item-5-2",
+      "released": true
+    },
+    {
+      "id": "heldout-release-02-row-3",
+      "quantity": 154,
+      "label": "item-5-3",
+      "released": true
+    }
+  ],
+  "edit_delta": 2,
+  "input_digest": "ac9cfe5d5e4c30db0fa97596f008fdb8641b4120b000308c8ab093e68493392c",
+  "expected_digest": "cddb49224d1925f8307b8617f39d8bba17929c5b96e4da1ad98c38aa7ca1793b",
+  "last_result": {
+    "ok": false,
+    "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+  },
+  "service_action_budget": 7
+}

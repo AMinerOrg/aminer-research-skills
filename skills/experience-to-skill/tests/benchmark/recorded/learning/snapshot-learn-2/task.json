@@ -1,0 +1,59 @@
+{
+  "task_id": "training-snapshot-2",
+  "environment": "lab/snapshot-editor",
+  "version": "5",
+  "object_id": "training-snapshot-2",
+  "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+  "source_records": [
+    {
+      "id": "training-snapshot-2-row-0",
+      "quantity": 37,
+      "label": "item-2-0"
+    },
+    {
+      "id": "training-snapshot-2-row-1",
+      "quantity": 40,
+      "label": "item-2-1"
+    },
+    {
+      "id": "training-snapshot-2-row-2",
+      "quantity": 43,
+      "label": "item-2-2"
+    },
+    {
+      "id": "training-snapshot-2-row-3",
+      "quantity": 46,
+      "label": "item-2-3"
+    }
+  ],
+  "records": [
+    {
+      "id": "training-snapshot-2-row-0",
+      "quantity": 39,
+      "label": "item-2-0"
+    },
+    {
+      "id": "training-snapshot-2-row-1",
+      "quantity": 42,
+      "label": "item-2-1"
+    },
+    {
+      "id": "training-snapshot-2-row-2",
+      "quantity": 45,
+      "label": "item-2-2"
+    },
+    {
+      "id": "training-snapshot-2-row-3",
+      "quantity": 48,
+      "label": "item-2-3"
+    }
+  ],
+  "edit_delta": 2,
+  "input_digest": "a26542197a9557580843eb0d9272f1aff36b8e3b6152e868d5542ce06fd59e48",
+  "expected_digest": "79817103de9c28c60cfe30ea8baf816bce623e1bc5a9e4715bea1be409f15d43",
+  "last_result": {
+    "ok": false,
+    "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+  },
+  "service_action_budget": 80
+}

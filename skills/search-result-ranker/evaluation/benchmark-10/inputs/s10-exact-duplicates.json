@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.1.0",
+  "request_id": "s10-exact-duplicates",
+  "query": "vector search guide",
+  "context": {
+    "as_of": "2026-11-30T00:00:00Z"
+  },
+  "mode": "fast",
+  "profile": "balanced",
+  "top_k": 5,
+  "candidates": [
+    {
+      "id": "copy-a",
+      "title": "Vector search guide",
+      "content": "A fictional vector search guide covers indexing similarity metrics evaluation data pipelines and reproducible examples.",
+      "source_type": "document",
+      "metadata": {}
+    },
+    {
+      "id": "copy-b",
+      "title": "Vector search guide",
+      "content": "A fictional vector search guide covers indexing similarity metrics evaluation data pipelines and reproducible examples.",
+      "source_type": "document",
+      "metadata": {}
+    },
+    {
+      "id": "other",
+      "title": "Garden guide",
+      "content": "Vegetables and flowers.",
+      "source_type": "document",
+      "metadata": {}
+    }
+  ],
+  "constraints": []
+}

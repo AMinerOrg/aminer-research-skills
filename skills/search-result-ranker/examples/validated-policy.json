@@ -1,0 +1,60 @@
+{
+  "policy_version": "1.1.0",
+  "mode": "adaptive",
+  "profile": "production",
+  "source": "agent_proposal",
+  "scenario": "production_technology_selection",
+  "intent": "Prefer reliable deployable rerankers with ongoing maintenance.",
+  "reasoning_summary": "Production readiness and maintenance are emphasized over community popularity; explicit license allowlist remains a hard gate.",
+  "dimensions": [
+    {
+      "id": "community_health",
+      "weight": 0.06000000000000001,
+      "baseline_weight": 0.10000000000000003,
+      "lower_bound": 2.7755575615628914e-17,
+      "upper_bound": 0.20000000000000004
+    },
+    {
+      "id": "documentation_quality",
+      "weight": 0.12000000000000001,
+      "baseline_weight": 0.15000000000000002,
+      "lower_bound": 0.05000000000000002,
+      "upper_bound": 0.25
+    },
+    {
+      "id": "maintenance_activity",
+      "weight": 0.22,
+      "baseline_weight": 0.20000000000000004,
+      "lower_bound": 0.10000000000000003,
+      "upper_bound": 0.30000000000000004
+    },
+    {
+      "id": "production_readiness",
+      "weight": 0.30000000000000004,
+      "baseline_weight": 0.25000000000000006,
+      "lower_bound": 0.15000000000000005,
+      "upper_bound": 0.3500000000000001
+    },
+    {
+      "id": "relevance",
+      "weight": 0.30000000000000004,
+      "baseline_weight": 0.30000000000000004,
+      "lower_bound": 0.20000000000000004,
+      "upper_bound": 0.4
+    }
+  ],
+  "hard_constraints": [
+    {
+      "field": "license",
+      "operator": "in",
+      "value": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "on_unknown": "review"
+    }
+  ],
+  "warnings": [],
+  "planning_key": "748bcc7debfd386605084bce9c150981f090e0d7210079d1863cdc39bb508ffd",
+  "policy_hash": "fedf5ef8c638f519fe2f54efbb64567a86bfe8d518068d8b2aef5557b94cd945"
+}

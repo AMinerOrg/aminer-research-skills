@@ -1,0 +1,12 @@
+{
+  "case_id": "s16-false-value",
+  "ranked_ids": [
+    "internal"
+  ],
+  "review_ids": [],
+  "excluded_ids": [
+    "public",
+    "missing"
+  ],
+  "reason": "The internal handbook explicitly has open_access set to false. The public summary has it set to true, and the candidate with missing metadata is excluded by the on_unknown rule."
+}

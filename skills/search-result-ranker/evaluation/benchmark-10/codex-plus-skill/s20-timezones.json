@@ -1,0 +1,11 @@
+{
+  "case_id": "s20-timezones",
+  "ranked_ids": [
+    "equal"
+  ],
+  "review_ids": [],
+  "excluded_ids": [
+    "late"
+  ],
+  "reason": "Both candidates match the release notes query. The publication time for equal converts to 00:00 UTC, exactly the inclusive cutoff. The publication time for late is 01:00 UTC, one hour after the cutoff."
+}

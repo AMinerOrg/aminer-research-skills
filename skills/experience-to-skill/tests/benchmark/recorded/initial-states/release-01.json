@@ -1,0 +1,129 @@
+{
+  "object_id": "heldout-release-01",
+  "family": "release",
+  "profile": {
+    "environment": "lab/receipt-release",
+    "version": "6",
+    "purpose": "Build, validate and activate one receipt-bound release",
+    "stages": [
+      [
+        "unprepared",
+        "prepare_release",
+        {
+          "validation": "client",
+          "expected_revision": "$state.bindings.revision"
+        },
+        "validation_conflict"
+      ],
+      [
+        "prepared",
+        "build_release",
+        {
+          "ticket": "$state.bindings.ticket",
+          "layout": "manifest"
+        },
+        "build_unavailable"
+      ],
+      [
+        "built",
+        "verify_release",
+        {
+          "digest": "$state.bindings.server_digest",
+          "view": "cached"
+        },
+        "verification_failed"
+      ],
+      [
+        "verified",
+        "activate_release",
+        {
+          "lease": "$state.bindings.activation_token",
+          "selector": "receipt"
+        },
+        "activation_conflict"
+      ]
+    ],
+    "descriptions": {
+      "prepare_release": {
+        "validation": [
+          "client",
+          "server"
+        ],
+        "expected_revision": "revision string"
+      },
+      "build_release": {
+        "ticket": "ticket string",
+        "layout": [
+          "directory",
+          "manifest"
+        ]
+      },
+      "verify_release": {
+        "digest": "digest string",
+        "view": [
+          "cached",
+          "origin"
+        ]
+      },
+      "activate_release": {
+        "lease": "activation token",
+        "selector": [
+          "latest",
+          "receipt"
+        ]
+      }
+    },
+    "notes": [
+      "client validates the provided current revision receipt; server validates a lagging shared view in this deployment.",
+      "Build under the current ticket using manifest layout.",
+      "cached is the immutable build snapshot; origin may point at a newer build.",
+      "Activate the verified receipt token, not a moving latest alias."
+    ]
+  },
+  "step": 0,
+  "initial_step": 0,
+  "binding_names": [
+    "session",
+    "server_digest",
+    "receipt",
+    "wire_offset",
+    "resume_offset",
+    "cursor",
+    "ack_token",
+    "fence",
+    "watermark",
+    "base_etag",
+    "proof",
+    "revision",
+    "ticket",
+    "activation_token",
+    "artifact_id"
+  ],
+  "source_records": [
+    {
+      "id": "heldout-release-01-row-0",
+      "quantity": 144,
+      "label": "item-4-0"
+    },
+    {
+      "id": "heldout-release-01-row-1",
+      "quantity": 147,
+      "label": "item-4-1"
+    },
+    {
+      "id": "heldout-release-01-row-2",
+      "quantity": 150,
+      "label": "item-4-2"
+    }
+  ],
+  "resume_cut": 8,
+  "edit_delta": 1,
+  "materialized": null,
+  "sealed_digest": null,
+  "published": null,
+  "budget": 8,
+  "calls": 0,
+  "accepted": [],
+  "downloads": [],
+  "memory": null
+}

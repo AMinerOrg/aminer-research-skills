@@ -1,0 +1,13 @@
+{
+  "case_id": "s21-domain",
+  "ranked_ids": [
+    "official"
+  ],
+  "review_ids": [
+    "no-url"
+  ],
+  "excluded_ids": [
+    "third"
+  ],
+  "reason": "All three candidates match the manual query. official matches the required domain, no-url has no domain to verify, and third uses blog.example.net."
+}

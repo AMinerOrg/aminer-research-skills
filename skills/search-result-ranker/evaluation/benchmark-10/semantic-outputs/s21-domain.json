@@ -1,0 +1,77 @@
+{
+  "schema_version": "semantic-1.0",
+  "request_id": "s21-domain",
+  "mode": "semantic_postprocess",
+  "ranked_results": [
+    {
+      "rank": 1,
+      "id": "official",
+      "title": "product manual",
+      "url": "https://docs.example.org/manual",
+      "merged_candidate_ids": []
+    }
+  ],
+  "review_required": [
+    {
+      "id": "no-url",
+      "reason_codes": [
+        "constraint_unknown:0:review"
+      ]
+    }
+  ],
+  "excluded_results": [
+    {
+      "id": "third",
+      "reason_codes": [
+        "constraint_failed:0"
+      ]
+    }
+  ],
+  "recommendation_reason": "All three candidates match the manual query. official matches the required domain, no-url has no domain to verify, and third uses blog.example.net.",
+  "warnings": [],
+  "audit": {
+    "request_hash": "5763121c4d4e39ba62f47c0b13894af88f3b8e93289e576dac5d5864e978aa11",
+    "agent_ranking_hash": "336844d3809722d8f2f20baaed88261bf8cdf531039c0df6a31dbb21312debab",
+    "filters": [
+      {
+        "id": "official",
+        "status": "pass",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "domain",
+            "state": "pass"
+          }
+        ]
+      },
+      {
+        "id": "third",
+        "status": "exclude",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "domain",
+            "state": "fail"
+          }
+        ]
+      },
+      {
+        "id": "no-url",
+        "status": "review",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "domain",
+            "state": "unknown"
+          }
+        ]
+      }
+    ],
+    "deduplication": [],
+    "unranked_eligible_ids": [],
+    "agent_order_representatives": [
+      "official"
+    ],
+    "heuristic_reranking_applied": false
+  }
+}
