@@ -64,7 +64,7 @@
 **调研报告** · [示例与详情 →](SKILLS.md#调研报告)
 
 - [`deep-research`](skills/deep-research/SKILL.zh.md)：撰写带引用、证据可追溯的调研报告
-- [`aminer-contribution-dossier`](skills/aminer-contribution-dossier/SKILL.zh.md)：生成五维科研贡献证据档案（证据分级、无分数适配、数字双口径）
+- [`aminer-contribution-dossier`](skills/aminer-contribution-dossier/SKILL.zh.md)：系统性学者调研与五维科研贡献证据档案（证据分级、无分数适配、数字双口径）
 
 **稿件覆盖核查** · [示例与详情 →](SKILLS.md#稿件覆盖核查)
 

@@ -64,7 +64,7 @@ The other 16 skills run in a local agent (Claude Code, Codex, OpenClaw, and othe
 **Research reports** · [Examples and details →](SKILLS.en.md#research-reports)
 
 - [`deep-research`](skills/deep-research/SKILL.md): Write cited research reports with a traceable evidence ledger
-- [`aminer-contribution-dossier`](skills/aminer-contribution-dossier/SKILL.md): Generate five-dimension research contribution evidence dossiers (graded evidence, scoreless fit, dual-caliber numbers)
+- [`aminer-contribution-dossier`](skills/aminer-contribution-dossier/SKILL.md): Systematic scholar surveys and five-dimension research contribution evidence dossiers (graded evidence, scoreless fit, dual-caliber numbers)
 
 **Manuscript coverage checks** · [Examples and details →](SKILLS.en.md#manuscript-coverage-checks)
 

@@ -5,10 +5,10 @@ version: 0.4.0
 author: AMiner
 contact: report@aminer.cn
 description: >
-  [激活条件] 需要系统性评价一位学者的科研贡献时激活：生成科研贡献证据档案、人才尽调/背书材料、人才申报佐证、导师/候选人贡献评估、五维度学者档案。「给 XX 生成科研贡献证据档案」「评估这位学者的个人贡献」「做一份人才尽调报告」「他的成果可靠吗、培养学生多不多」。
+  [激活条件] 需要系统性评价或调研一位学者时激活：学者调研（五维档案形态）、科研贡献证据档案、人才尽调/背书材料、人才申报佐证、导师/候选人贡献评估。「帮我调研一下这位学者」「给 XX 生成科研贡献证据档案」「评估这位学者的个人贡献」「做一份人才尽调报告」「他的成果可靠吗、培养学生多不多」。
   [五维结构] ①研究内容（语境）②个人贡献（从作者位次读角色模式）③成果可靠性与复用（两栏分开，被引只是语境参考）④合作与培养贡献 ⑤当前任务适配（能力要素对照，不输出匹配分数）。
   [产出] 一份 Markdown 档案（默认；可按 references/dossier-html-spec.md 转换为单文件 HTML 版——转换基于已有 Markdown，不重新采集）：标记说明前置、证据四级分级（A 权威/B 推断/C 本人补充/D 不展示）、每条结论挂证据编号、推断显式标注、研究方向中英对照。
-  [路由规则] 简单查学者指标/代表作 → aminer-free-academic 或 aminer-academic-search；求学选导师的申请场景（套磁/对比导师）→ aminer-advisor-selection；需要"五维证据档案"正式评价形态时才用本技能。本技能不做匹配打分。
+  [路由规则] 简单查学者指标/代表作 → aminer-free-academic 或 aminer-academic-search；系统性学者调研、需要"五维证据档案"正式评价形态时用本技能；求学选导师的申请场景（套磁/对比导师）→ aminer-advisor-selection。本技能不做匹配打分。
   [数据依赖] 需要 AMINER_API_KEY（AMiner 开放平台 token）。2026-12-01 实测：可生成档案主体（署名位次/合作网络/学生推断/统计指标/履历/项目/专利，成本 ≈¥12/份），缺分区标签与正向被引两统计块（B2/B3/B4）——清单见 references/data-interface-requirements.md。
 homepage: https://github.com/AMinerOrg/aminer-research-skills/tree/main/skills/aminer-contribution-dossier
 metadata:

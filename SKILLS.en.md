@@ -79,7 +79,7 @@
 | Skill | Purpose | Triggers | Token | Status |
 | --- | --- | --- | --- | --- |
 | [`deep-research`](skills/deep-research/SKILL.md) | Write a cited research report where every claim traces back to an evidence ledger | "research the X industry and write a cited report" | Required; free-first, billed APIs capped (¥20 hard stop) | Stable |
-| [`aminer-contribution-dossier`](skills/aminer-contribution-dossier/SKILL.md) | Research contribution evidence dossier: five evidence dimensions (research content / individual contribution / reliability & reuse / collaboration & mentorship / task fit), four-grade evidence levels, dual-caliber numbers; scoreless by design | "generate a contribution dossier for X", "evaluate this scholar's individual contribution" | Full mode needs internal data access (AMINER_MONGO_URI); open-API mode is scholar location + degraded output only | Beta |
+| [`aminer-contribution-dossier`](skills/aminer-contribution-dossier/SKILL.md) | Research contribution evidence dossier: five evidence dimensions (research content / individual contribution / reliability & reuse / collaboration & mentorship / task fit), four-grade evidence levels, dual-caliber numbers; scoreless by design | "survey this scholar for me", "generate a contribution dossier for X", "evaluate this scholar's individual contribution" | Requires AMINER_API_KEY; ≈¥12 per dossier live-verified, missing the partition / forward-citation blocks (B2/B3/B4) | Beta |
 
 **Example prompts**:
 
@@ -127,7 +127,7 @@
 | Audit potentially missing direct experimental baselines | `baseline-finder` | `aminer-deep-search` (it gathers candidate papers; it does not assess baseline coverage) |
 | Audit potentially missing related work in a specific manuscript | `related-work-audit` | `aminer-deep-search` (it gathers papers; it does not compare them with the manuscript bibliography) |
 | Convert a PDF to full-text Markdown | `aminer-pdf-ocr` | `aminer-exp-extraction` (only when the input is already Markdown) |
-| Formally evaluate a scholar's research contributions (five-dimension evidence dossier, due-diligence material) | `aminer-contribution-dossier` | `aminer-advisor-selection` (advisor-picking application scenario), `aminer-academic-search` (general profile queries; no evidence grading or compliance filtering) |
+| Systematically survey or formally evaluate a scholar (scholar survey, five-dimension evidence dossier, due-diligence material) | `aminer-contribution-dossier` | `aminer-advisor-selection` (advisor-picking application scenario), `aminer-academic-search` (general profile queries; no evidence grading or compliance filtering) |
 | Pick an advisor for graduate study, draft outreach emails, follow up replies | `aminer-advisor-selection` | `aminer-contribution-dossier` (the formal dossier artifact for talent review) |
 
 ## Design principles
