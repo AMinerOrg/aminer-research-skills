@@ -1,7 +1,7 @@
 ---
 name: aminer-contribution-dossier
 name_zh: Research Contribution Evidence Dossier
-version: 0.3.0
+version: 0.4.0
 author: AMiner
 contact: report@aminer.cn
 description: >
@@ -9,7 +9,7 @@ description: >
   STRUCTURE: Five dimensions — ① Research content (context) ② Individual contribution (role patterns read from author positions, never counts) ③ Result reliability & reuse (two separate columns; citations are context-only) ④ Collaboration & mentorship ⑤ Task fit (capability-element mapping; NEVER a numeric match score).
   OUTPUT: A Markdown dossier (default; convertible to a single-file HTML version per references/dossier-html-spec.md — conversion works from the existing Markdown, never re-collecting data) with an upfront marker legend, four-grade evidence levels (A authoritative / B inferred-validated / C self-reported / D suppressed), evidence IDs on every claim, explicit 【inference】 tags, and bilingual research-direction keywords.
   ROUTING: Simple scholar metrics or representative works → aminer-free-academic / aminer-academic-search. Advisor-picking application scenarios (outreach emails, comparing advisors) → aminer-advisor-selection. Use this skill only for the formal five-dimension evidence dossier.
-  DATA: Full mode needs internal data access (AMINER_MONGO_URI). Open-API mode (AMINER_API_KEY) currently supports identity location and degraded output only — see references/data-interface-requirements.md for the missing-interface manifest.
+  DATA: Full mode needs internal data access (AMINER_MONGO_URI). Open-API mode (AMINER_API_KEY) — live-verified 2026-12-01 — generates the dossier's core (position trajectories, collaboration network, student inference, metrics, career, projects, patents; ≈¥12 per dossier), missing only the partition-tags and forward-citation statistic blocks (B2/B3/B4) — see references/data-interface-requirements.md.
 homepage: https://github.com/AMinerOrg/aminer-research-skills/tree/main/skills/aminer-contribution-dossier
 metadata:
   {
@@ -24,7 +24,7 @@ metadata:
 # Research Contribution Evidence Dossier
 
 Generates a five-dimension evidence dossier for a scholar: research content / individual contribution / reliability & reuse of results / collaboration & mentorship / fit to a given task.
-Status: **Beta** — validated end-to-end on four real scholars (Fei-Fei Li, Juanzi Li, Fanjin Zhang, Jie Tang).
+Status: **Beta** — validated end-to-end on five real scholars (Fei-Fei Li, Juanzi Li, Fanjin Zhang, Jie Tang, Zhiyuan Liu); the open-API mode ran a full live pass on Fei-Fei Li (≈¥12/dossier).
 
 Deliverable: one externally presentable Markdown dossier, formatted strictly per `references/dossier-template.md`.
 
@@ -57,8 +57,10 @@ Deliverable: one externally presentable Markdown dossier, formatted strictly per
    python3 scripts/dossier_generator.py --person <aminer_person_id> \
      --mode mongo --mongo-uri "$AMINER_MONGO_URI" --out /tmp/dossier_data.json
 
-   # Open-API mode (public: location + capability-gap report only)
-   python3 scripts/dossier_generator.py --person <aminer_person_id_or_name> \
+   # Open-API mode (public: full collection since 2026-12-01, minus the
+   #   partition / forward-citation blocks; name lookup requires --org,
+   #   or pass a 24-hex scholar ID directly)
+   python3 scripts/dossier_generator.py --person "Fei-Fei Li" --org "Stanford" \
      --mode openapi --token "$AMINER_API_KEY" --out /tmp/dossier_data.json
    ```
 
@@ -77,15 +79,15 @@ Deliverable: one externally presentable Markdown dossier, formatted strictly per
 
 ## Data Modes & Capability Matrix
 
-| Capability | mongo full mode | openapi mode (current) |
+| Capability | mongo full mode | openapi mode (live-verified 2026-12-01) |
 |---|---|---|
-| ① Research content (keyword evolution / venues / key works) | ✅ | partial (no per-period keywords) |
-| ② Individual contribution (position trajectory / corresponding-author flags) | ✅ | ❌ missing author-position API |
-| ③ Reliability & reuse (partition tags / citations) | partial (partitions ✅; retraction/code/reuse blank) | ❌ citation buckets only |
-| ④ Collaboration & mentorship (network / student inference) | ✅ | ❌ missing co-authorship + position data |
+| ① Research content (keyword evolution / venues / key works) | ✅ | ✅ (per-period keywords from paper_detail) |
+| ② Individual contribution (position trajectory / corresponding-author flags) | ✅ | positions ✅ (author disambiguation ids are returned in practice); corresponding flag ❌ |
+| ③ Reliability & reuse (partition tags / citations) | partial (partitions ✅; retraction/code/reuse blank) | partial (exact citations / key works ✅; partitions ❌ B2, big-shot citations ❌ B3/B4) |
+| ④ Collaboration & mentorship (network / student inference) | ✅ | ✅ (equivalent caliber; no student h-index — B4) |
 | ⑤ Task fit (capability-element mapping) | ✅ (mapping runs once a task description is provided) | same (no external data needed) |
 
-The complete missing-interface manifest with contracts and priorities: **`references/data-interface-requirements.md`**. Until those APIs ship, the open environment produces only degraded dossiers or an explicit cannot-generate notice.
+The remaining gaps with contracts and priorities: **`references/data-interface-requirements.md`** (v3). Until B2/B3/B4 ship, the open environment produces a complete dossier except for two statistic blocks in section three (partitioned publication counts, high-impact citations); if any incremental API (stat/figure/project/patent) hits a permission or quota error, the script degrades gracefully and records it without aborting the main flow.
 
 ## Boundaries with neighboring skills
 
@@ -95,4 +97,4 @@ The complete missing-interface manifest with contracts and priorities: **`refere
 
 ## Regression baseline
 
-Re-run at least one verified case after deployment (Fei-Fei Li, person id `53f4d81cdabfaef64977b5bf`: 575 papers / h=165 / 1,512 collaborators / 44 inferred students) to confirm the pipeline has not drifted. Verified numbers are tabulated in the appendix of `references/data-interface-requirements.md`.
+Re-run at least one verified case after deployment (Fei-Fei Li, person id `53f4d81cdabfaef64977b5bf`: internal caliber 575 papers / h=165 / 1,512 collaborators / 44 inferred students; open-API caliber 575 / h=168 / 1,302 / 41 at ≈¥12.3) to confirm the pipeline has not drifted. Verified numbers are tabulated in the appendix of `references/data-interface-requirements.md`.
