@@ -32,12 +32,9 @@ import json
 import os
 import re
 import sys
-import urllib.parse
-import urllib.request
 from collections import Counter, defaultdict
 
 PROVENANCE_DB = "aminer.production-read-replica"
-OPENAPI_BASE = "https://datacenter.aminer.cn/gateway/open_platform"
 
 
 # --------------------------------------------------------------------------- #
@@ -69,50 +66,43 @@ def which_period(year, periods) -> int:
 
 
 # --------------------------------------------------------------------------- #
-# 开放 API 模式（stdlib，2026-12-01 起支持完整采集）
+# 开放 API 模式（2026-12-01 起支持完整采集）
+# HTTP 层复用本技能自带的 aminer_client.py——仓库 8 个 agent-workflow skill
+# 同款精简客户端（副本间仅 SKILL_NAME 一行不同）：运行时探测 X-Platform、
+# X-Skill-Version 动态读 SKILL.md、408/429/5xx 指数退避重试、
+# 错误以 {code, success:False, ...} dict 返回而非抛异常。
 # --------------------------------------------------------------------------- #
-SKILL_VERSION = "0.4.0"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from aminer_client import _request as _api_request  # noqa: E402
 
 
 def openapi_request(token: str, method: str, path: str, params=None, body=None):
-    url = OPENAPI_BASE + path
-    if params:
-        url += "?" + urllib.parse.urlencode(params)
-    data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(url, data=data, method=method)
-    req.add_header("Authorization", token)
-    req.add_header("X-Platform", os.environ.get("AMINER_X_PLATFORM", "zcode"))
-    req.add_header("X-Skill-Name", "aminer-contribution-dossier")
-    req.add_header("X-Skill-Version", SKILL_VERSION)
-    if data:
-        req.add_header("Content-Type", "application/json;charset=utf-8")
-    import time
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            # 4xx（除 429）不重试：读出网关错误体直接上抛
-            try:
-                body_txt = e.read().decode("utf-8", "ignore")
-            except Exception:
-                body_txt = ""
-            raise RuntimeError(f"{method} {path} -> HTTP {e.code}: {body_txt[:200]}")
-        except Exception:
-            if attempt == 2:
-                raise
-            time.sleep(2 * (attempt + 1))
+    """经 aminer_client 发送请求。错误不抛异常，返回 {code, success:False, msg, error, retryable}。"""
+    return _api_request(token, method, path, params=params, body=body)
 
 
 def openapi_optional(call, api_name: str, cost_cny: float, cost: list, errors: list):
     """增量块容错：单个接口失败（权限/配额等）跳过降级，不阻断主流程。"""
-    try:
-        data = call().get("data")
+    resp = call()
+    ok = isinstance(resp, dict) and (resp.get("code") == 200 or resp.get("success") is True)
+    if ok:
         cost.append((api_name, cost_cny))
-        return data if data is not None else {}
-    except Exception as e:
-        errors.append({"api": api_name, "error": str(e)[:200]})
-        return None
+        return resp.get("data") if resp.get("data") is not None else {}
+    msg = ""
+    if isinstance(resp, dict):
+        msg = f"{resp.get('msg')}: {str(resp.get('error'))[:120]}"
+    errors.append({"api": api_name, "error": msg[:200] or "empty response"})
+    return None
+
+
+def openapi_core(call, api_name: str):
+    """主链路调用：失败即中止（无论文数据则档案无法生成）。"""
+    resp = call()
+    ok = isinstance(resp, dict) and (resp.get("code") == 200 or resp.get("success") is True)
+    if not ok:
+        msg = f"{resp.get('msg')}: {str(resp.get('error'))[:150]}" if isinstance(resp, dict) else str(resp)
+        raise SystemExit(f"[dossier][openapi] 主链路接口 {api_name} 失败，中止：{msg}")
+    return resp.get("data") or []
 
 
 def openapi_locate(token: str, args) -> tuple:
@@ -123,6 +113,8 @@ def openapi_locate(token: str, args) -> tuple:
         raise SystemExit("姓名定位需要 --org（同名干扰大）；或直接传 24 位学者 id")
     r = openapi_request(token, "POST", "/api/person/search",
                         body={"name": args.person, "org": args.org, "size": 10})
+    if not (isinstance(r, dict) and (r.get("code") == 200 or r.get("success") is True)):
+        raise SystemExit(f"person_search 失败：{r.get('msg') if isinstance(r, dict) else r}")
     hits = r.get("data") or []
     if len(hits) == 1:
         print(f"[locate] 唯一命中: {hits[0].get('name')} / {hits[0].get('org')}")
@@ -148,19 +140,23 @@ def run_openapi(args) -> dict:
     stat = openapi_optional(
         lambda: openapi_request(token, "POST", "/api/person/stat", body={"id": pid}),
         "person/stat", 0.5, cost, api_errors) or {}
-    r = openapi_request(token, "GET", "/api/person/paper/relation", params={"id": pid})
-    ids = [p.get("id") for p in (r.get("data") or []) if p.get("id")]
+    r = openapi_core(
+        lambda: openapi_request(token, "GET", "/api/person/paper/relation", params={"id": pid}),
+        "person/paper/relation")
+    ids = [p.get("id") for p in r if p.get("id")]
     cost.append(("person/paper/relation", 1.5))
     if args.limit:
         ids = ids[: args.limit]
 
-    # ---- 论文详情批量（¥0.01/篇，100/批） ----
+    # ---- 论文详情批量（¥0.01/返回篇，100/批；未返回的 id 不计费） ----
     papers = []
     for i in range(0, len(ids), 100):
-        batch = ids[i:i + 100]
-        r = openapi_request(token, "POST", "/api/paper/detail/batch", body={"ids": batch})
-        papers.extend(r.get("data") or [])
-        cost.append((f"paper_detail/batch×{len(batch)}", 0.01 * len(batch)))
+        got = openapi_core(
+            lambda b=ids[i:i + 100]: openapi_request(
+                token, "POST", "/api/paper/detail/batch", body={"ids": b}),
+            "paper_detail/batch")
+        papers.extend(got)
+        cost.append((f"paper_detail/batch×{len(got)}", 0.01 * len(got)))
     n = len(papers)
 
     # ---- 增量块（可跳过，单个失败自动降级） ----
