@@ -3,7 +3,7 @@
   <p>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
     <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.16.0-0969da"></a>
-    <a href="SKILLS.en.md"><img alt="Skills" src="https://img.shields.io/badge/skills-28-0ea5e9"></a>
+    <a href="SKILLS.en.md"><img alt="Skills" src="https://img.shields.io/badge/skills-30-0ea5e9"></a>
     <a href="INSTALL.en.md"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-111827"></a>
     <a href="README.md"><img alt="Language" src="https://img.shields.io/badge/language-English%20%7C%20中文-1f6feb"></a>
   </p>
@@ -61,7 +61,7 @@ The following 8 skills can be used directly in the AMiner web app: click the but
 
 ## Local skills
 
-The other 18 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
+The other 20 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
 
 **Search and discovery** · [Examples and details →](SKILLS.en.md#search-and-discovery)
 
@@ -69,6 +69,7 @@ The other 18 skills run in a local agent (Claude Code, Codex, OpenClaw, and othe
 - [`aminer-deep-search`](skills/aminer-deep-search/SKILL.md): Collect hundreds of candidate papers for a survey
 - [`sota-finder`](skills/sota-finder/SKILL.md): Find SOTA results and build sourced leaderboards
 - [`aminer-panel-matcher`](skills/aminer-panel-matcher/SKILL.md): Find reviewers for a manuscript with fit, supporting works, and conflicts
+- [`search-result-ranker`](skills/search-result-ranker/SKILL.md): Rank, filter, and deduplicate supplied search results into a recommendation list
 
 **Reading and organizing** · [Examples and details →](SKILLS.en.md#reading-and-organizing)
 
@@ -95,6 +96,12 @@ The other 18 skills run in a local agent (Claude Code, Codex, OpenClaw, and othe
 - [`pdf-citation-verifier`](skills/pdf-citation-verifier/SKILL.md): Verify that the references in a paper PDF actually exist
 - [`structured-reference-audit`](skills/structured-reference-audit/SKILL.md): Conservative reference audit: unresolved does not mean fabricated
 - [`citation-faithfulness`](skills/citation-faithfulness/SKILL.md): Check whether citations faithfully represent their sources
+
+**Workflow support** · [Examples and details →](SKILLS.en.md#workflow-support)
+
+- [`experience-to-skill`](skills/experience-to-skill/SKILL.md): Extract, reuse, and maintain workflow rules from execution evidence
+
+Both local support skills work without an API key. Install the Python dependency for `search-result-ranker` as described in the [Installation Guide](INSTALL.en.md#4-python-dependencies).
 
 ## Quick install
 

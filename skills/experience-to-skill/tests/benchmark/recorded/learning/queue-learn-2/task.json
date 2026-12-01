@@ -1,0 +1,54 @@
+{
+  "task_id": "training-queue-2",
+  "environment": "lab/checkpoint-consumer",
+  "version": "2",
+  "object_id": "training-queue-2",
+  "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+  "source_records": [
+    {
+      "id": "training-queue-2-row-0",
+      "quantity": 28,
+      "label": "item-0-0"
+    },
+    {
+      "id": "training-queue-2-row-0",
+      "quantity": 28,
+      "label": "item-0-0"
+    },
+    {
+      "id": "training-queue-2-row-1",
+      "quantity": 31,
+      "label": "item-0-1"
+    },
+    {
+      "id": "training-queue-2-row-2",
+      "quantity": 34,
+      "label": "item-0-2"
+    }
+  ],
+  "records": [
+    {
+      "id": "training-queue-2-row-0",
+      "quantity": 28,
+      "label": "item-0-0"
+    },
+    {
+      "id": "training-queue-2-row-1",
+      "quantity": 31,
+      "label": "item-0-1"
+    },
+    {
+      "id": "training-queue-2-row-2",
+      "quantity": 34,
+      "label": "item-0-2"
+    }
+  ],
+  "edit_delta": 2,
+  "input_digest": "7d28d3ddb364627dc238d977bfd2249496c510870e0b169ce5cc3be860f18b2f",
+  "expected_digest": "efb93a00f117371c52ccf99517035f63c6eebcbe3e2e775e3af0f071f7a5de3b",
+  "last_result": {
+    "ok": false,
+    "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+  },
+  "service_action_budget": 80
+}

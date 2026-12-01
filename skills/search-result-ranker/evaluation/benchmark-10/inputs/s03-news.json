@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.1.0",
+  "request_id": "s03-news",
+  "query": "Latest news about transit changes",
+  "context": {
+    "as_of": "2026-11-25T00:00:00Z",
+    "task": "Latest news about transit changes"
+  },
+  "mode": "adaptive",
+  "profile": "news",
+  "top_k": 5,
+  "candidates": [
+    {
+      "id": "n-old",
+      "title": "Synthetic Old Transit Notice",
+      "content": "Fictional notice with documented transit changes from two years ago.",
+      "source_type": "web",
+      "url": "https://example.org/n-old",
+      "metadata": {
+        "published_at": "2024-11-25T00:00:00Z"
+      },
+      "assessments": {
+        "relevance": {
+          "score": 0.9,
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "path": "/content"
+            }
+          ],
+          "evaluator": "synthetic_fixture_v1"
+        },
+        "credibility": {
+          "score": 0.9,
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "path": "/content"
+            }
+          ],
+          "evaluator": "synthetic_fixture_v1"
+        },
+        "evidence_quality": {
+          "score": 0.9,
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "path": "/content"
+            }
+          ],
+          "evaluator": "synthetic_fixture_v1"
+        }
+      }
+    },
+    {
+      "id": "n-new",
+      "title": "Synthetic Current Transit Notice",
+      "content": "Fictional current transit changes with original documentation.",
+      "source_type": "web",
+      "url": "https://example.org/n-new",
+      "metadata": {
+        "published_at": "2026-11-24T00:00:00Z"
+      },
+      "assessments": {
+        "relevance": {
+          "score": 0.95,
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "path": "/content"
+            }
+          ],
+          "evaluator": "synthetic_fixture_v1"
+        },
+        "credibility": {
+          "score": 0.9,
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "path": "/content"
+            }
+          ],
+          "evaluator": "synthetic_fixture_v1"
+        },
+        "evidence_quality": {
+          "score": 0.9,
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "path": "/content"
+            }
+          ],
+          "evaluator": "synthetic_fixture_v1"
+        }
+      }
+    },
+    {
+      "id": "n-future",
+      "title": "Synthetic Future-Dated Notice",
+      "content": "Fictional future-dated transit item without usable freshness evidence.",
+      "source_type": "web",
+      "url": "https://example.org/n-future",
+      "metadata": {
+        "published_at": "2030-01-01T00:00:00Z"
+      },
+      "assessments": {
+        "relevance": {
+          "score": 0.8,
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "path": "/content"
+            }
+          ],
+          "evaluator": "synthetic_fixture_v1"
+        },
+        "credibility": {
+          "score": 0.5,
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "path": "/content"
+            }
+          ],
+          "evaluator": "synthetic_fixture_v1"
+        },
+        "evidence_quality": {
+          "score": 0.4,
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "path": "/content"
+            }
+          ],
+          "evaluator": "synthetic_fixture_v1"
+        }
+      }
+    }
+  ]
+}

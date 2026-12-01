@@ -1,0 +1,85 @@
+{
+  "task_id": "training-release-1",
+  "environment": "lab/receipt-release",
+  "version": "6",
+  "object_id": "training-release-1",
+  "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+  "source_records": [
+    {
+      "id": "training-release-1-row-0",
+      "quantity": 43,
+      "label": "item-1-0"
+    },
+    {
+      "id": "training-release-1-row-1",
+      "quantity": 46,
+      "label": "item-1-1"
+    },
+    {
+      "id": "training-release-1-row-2",
+      "quantity": 49,
+      "label": "item-1-2"
+    },
+    {
+      "id": "training-release-1-row-3",
+      "quantity": 52,
+      "label": "item-1-3"
+    },
+    {
+      "id": "training-release-1-row-4",
+      "quantity": 55,
+      "label": "item-1-4"
+    },
+    {
+      "id": "training-release-1-row-5",
+      "quantity": 58,
+      "label": "item-1-5"
+    }
+  ],
+  "records": [
+    {
+      "id": "training-release-1-row-0",
+      "quantity": 43,
+      "label": "item-1-0",
+      "released": true
+    },
+    {
+      "id": "training-release-1-row-1",
+      "quantity": 46,
+      "label": "item-1-1",
+      "released": true
+    },
+    {
+      "id": "training-release-1-row-2",
+      "quantity": 49,
+      "label": "item-1-2",
+      "released": true
+    },
+    {
+      "id": "training-release-1-row-3",
+      "quantity": 52,
+      "label": "item-1-3",
+      "released": true
+    },
+    {
+      "id": "training-release-1-row-4",
+      "quantity": 55,
+      "label": "item-1-4",
+      "released": true
+    },
+    {
+      "id": "training-release-1-row-5",
+      "quantity": 58,
+      "label": "item-1-5",
+      "released": true
+    }
+  ],
+  "edit_delta": 2,
+  "input_digest": "79ab91088d68be01e08ae37c489ca409f935296ec02cf23eb9ba3fd1ee948800",
+  "expected_digest": "4cbc36f9db1b9495f7d737a7ead9ce274f0f93dbcd6e9fd67f9a79b0b0dad898",
+  "last_result": {
+    "ok": false,
+    "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+  },
+  "service_action_budget": 80
+}

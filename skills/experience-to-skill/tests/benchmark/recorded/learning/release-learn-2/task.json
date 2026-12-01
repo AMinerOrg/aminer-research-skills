@@ -1,0 +1,74 @@
+{
+  "task_id": "training-release-2",
+  "environment": "lab/receipt-release",
+  "version": "6",
+  "object_id": "training-release-2",
+  "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+  "source_records": [
+    {
+      "id": "training-release-2-row-0",
+      "quantity": 46,
+      "label": "item-4-0"
+    },
+    {
+      "id": "training-release-2-row-1",
+      "quantity": 49,
+      "label": "item-4-1"
+    },
+    {
+      "id": "training-release-2-row-2",
+      "quantity": 52,
+      "label": "item-4-2"
+    },
+    {
+      "id": "training-release-2-row-3",
+      "quantity": 55,
+      "label": "item-4-3"
+    },
+    {
+      "id": "training-release-2-row-4",
+      "quantity": 58,
+      "label": "item-4-4"
+    }
+  ],
+  "records": [
+    {
+      "id": "training-release-2-row-0",
+      "quantity": 46,
+      "label": "item-4-0",
+      "released": true
+    },
+    {
+      "id": "training-release-2-row-1",
+      "quantity": 49,
+      "label": "item-4-1",
+      "released": true
+    },
+    {
+      "id": "training-release-2-row-2",
+      "quantity": 52,
+      "label": "item-4-2",
+      "released": true
+    },
+    {
+      "id": "training-release-2-row-3",
+      "quantity": 55,
+      "label": "item-4-3",
+      "released": true
+    },
+    {
+      "id": "training-release-2-row-4",
+      "quantity": 58,
+      "label": "item-4-4",
+      "released": true
+    }
+  ],
+  "edit_delta": 2,
+  "input_digest": "2f9a91303b7b3764453358e3456b8d4bf00e4b89ad4f743e7282a61288d1fae9",
+  "expected_digest": "ea7c48ed05056a60e8f886d5f1f5657233a4cdbd321abb75fe80715c8d491f47",
+  "last_result": {
+    "ok": false,
+    "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+  },
+  "service_action_budget": 80
+}

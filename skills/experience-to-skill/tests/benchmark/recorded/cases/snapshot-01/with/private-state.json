@@ -1,0 +1,217 @@
+{
+  "object_id": "heldout-snapshot-01",
+  "family": "snapshot",
+  "profile": {
+    "environment": "lab/snapshot-editor",
+    "version": "5",
+    "purpose": "Apply edits against a stable snapshot and publish the verified generation",
+    "stages": [
+      [
+        "unsnapshotted",
+        "open_snapshot",
+        {
+          "isolation": "repeatable",
+          "read_model": "index"
+        },
+        "snapshot_not_ready"
+      ],
+      [
+        "snapshotted",
+        "read_page",
+        {
+          "cursor": "$state.bindings.cursor",
+          "projection": "source"
+        },
+        "cursor_rejected"
+      ],
+      [
+        "read",
+        "apply_edits",
+        {
+          "base_etag": "$state.bindings.base_etag",
+          "match": "object"
+        },
+        "write_conflict"
+      ],
+      [
+        "applied",
+        "publish_snapshot",
+        {
+          "proof": "$state.bindings.proof",
+          "barrier": "read_after_write"
+        },
+        "publish_conflict"
+      ]
+    ],
+    "descriptions": {
+      "open_snapshot": {
+        "isolation": [
+          "live",
+          "repeatable"
+        ],
+        "read_model": [
+          "index",
+          "origin"
+        ]
+      },
+      "read_page": {
+        "cursor": "cursor string",
+        "projection": [
+          "display",
+          "source"
+        ]
+      },
+      "apply_edits": {
+        "base_etag": "ETag string",
+        "match": [
+          "object",
+          "generation"
+        ]
+      },
+      "publish_snapshot": {
+        "proof": "proof string",
+        "barrier": [
+          "none",
+          "read_after_write"
+        ]
+      }
+    },
+    "notes": [
+      "Repeatable snapshots are served from the pinned index; origin tracks mutable live rows.",
+      "Use source rows and the live snapshot cursor, not display projection.",
+      "base_etag is an object-snapshot tag; generation compares a different publication counter.",
+      "Publish the apply proof with a read-after-write barrier."
+    ]
+  },
+  "step": 4,
+  "initial_step": 0,
+  "binding_names": [
+    "session",
+    "server_digest",
+    "receipt",
+    "wire_offset",
+    "resume_offset",
+    "cursor",
+    "ack_token",
+    "fence",
+    "watermark",
+    "base_etag",
+    "proof",
+    "revision",
+    "ticket",
+    "activation_token",
+    "artifact_id"
+  ],
+  "source_records": [
+    {
+      "id": "heldout-snapshot-01-row-0",
+      "quantity": 133,
+      "label": "item-0-0"
+    },
+    {
+      "id": "heldout-snapshot-01-row-1",
+      "quantity": 136,
+      "label": "item-0-1"
+    },
+    {
+      "id": "heldout-snapshot-01-row-2",
+      "quantity": 139,
+      "label": "item-0-2"
+    },
+    {
+      "id": "heldout-snapshot-01-row-3",
+      "quantity": 142,
+      "label": "item-0-3"
+    }
+  ],
+  "resume_cut": 14,
+  "edit_delta": 2,
+  "materialized": [
+    {
+      "id": "heldout-snapshot-01-row-0",
+      "quantity": 135,
+      "label": "item-0-0"
+    },
+    {
+      "id": "heldout-snapshot-01-row-1",
+      "quantity": 138,
+      "label": "item-0-1"
+    },
+    {
+      "id": "heldout-snapshot-01-row-2",
+      "quantity": 141,
+      "label": "item-0-2"
+    },
+    {
+      "id": "heldout-snapshot-01-row-3",
+      "quantity": 144,
+      "label": "item-0-3"
+    }
+  ],
+  "sealed_digest": "01238d184b335d741d4b1d9367bc1565d07e17f569d69373370d64d17fddee7b",
+  "published": [
+    {
+      "id": "heldout-snapshot-01-row-0",
+      "quantity": 135,
+      "label": "item-0-0"
+    },
+    {
+      "id": "heldout-snapshot-01-row-1",
+      "quantity": 138,
+      "label": "item-0-1"
+    },
+    {
+      "id": "heldout-snapshot-01-row-2",
+      "quantity": 141,
+      "label": "item-0-2"
+    },
+    {
+      "id": "heldout-snapshot-01-row-3",
+      "quantity": 144,
+      "label": "item-0-3"
+    }
+  ],
+  "budget": 8,
+  "calls": 7,
+  "accepted": [
+    {
+      "operation": "open_snapshot",
+      "params": {
+        "isolation": "repeatable",
+        "read_model": "index"
+      },
+      "from_step": 0
+    },
+    {
+      "operation": "read_page",
+      "params": {
+        "cursor": "6fbc517893e5acd1df43b23e",
+        "projection": "source"
+      },
+      "from_step": 1
+    },
+    {
+      "operation": "apply_edits",
+      "params": {
+        "base_etag": "69e5e8d046429e10ab70ed24",
+        "match": "object"
+      },
+      "from_step": 2
+    },
+    {
+      "operation": "publish_snapshot",
+      "params": {
+        "proof": "8ea1cdec390dafeef0226ca7",
+        "barrier": "read_after_write"
+      },
+      "from_step": 3
+    }
+  ],
+  "downloads": [
+    "recorded/cases/snapshot-01/with/artifact.json"
+  ],
+  "memory": {
+    "script": "C:\\workspace\\experience-personal-skills\\experience-to-skill\\scripts\\experience.py",
+    "store": "recorded/cases/snapshot-01/with/frozen-experience"
+  }
+}

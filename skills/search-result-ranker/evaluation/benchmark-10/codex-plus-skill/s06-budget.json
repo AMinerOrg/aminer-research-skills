@@ -1,0 +1,14 @@
+{
+  "case_id": "s06-budget",
+  "ranked_ids": [
+    "free"
+  ],
+  "review_ids": [
+    "unknown"
+  ],
+  "excluded_ids": [
+    "paid",
+    "garden"
+  ],
+  "reason": "The free result directly describes a vector database and meets the price cap of 50. The offer is relevant by title and needs price verification. The enterprise result costs 200, and the gardening manual is unrelated."
+}

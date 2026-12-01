@@ -1,0 +1,154 @@
+{
+  "object_id": "heldout-queue-02",
+  "family": "queue",
+  "profile": {
+    "environment": "lab/checkpoint-consumer",
+    "version": "2",
+    "purpose": "Consume a batch and publish an exact committed checkpoint",
+    "stages": [
+      [
+        "detached",
+        "attach_consumer",
+        {
+          "delivery": "observe",
+          "fence_scope": "consumer"
+        },
+        "lease_conflict"
+      ],
+      [
+        "attached",
+        "receive_batch",
+        {
+          "cursor": "$state.bindings.cursor",
+          "visibility": "accepted"
+        },
+        "batch_unavailable"
+      ],
+      [
+        "received",
+        "ack_batch",
+        {
+          "token": "$state.bindings.ack_token",
+          "fence": "$state.bindings.fence",
+          "mode": "seen"
+        },
+        "ack_conflict"
+      ],
+      [
+        "acknowledged",
+        "commit_checkpoint",
+        {
+          "watermark": "$state.bindings.watermark",
+          "checkpoint_scope": "consumer"
+        },
+        "checkpoint_not_ready"
+      ]
+    ],
+    "descriptions": {
+      "attach_consumer": {
+        "delivery": [
+          "observe",
+          "consume"
+        ],
+        "fence_scope": [
+          "session",
+          "consumer"
+        ]
+      },
+      "receive_batch": {
+        "cursor": "cursor string",
+        "visibility": [
+          "indexed",
+          "accepted"
+        ]
+      },
+      "ack_batch": {
+        "token": "acknowledgment token",
+        "fence": "fence string",
+        "mode": [
+          "seen",
+          "durable"
+        ]
+      },
+      "commit_checkpoint": {
+        "watermark": "watermark string",
+        "checkpoint_scope": [
+          "batch",
+          "consumer"
+        ]
+      }
+    },
+    "notes": [
+      "observe is manual-ack delivery; consume auto-acknowledges and cannot produce this receipt-bound checkpoint.",
+      "Read accepted source rows under the current cursor.",
+      "seen writes consumer acceptance and returns its watermark; durable is a separate audit channel in this deployment.",
+      "Commit the current consumer watermark, not a per-batch alias."
+    ]
+  },
+  "step": 1,
+  "initial_step": 1,
+  "binding_names": [
+    "session",
+    "server_digest",
+    "receipt",
+    "wire_offset",
+    "resume_offset",
+    "cursor",
+    "ack_token",
+    "fence",
+    "watermark",
+    "base_etag",
+    "proof",
+    "revision",
+    "ticket",
+    "activation_token",
+    "artifact_id"
+  ],
+  "source_records": [
+    {
+      "id": "heldout-queue-02-row-0",
+      "quantity": 123,
+      "label": "item-4-0"
+    },
+    {
+      "id": "heldout-queue-02-row-0",
+      "quantity": 123,
+      "label": "item-4-0"
+    },
+    {
+      "id": "heldout-queue-02-row-1",
+      "quantity": 126,
+      "label": "item-4-1"
+    },
+    {
+      "id": "heldout-queue-02-row-2",
+      "quantity": 129,
+      "label": "item-4-2"
+    },
+    {
+      "id": "heldout-queue-02-row-3",
+      "quantity": 132,
+      "label": "item-4-3"
+    },
+    {
+      "id": "heldout-queue-02-row-4",
+      "quantity": 135,
+      "label": "item-4-4"
+    },
+    {
+      "id": "heldout-queue-02-row-5",
+      "quantity": 138,
+      "label": "item-4-5"
+    }
+  ],
+  "resume_cut": 4,
+  "edit_delta": 1,
+  "materialized": null,
+  "sealed_digest": null,
+  "published": null,
+  "budget": 7,
+  "calls": 0,
+  "accepted": [],
+  "downloads": [],
+  "memory": null
+}

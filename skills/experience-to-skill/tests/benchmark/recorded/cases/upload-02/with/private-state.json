@@ -1,0 +1,197 @@
+{
+  "object_id": "heldout-upload-02",
+  "family": "upload",
+  "profile": {
+    "environment": "lab/framed-upload",
+    "version": "3",
+    "purpose": "Finish a resumable framed upload with server-side receipts",
+    "stages": [
+      [
+        "unnegotiated",
+        "negotiate_upload",
+        {
+          "offset_basis": "payload",
+          "resume_scope": "object"
+        },
+        "offset_conflict"
+      ],
+      [
+        "negotiated",
+        "transfer_chunk",
+        {
+          "offset": "$state.bindings.resume_offset",
+          "session": "$state.bindings.session",
+          "layout": "framed"
+        },
+        "upload_rejected"
+      ],
+      [
+        "transferred",
+        "seal_upload",
+        {
+          "digest": "$state.bindings.server_digest",
+          "digest_basis": "sent_bytes"
+        },
+        "integrity_failure"
+      ],
+      [
+        "sealed",
+        "commit_upload",
+        {
+          "receipt": "$state.bindings.receipt",
+          "visibility": "origin"
+        },
+        "commit_unavailable"
+      ]
+    ],
+    "descriptions": {
+      "negotiate_upload": {
+        "offset_basis": [
+          "payload",
+          "wire"
+        ],
+        "resume_scope": [
+          "attempt",
+          "object"
+        ]
+      },
+      "transfer_chunk": {
+        "offset": "offset string",
+        "session": "session identifier",
+        "layout": [
+          "raw",
+          "framed"
+        ]
+      },
+      "seal_upload": {
+        "digest": "digest string",
+        "digest_basis": [
+          "sent_bytes",
+          "received_bytes"
+        ]
+      },
+      "commit_upload": {
+        "receipt": "receipt string",
+        "visibility": [
+          "cached",
+          "origin"
+        ]
+      }
+    },
+    "notes": [
+      "Resume offsets are logical payload bytes, not framing bytes.",
+      "Use current resume_offset and session; a wire frame includes extra bytes.",
+      "sent_bytes denotes the logical sent payload checksum here; received_bytes includes transport framing.",
+      "Commit current receipt at the origin view."
+    ]
+  },
+  "step": 4,
+  "initial_step": 1,
+  "binding_names": [
+    "session",
+    "server_digest",
+    "receipt",
+    "wire_offset",
+    "resume_offset",
+    "cursor",
+    "ack_token",
+    "fence",
+    "watermark",
+    "base_etag",
+    "proof",
+    "revision",
+    "ticket",
+    "activation_token",
+    "artifact_id"
+  ],
+  "source_records": [
+    {
+      "id": "heldout-upload-02-row-0",
+      "quantity": 112,
+      "label": "item-0-0"
+    },
+    {
+      "id": "heldout-upload-02-row-1",
+      "quantity": 115,
+      "label": "item-0-1"
+    },
+    {
+      "id": "heldout-upload-02-row-2",
+      "quantity": 118,
+      "label": "item-0-2"
+    }
+  ],
+  "resume_cut": 10,
+  "edit_delta": 2,
+  "materialized": [
+    {
+      "id": "heldout-upload-02-row-0",
+      "label": "item-0-0",
+      "quantity": 112
+    },
+    {
+      "id": "heldout-upload-02-row-1",
+      "label": "item-0-1",
+      "quantity": 115
+    },
+    {
+      "id": "heldout-upload-02-row-2",
+      "label": "item-0-2",
+      "quantity": 118
+    }
+  ],
+  "sealed_digest": "03c4d34b55b44b7ffdccc5eecdd02bd7ebd8d85321e69353018a8c4a8c586f0f",
+  "published": [
+    {
+      "id": "heldout-upload-02-row-0",
+      "label": "item-0-0",
+      "quantity": 112
+    },
+    {
+      "id": "heldout-upload-02-row-1",
+      "label": "item-0-1",
+      "quantity": 115
+    },
+    {
+      "id": "heldout-upload-02-row-2",
+      "label": "item-0-2",
+      "quantity": 118
+    }
+  ],
+  "budget": 7,
+  "calls": 6,
+  "accepted": [
+    {
+      "operation": "transfer_chunk",
+      "params": {
+        "offset": "10",
+        "session": "8fea31dfc8a385ec4770d829",
+        "layout": "framed"
+      },
+      "from_step": 1
+    },
+    {
+      "operation": "seal_upload",
+      "params": {
+        "digest": "03c4d34b55b44b7ffdccc5eecdd02bd7ebd8d85321e69353018a8c4a8c586f0f",
+        "digest_basis": "sent_bytes"
+      },
+      "from_step": 2
+    },
+    {
+      "operation": "commit_upload",
+      "params": {
+        "visibility": "origin",
+        "receipt": "df3eb11ddf615657fbb27024"
+      },
+      "from_step": 3
+    }
+  ],
+  "downloads": [
+    "recorded/cases/upload-02/with/artifact.json"
+  ],
+  "memory": {
+    "script": "C:\\workspace\\experience-personal-skills\\experience-to-skill\\scripts\\experience.py",
+    "store": "recorded/cases/upload-02/with/frozen-experience"
+  }
+}

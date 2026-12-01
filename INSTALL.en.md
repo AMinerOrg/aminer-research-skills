@@ -96,6 +96,7 @@ Skill scripts need `python3`. Most skills use only the standard library; the fol
 | `paper-reference-extraction` / `paper-insight-classification` | PyMuPDF (PDF layout parsing) |
 | `baseline-finder` | httpx, openai, pypdf |
 | `related-work-audit` | httpx, openai, pypdf |
+| `search-result-ranker` | jsonschema>=4.18,<5 |
 
 The eight research-workflow skills (`aminer-topic-selection` / `aminer-advisor-selection` / `aminer-paper-deep-reading` / `aminer-paper-writing` / `aminer-experiment-to-paper` / `aminer-thesis-writing` / `aminer-grant-application` / `aminer-patent-tech-intelligence`) depend on the standard library only — no extra installation needed.
 
@@ -108,6 +109,8 @@ python3 -m pip install -r skills/<skill-name>/requirements.txt
 `structured-reference-audit` also needs a reachable [GROBID](https://github.com/kermitt2/grobid) service or existing TEI files.
 
 `surveying-paper-benchmarks` needs Python 3.10+. For PDFs, install the skill's `requirements.txt` or use an existing system `pdftotext`; text/Markdown mode needs no third-party packages. The host agent performs discovery and reading without an additional model key. `AMINER_API_KEY` is needed only for optional AMiner discovery.
+
+`experience-to-skill` uses the Python 3.10+ standard library with no extra dependencies. Both it and `search-result-ranker` work without an API key.
 
 ## 5. Configure the token when required
 

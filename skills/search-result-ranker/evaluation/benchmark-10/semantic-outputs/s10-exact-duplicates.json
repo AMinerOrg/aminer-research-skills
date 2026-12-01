@@ -1,0 +1,59 @@
+{
+  "schema_version": "semantic-1.0",
+  "request_id": "s10-exact-duplicates",
+  "mode": "semantic_postprocess",
+  "ranked_results": [
+    {
+      "rank": 1,
+      "id": "copy-a",
+      "title": "Vector search guide",
+      "url": null,
+      "merged_candidate_ids": [
+        "copy-b"
+      ]
+    }
+  ],
+  "review_required": [],
+  "excluded_results": [],
+  "recommendation_reason": "The fictional vector search guide directly matches the query and covers indexing, similarity metrics, evaluation, data pipelines, and reproducible examples. The two copies have identical supplied fields apart from their IDs, so the first copy represents both. The gardening guide is unrelated.",
+  "warnings": [
+    "Eligible candidates omitted by the agent were not filled using heuristic scores."
+  ],
+  "audit": {
+    "request_hash": "f4616ea33bb345a7ae63153f38c60a0e09ba5a72c4a25f93d8f0709f844ec109",
+    "agent_ranking_hash": "0e52868b656d7377b5e2120c286f107609e300469fe0a3b97b04301043c4e989",
+    "filters": [
+      {
+        "id": "copy-a",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "id": "copy-b",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "id": "other",
+        "status": "pass",
+        "checks": []
+      }
+    ],
+    "deduplication": [
+      {
+        "representative_id": "copy-a",
+        "merged_id": "copy-b",
+        "method": "exact_text",
+        "similarity": 1.0,
+        "conflicting_fields": []
+      }
+    ],
+    "unranked_eligible_ids": [
+      "other"
+    ],
+    "agent_order_representatives": [
+      "copy-a"
+    ],
+    "heuristic_reranking_applied": false
+  }
+}

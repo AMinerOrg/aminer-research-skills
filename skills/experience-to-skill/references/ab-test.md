@@ -1,0 +1,12 @@
+# Simple A/B check
+
+Use this when asked to evaluate Agent performance. Compare the skill plus its learned rules against no skill; do not claim this separates packaging from stored experience.
+
+1. Complete learning tasks with actual tool/environment feedback. Extract experience and freeze the store. Keep learning episodes separate from held-out tasks.
+2. Keep two small sets: the original easy tasks as regression checks, and held-out tasks with environment-specific workflow/state/failure behavior that was discoverable during learning. Use new object IDs and inputs. Include a state outside rule coverage to test fallback. Provide both arms the same interface and diagnostic tools; do not create arbitrary secret answers or hide all discovery paths from the baseline. Fix success assertions and action budgets before running; do not tune them to make one arm fail.
+3. Run A with no skill, learned rules, or learning transcripts. Run B in a fresh conversation with this skill and the frozen store. Hold model, tools, permissions, budget, initial environment, and checks fixed. Restore the environment before each run. Hide each arm's outputs from the other. Do not learn during testing.
+4. Record task_id, arm (without/with), success (boolean determined by environment), and tool_calls (nonnegative integer). Count calls consistently, including retrieval. Optionally record elapsed_seconds and tokens, including retrieval and verification. Keep one-time learning costs separate.
+5. Save one JSON object per line, e.g. {"task_id":"export-01","arm":"without","success":false,"tool_calls":9}, paired with the independently observed with result. Summarize with: python SKILL_ROOT/scripts/ab_compare.py --file results.jsonl.
+6. Report each set separately: the easy set checks non-regression, the experience-dependent set checks benefit. Report completed tasks and mean calls over all runs, including failures, plus calls on tasks both arms completed. Fewer calls caused by early failure is not an efficiency win. Describe mixed results honestly; repeat if close. Small simulated sets provide preliminary evidence only. Never replace an unsuccessful result with a tuned test without preserving and labeling the earlier result.
+
+The summarizer rejects missing pairs, duplicates, invalid values, and inconsistent optional metrics. It does not run an Agent, validate success assertions, or establish general effectiveness. Do not substitute synthetic outcomes or helper-script tests for this experiment.

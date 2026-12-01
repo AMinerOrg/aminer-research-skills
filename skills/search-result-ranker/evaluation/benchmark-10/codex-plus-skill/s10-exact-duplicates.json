@@ -1,0 +1,12 @@
+{
+  "case_id": "s10-exact-duplicates",
+  "ranked_ids": [
+    "copy-a"
+  ],
+  "review_ids": [],
+  "excluded_ids": [
+    "copy-b",
+    "other"
+  ],
+  "reason": "The fictional vector search guide directly matches the query and covers indexing, similarity metrics, evaluation, data pipelines, and reproducible examples. The two copies have identical supplied fields apart from their IDs, so the first copy represents both. The gardening guide is unrelated."
+}

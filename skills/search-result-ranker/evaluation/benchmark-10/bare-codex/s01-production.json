@@ -1,0 +1,17 @@
+{
+  "case_id": "s01-production",
+  "ranked_ids": [
+    "a-mirror",
+    "b",
+    "c"
+  ],
+  "review_ids": [
+    "e"
+  ],
+  "excluded_ids": [
+    "d",
+    "a",
+    "f"
+  ],
+  "reason": "Atlas leads on relevance and production readiness. Its clean URL represents both Atlas entries. Birch's stronger relevance, documentation, and source rankings put it ahead of Cedar, which scores higher on production readiness and maintenance. Candidate e has an unknown license and requires review. Candidate d fails the license allowlist. Candidate f lacks substantive evidence of production suitability."
+}
