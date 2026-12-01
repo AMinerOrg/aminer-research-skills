@@ -9,7 +9,7 @@ description: >
   STRUCTURE: Five dimensions — ① Research content (context) ② Individual contribution (role patterns read from author positions, never counts) ③ Result reliability & reuse (two separate columns; citations are context-only) ④ Collaboration & mentorship ⑤ Task fit (capability-element mapping; NEVER a numeric match score).
   OUTPUT: A Markdown dossier (default; convertible to a single-file HTML version per references/dossier-html-spec.md — conversion works from the existing Markdown, never re-collecting data) with an upfront marker legend, four-grade evidence levels (A authoritative / B inferred-validated / C self-reported / D suppressed), evidence IDs on every claim, explicit 【inference】 tags, and bilingual research-direction keywords.
   ROUTING: Simple scholar metrics or representative works → aminer-free-academic / aminer-academic-search. Advisor-picking application scenarios (outreach emails, comparing advisors) → aminer-advisor-selection. Use this skill only for the formal five-dimension evidence dossier.
-  DATA: Full mode needs internal data access (AMINER_MONGO_URI). Open-API mode (AMINER_API_KEY) — live-verified 2026-12-01 — generates the dossier's core (position trajectories, collaboration network, student inference, metrics, career, projects, patents; ≈¥12 per dossier), missing only the partition-tags and forward-citation statistic blocks (B2/B3/B4) — see references/data-interface-requirements.md.
+  DATA: Requires AMINER_API_KEY (AMiner open-platform token). Live-verified 2026-12-01: generates the dossier's core (position trajectories, collaboration network, student inference, metrics, career, projects, patents; ≈¥12 per dossier), missing only the partition-tags and forward-citation statistic blocks (B2/B3/B4) — see references/data-interface-requirements.md.
 homepage: https://github.com/AMinerOrg/aminer-research-skills/tree/main/skills/aminer-contribution-dossier
 metadata:
   {
@@ -50,16 +50,10 @@ Deliverable: one externally presentable Markdown dossier, formatted strictly per
 ## Workflow (seven steps)
 
 1. **Locate the scholar** — prefer a user-supplied AMiner scholar ID; otherwise `person_search` (free) by name+org. Same-name collisions are the norm (surname-first formats like "Li Fei-Fei", or "Fei Li" noise): if search is noisy, locate a landmark paper via `paper_search`, pull its full author list via `paper_info`, and lock the disambiguated ID by name+org. Verify identity (org, interests, active years) against public knowledge before proceeding.
-2. **Collect data** — run `scripts/dossier_generator.py`:
+2. **Collect data** — run `scripts/dossier_generator.py` (open-platform APIs, ≈¥12 per dossier live-verified; `--limit N` for cheap debugging, `--no-figure/--no-project/--no-patent` to skip incremental blocks):
 
    ```bash
-   # Full mode (internal deployment: complete five-dimension data)
-   python3 scripts/dossier_generator.py --person <aminer_person_id> \
-     --mode mongo --mongo-uri "$AMINER_MONGO_URI" --out /tmp/dossier_data.json
-
-   # Open-API mode (public: full collection since 2026-12-01, minus the
-   #   partition / forward-citation blocks; name lookup requires --org,
-   #   or pass a 24-hex scholar ID directly)
+   # Name lookup requires --org (same-name noise); or pass a 24-hex scholar ID directly
    python3 scripts/dossier_generator.py --person "Fei-Fei Li" --org "Stanford" \
      --mode openapi --token "$AMINER_API_KEY" --out /tmp/dossier_data.json
    ```
@@ -77,17 +71,17 @@ Deliverable: one externally presentable Markdown dossier, formatted strictly per
 - Markdown is the default deliverable. When the user asks for HTML, the client renders it per `references/dossier-html-spec.md`; this skill only fixes the conversion rules and QA checks. The canonical style baseline is `references/dossier-style.css` (six components: letterhead header, booktabs tables, evidence badges, etc.) — inline it wholesale at render time; only the `:root` token layer may be adjusted.
 - Conversion must be based on the scholar's **already-generated dossier file** (Markdown→HTML from the existing Markdown; HTML→Markdown likewise) — no data-API re-calls (Mandatory Rule 14).
 
-## Data Modes & Capability Matrix
+## Data Capability Matrix (open-platform APIs, live-verified 2026-12-01)
 
-| Capability | mongo full mode | openapi mode (live-verified 2026-12-01) |
-|---|---|---|
-| ① Research content (keyword evolution / venues / key works) | ✅ | ✅ (per-period keywords from paper_detail) |
-| ② Individual contribution (position trajectory / corresponding-author flags) | ✅ | positions ✅ (author disambiguation ids are returned in practice); corresponding flag ❌ |
-| ③ Reliability & reuse (partition tags / citations) | partial (partitions ✅; retraction/code/reuse blank) | partial (exact citations / key works ✅; partitions ❌ B2, big-shot citations ❌ B3/B4) |
-| ④ Collaboration & mentorship (network / student inference) | ✅ | ✅ (equivalent caliber; no student h-index — B4) |
-| ⑤ Task fit (capability-element mapping) | ✅ (mapping runs once a task description is provided) | same (no external data needed) |
+| Capability | Support |
+|---|---|
+| ① Research content (keyword evolution / venues / key works) | ✅ |
+| ② Individual contribution (position trajectory) | ✅ (author disambiguation ids); corresponding-author flag ❌ |
+| ③ Reliability & reuse | partial: exact citations / key works ✅; partitioned publication counts ❌ (B2), big-shot citations ❌ (B3/B4) |
+| ④ Collaboration & mentorship (network / student inference) | ✅; student h-index ❌ (B4) |
+| ⑤ Task fit (capability-element mapping) | ✅ (mapping runs once a task description is provided) |
 
-The remaining gaps with contracts and priorities: **`references/data-interface-requirements.md`** (v3). Until B2/B3/B4 ship, the open environment produces a complete dossier except for two statistic blocks in section three (partitioned publication counts, high-impact citations); if any incremental API (stat/figure/project/patent) hits a permission or quota error, the script degrades gracefully and records it without aborting the main flow.
+The remaining gaps with contracts and priorities: **`references/data-interface-requirements.md`** (v3). Until B2/B3/B4 ship, the dossier is complete except for two statistic blocks in section three (partitioned publication counts, high-impact citations); if any incremental API (stat/figure/project/patent) hits a permission or quota error, the script degrades gracefully and records it without aborting the main flow.
 
 ## Boundaries with neighboring skills
 
@@ -97,4 +91,4 @@ The remaining gaps with contracts and priorities: **`references/data-interface-r
 
 ## Regression baseline
 
-Re-run at least one verified case after deployment (Fei-Fei Li, person id `53f4d81cdabfaef64977b5bf`: internal caliber 575 papers / h=165 / 1,512 collaborators / 44 inferred students; open-API caliber 575 / h=168 / 1,302 / 41 at ≈¥12.3) to confirm the pipeline has not drifted. Verified numbers are tabulated in the appendix of `references/data-interface-requirements.md`.
+Re-run at least one verified case after deployment (Fei-Fei Li, person id `53f4d81cdabfaef64977b5bf`: 575 papers / h=168 / 1,302 collaborators / 41 inferred students at ≈¥12.3) to confirm the pipeline has not drifted. Verified numbers are tabulated in the appendix of `references/data-interface-requirements.md`.

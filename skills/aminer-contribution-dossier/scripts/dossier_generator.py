@@ -5,20 +5,19 @@
 输出证据 JSON（含 provenance 与 capabilities），档案正文的渲染由 agent 按
 references/dossier-template.md 完成。
 
-两种数据模式：
-  mongo   全量模式：直连 AMiner 内部库（副本集只读账号），完整五维数据。
-          连接串经 --mongo-uri 或环境变量 AMINER_MONGO_URI 注入，本脚本不落任何密钥。
-  openapi 开放 API 模式：纯开放平台接口生成档案主体（2026-12-01 实测）：
+数据模式：
+  openapi 开放 API 模式（公开用法）：纯开放平台接口生成档案主体（2026-12-01 实测）：
           person_search(name+org) 定位 → person/stat 指标 → person/paper/relation
           全量论文 → paper_detail/batch（含作者消歧 id）→ 位次/合作/学生推断；
           另采 person/figure 履历、project(NSF/NIH)、patent。
           缺分区标签与正向被引两统计块（B2/B3/B4），
           清单见 references/data-interface-requirements.md。实测成本 ≈¥12/份。
+  mongo   内部部署模式：直连内部库补齐分区标签等剩余维度，仅限内部环境使用
+          （需内部库访问与 pymongo），公开技能说明不提供用法。
 
 用法：
-  python3 dossier_generator.py --person <24位hex学者id> --mode mongo \
-      --mongo-uri "$AMINER_MONGO_URI" --out /tmp/dossier_data.json
-  python3 dossier_generator.py --person "姓名" --mode openapi --token "$AMINER_API_KEY"
+  python3 dossier_generator.py --person "姓名" --org "机构" --mode openapi \
+      --token "$AMINER_API_KEY" --out /tmp/dossier_data.json
 
 纪律（与 SKILL.zh.md 硬性规则一致）：
   - 论文级"不展示"机制 refuse_pubs 已由平台废弃（2026-11-17 确认），不再执行过滤；

@@ -9,7 +9,7 @@ description: >
   [五维结构] ①研究内容（语境）②个人贡献（从作者位次读角色模式）③成果可靠性与复用（两栏分开，被引只是语境参考）④合作与培养贡献 ⑤当前任务适配（能力要素对照，不输出匹配分数）。
   [产出] 一份 Markdown 档案（默认；可按 references/dossier-html-spec.md 转换为单文件 HTML 版——转换基于已有 Markdown，不重新采集）：标记说明前置、证据四级分级（A 权威/B 推断/C 本人补充/D 不展示）、每条结论挂证据编号、推断显式标注、研究方向中英对照。
   [路由规则] 简单查学者指标/代表作 → aminer-free-academic 或 aminer-academic-search；求学选导师的申请场景（套磁/对比导师）→ aminer-advisor-selection；需要"五维证据档案"正式评价形态时才用本技能。本技能不做匹配打分。
-  [数据依赖] 全量模式需内部数据访问（AMINER_MONGO_URI）；开放 API 模式（AMINER_API_KEY）2026-12-01 实测可生成档案主体（署名位次/合作网络/学生推断/统计指标/履历/项目/专利，成本 ≈¥12/份），缺分区标签与正向被引两统计块（B2/B3/B4）——清单见 references/data-interface-requirements.md。
+  [数据依赖] 需要 AMINER_API_KEY（AMiner 开放平台 token）。2026-12-01 实测：可生成档案主体（署名位次/合作网络/学生推断/统计指标/履历/项目/专利，成本 ≈¥12/份），缺分区标签与正向被引两统计块（B2/B3/B4）——清单见 references/data-interface-requirements.md。
 homepage: https://github.com/AMinerOrg/aminer-research-skills/tree/main/skills/aminer-contribution-dossier
 metadata:
   {
@@ -57,15 +57,10 @@ metadata:
 
 ### 第 2 步：采集数据
 
-运行 `scripts/dossier_generator.py`：
+运行 `scripts/dossier_generator.py`（开放平台接口，实测成本 ≈¥12/份；`--limit N` 可低价调试，`--no-figure/--no-project/--no-patent` 可跳过增量块）：
 
 ```bash
-# 全量模式（内部部署：完整五维数据）
-python3 scripts/dossier_generator.py --person <aminer_person_id> \
-  --mode mongo --mongo-uri "$AMINER_MONGO_URI" --out /tmp/dossier_data.json
-
-# 开放 API 模式（公开环境：2026-12-01 起支持完整采集，缺分区/正向被引两块；
-#   姓名定位须配 --org，或直接传 24 位 id）
+# 姓名定位须配 --org（同名干扰大），或直接传 24 位学者 id
 python3 scripts/dossier_generator.py --person "Fei-Fei Li" --org "Stanford" \
   --mode openapi --token "$AMINER_API_KEY" --out /tmp/dossier_data.json
 ```
@@ -100,17 +95,17 @@ python3 scripts/dossier_generator.py --person "Fei-Fei Li" --org "Stanford" \
 - 默认产出 Markdown；用户需要 HTML 时，按 `references/dossier-html-spec.md` 的规范由客户端渲染，本技能只约束转换规则与质检项。视觉基线 CSS 为 `references/dossier-style.css`（信笺题头/三线表/证据徽章等六组件），渲染时整体内联，仅 token 层可微调。
 - 转换必须基于该学者**已生成的档案文件**（Markdown→HTML 用已有 Markdown，HTML→Markdown 同理），不得重新调用数据接口（硬性规则 14）。
 
-## 数据模式与能力矩阵
+## 数据能力矩阵（开放平台接口，2026-12-01 实测）
 
-| 能力 | mongo 全量模式 | openapi 模式（2026-12-01 实测） |
-|---|---|---|
-| ①研究内容（关键词演化/venue/代表作） | ✅ | ✅（paper_detail 关键词分期） |
-| ②个人贡献（作者位次轨迹/通讯标注） | ✅ | 位次 ✅（作者消歧 id 实测返回）；通讯标注 ❌ |
-| ③可靠性与复用（分区标签/引用） | 部分（分区✅；撤稿/代码/复用空白） | 部分（精确被引/代表作 ✅；分区 ❌ B2、大牛引用 ❌ B3/B4） |
-| ④合作与培养（合作网络/学生推断） | ✅ | ✅（口径等价；学生无 h 指数，B4） |
-| ⑤任务适配（能力要素对照） | ✅（输入任务描述后做映射） | 同左（不依赖外部数据） |
+| 能力 | 支持度 |
+|---|---|
+| ①研究内容（关键词演化/venue/代表作） | ✅ |
+| ②个人贡献（作者位次轨迹） | ✅（作者消歧 id）；通讯作者标注 ❌ |
+| ③可靠性与复用 | 部分：精确被引/代表作 ✅；分区发文量 ❌（B2）、高影响力引用 ❌（B3/B4） |
+| ④合作与培养（合作网络/学生推断） | ✅；学生 h 指数 ❌（B4） |
+| ⑤任务适配（能力要素对照） | ✅（输入任务描述后做映射） |
 
-剩余缺口与契约定义：**`references/data-interface-requirements.md`**（v3）。B2/B3/B4 上线前，开放环境可生成完整档案、仅第三节缺"分区发文量"与"高影响力引用"两个统计块；增量块（stat/figure/project/patent）单接口权限或配额异常时脚本自动降级并记录，不阻断主流程。
+剩余缺口与契约定义：**`references/data-interface-requirements.md`**（v3）。B2/B3/B4 上线前，档案可完整生成、仅第三节缺"分区发文量"与"高影响力引用"两个统计块；增量块（stat/figure/project/patent）单接口权限或配额异常时脚本自动降级并记录，不阻断主流程。
 
 ## 与相邻技能的边界
 
@@ -120,4 +115,4 @@ python3 scripts/dossier_generator.py --person "Fei-Fei Li" --org "Stanford" \
 
 ## 验证基线（回归用）
 
-已验证案例与关键数字见 `references/data-interface-requirements.md` 附录。新环境部署后应至少复跑一例（如李飞飞，person id `53f4d81cdabfaef64977b5bf`：575 篇/h=165/合作者 1,512/推断学生 44 核对内部管线；开放接口口径 575 篇/h=168/合作者 1,302/推断学生 41，≈¥12.3）核对管线未漂移。
+已验证案例与关键数字见 `references/data-interface-requirements.md` 附录。新环境部署后应至少复跑一例（如李飞飞，person id `53f4d81cdabfaef64977b5bf`：575 篇/h=168/合作者 1,302/推断学生 41，≈¥12.3）核对管线未漂移。
