@@ -27,8 +27,8 @@ _BACKREF_TAIL = re.compile(r"(?<=[.\])])\s+\d{1,3}(?:\s*,\s*\d{1,3})*\s*$")
 _AUTHOR_START = re.compile(r"^\s*(?:[A-ZÀ-Þ][A-Za-zÀ-ɏ'’\-]+,\s*[A-ZÀ-Þ]|[A-ZÀ-Þ][a-zà-ÿ]+(?:\s+[A-ZÀ-Þ]\.?)+[,.]|[A-ZÀ-Þ]\.\s|[一-鿿]{2,4}[,，、\s])")
 
 DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s\"<>{}]+)", re.I)
-# "arXiv:2104.08836", "arXiv preprint arXiv:…", "arxiv.org/abs/…", and the CoRR / ACL Anthology form "abs/2107.03374"
-ARXIV_RE = re.compile(r"(?:arxiv(?:\s*preprint)?\s*(?:arxiv)?\s*[:/]?\s*|arxiv\.org/(?:abs|pdf)/|\babs/)(\d{4}\.\d{4,5})(?:v\d+)?", re.I)
+# "arXiv:2104.08836", "arXiv preprint arXiv:…", "Arxiv-1712.05474", "arxiv.org/abs/…", and the CoRR / ACL form "abs/2107.03374"
+ARXIV_RE = re.compile(r"(?:arxiv(?:\s*preprint)?\s*(?:arxiv)?\s*[:/\-]?\s*|arxiv\.org/(?:abs|pdf)/|\babs/)(\d{4}\.\d{4,5})(?:v\d+)?", re.I)
 URL_RE = re.compile(r"https?://[^\s<>\"]+", re.I)
 YEAR_RE = re.compile(r"(?<![\d.])(19[5-9]\d|20[0-4]\d)[a-z]?(?!\d|\.\d)")  # not the "2005" of arXiv:2005.14165
 

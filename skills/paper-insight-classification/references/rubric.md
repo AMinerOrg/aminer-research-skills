@@ -98,7 +98,7 @@ Intermediate anchors *(skill)*:
 - **Composite** *(paper, Eq. 1)*: `S = α·Depth + β·Breadth + γ·Height`, equal weights by default. The skill divides by the weight total so the composite stays on 1–5: `S = (α·D + β·B + γ·H) / (α+β+γ)`. Change weights with `--weights`.
 - **Insight level** *(skill; the paper's Table 2 reports Low / Medium / High shares but no thresholds)*: `S < 2.5` → low; `2.5 ≤ S < 3.5` → medium; `S ≥ 3.5` → high. Change with `--thresholds`.
 - **Dominant dimension** *(skill)*: all three scores ≤ 2 → `none` (no clear gain); tie for the top score → `mixed`; otherwise the top dimension.
-- **Paper profile** *(skill)*: range of the three dimension means ≤ 0.3 → `balanced`; otherwise the dimension with the highest mean.
+- **Paper profile** *(skill)*: range of the three dimension means ≤ 0.3 → `balanced`; otherwise the dimension with the highest mean, or `mixed` when the top two means are within 0.1.
 
 ---
 

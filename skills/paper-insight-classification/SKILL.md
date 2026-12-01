@@ -132,6 +132,7 @@ Give: paper title, sentence-type distribution, number of scored opinion sentence
 
 - Composite = weighted mean of the three scores (equal weights by default, kept on the 1–5 scale). Levels: `< 2.5` low, `< 3.5` medium, otherwise high. The paper reports level shares but publishes no thresholds, so these are this skill's defaults — say so when you report.
 - For orientation, the paper's Table 1 (survey papers, Qwen3-32B) has means around Depth 2.9–3.0, Breadth 2.5, Height 2.8–3.0.
+- Absolute levels depend on the scoring model. In our tests a Claude scorer that followed this rubric gave clearly lower means (composite about 1.7–2.1 on six LLM-agent papers and surveys), so most sentences fell in `low` under the default thresholds. Compare papers scored by the same model, and treat the levels as relative.
 
 ## File Map
 

@@ -132,6 +132,7 @@ python3 scripts/aggregate_insight.py <work>/sentences.json --stage1 <work>/label
 
 - 综合分 = 三维得分的加权平均（默认等权，保持 1–5 刻度）。等级：`< 2.5` 低、`< 3.5` 中、其余高。论文只给出等级占比而未公布阈值，所以这是本 skill 的默认设定，汇报时要说明。
 - 参照：论文 Table 1（综述论文，Qwen3-32B）的均值大致为 Depth 2.9–3.0、Breadth 2.5、Height 2.8–3.0。
+- 绝对分数取决于打分模型。我们的测试中，按本 rubric 打分的 Claude 给出的均值明显更低（LLM Agent 方向论文与综述的综合分约 1.7–2.1，6 篇），默认阈值下多数句子落在“低”档。请在同一模型打分的论文之间比较，把等级当作相对信号。
 
 ## 文件说明（File Map）
 

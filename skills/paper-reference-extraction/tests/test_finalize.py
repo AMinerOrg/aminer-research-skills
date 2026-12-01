@@ -329,6 +329,7 @@ def test_wrapped_doi_and_url_are_glued_only_when_they_continue(raw, doi, url):
 @pytest.mark.parametrize("raw, arxiv, doi", [
     ("Webgpt: browser-assisted question-answering, 2021. URL https://arxiv. org/abs/2112.09332.", "2112.09332", ""),
     ("Evaluating code. ArXiv preprint, abs/2107.03374, 2021. URL https://arxiv.org/abs/2107. 03374.", "2107.03374", ""),
+    ("Ai2-thor: an interactive 3d environment. arXiv preprint arXiv: Arxiv-1712.05474, 2017.", "1712.05474", ""),
     ("AI Magazine 22, 2 (2001), 15. https://doi.org/10. 1609/aimag.v22i2.1558", "", "10.1609/aimag.v22i2.1558"),
 ])
 def test_identifiers_inside_wrapped_links(raw, arxiv, doi):

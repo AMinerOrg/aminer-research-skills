@@ -87,7 +87,8 @@ def aggregate(data: dict, labels: dict, covered: set, scores: dict, sec_types: d
     profile = None
     if scored:
         top, bot = max(means.values()), min(means.values())
-        profile = "balanced" if top - bot <= 0.3 else max(means, key=means.get)
+        leaders = [d for d in DIMS if top - means[d] <= 0.1]  # a near-tie at the top is not a single-dimension profile
+        profile = "balanced" if top - bot <= 0.3 else (leaders[0] if len(leaders) == 1 else "mixed")
     overall = {
         "n_scored": len(scored), "composite_mean": comp_stats["mean"],
         "level": level_of(comp_stats["mean"], low_th, high_th) if scored else None, "profile": profile,

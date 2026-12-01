@@ -225,3 +225,15 @@ def test_back_matter_is_skipped_except_argument_sections():
     assert [s["section"] for s in data["sentences"]] == ["1 Introduction", "A Related Work"]
     assert data["stats"]["skipped_back_matter_paragraphs"] == 1
     assert len(pre.build(doc, {}, include_appendix=True)["sentences"]) == 3
+
+
+def test_profile_is_mixed_when_the_top_dimensions_tie():
+    data = {"source": {"title": "T"}, "lang": "en", "stats": {"citing_sentences": 0},
+            "sections": [{"idx": 0, "title": "Intro", "level": 1, "citing": 0, "ref_ids": []}],
+            "sentences": [{"id": i, "section_idx": 0, "section": "Intro", "page": 1, "text": f"s{i}", "ref_ids": [],
+                           "rule": {"type": "opinion", "strength": "", "signals": []}} for i in (1, 2)]}
+    labels = {1: "opinion", 2: "opinion"}
+    scores = {1: {"id": 1, "depth": 3, "breadth": 1, "height": 3, "confidence": "", "rationale": ""},
+              2: {"id": 2, "depth": 2, "breadth": 1, "height": 2, "confidence": "", "rationale": ""}}
+    rep = ag.aggregate(data, labels, {1, 2}, scores, {}, None)
+    assert rep["overall"]["profile"] == "mixed"
