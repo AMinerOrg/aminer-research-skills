@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
-from typing import Any
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -14,10 +13,6 @@ class Paragraph:
     text: str
     kind: str = "body"  # body | abstract | caption | aux (table / footnote / figure text)
     back_matter: bool = False  # after the reference list (appendices, checklists, ...)
-
-    @property
-    def chars(self) -> int:
-        return len(self.text)
 
 
 @dataclass
@@ -72,37 +67,3 @@ class ParsedDocument:
     warnings: list[str] = field(default_factory=list)
     # 正文之外被跳过的文字（表格、脚注、图内文字）：只用于判断“列而未引”，不进入引用句
     aux_paragraphs: list[Paragraph] = field(default_factory=list)
-
-    def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
-
-    @classmethod
-    def from_dict(cls, d: dict[str, Any]) -> "ParsedDocument":
-        nested = ("paragraphs", "sections", "references", "citations", "aux_paragraphs")
-        doc = cls(**{k: v for k, v in d.items() if k not in nested})
-        doc.paragraphs = [Paragraph(**p) for p in d.get("paragraphs", [])]
-        doc.aux_paragraphs = [Paragraph(**p) for p in d.get("aux_paragraphs", [])]
-        doc.sections = [Section(**s) for s in d.get("sections", [])]
-        doc.references = [Reference(**r) for r in d.get("references", [])]
-        doc.citations = [Citation(**c) for c in d.get("citations", [])]
-        return doc
-
-    @property
-    def body_chars(self) -> int:
-        return sum(len(p.text) for p in self.paragraphs if p.kind != "caption")
-
-    def stats(self) -> dict[str, Any]:
-        body = " ".join(p.text for p in self.paragraphs if p.kind != "caption")
-        if self.lang == "zh":
-            words = sum(1 for ch in body if "一" <= ch <= "鿿")
-        else:
-            words = len(body.split())
-        return {
-            "pages": self.pages,
-            "paragraphs": len(self.paragraphs),
-            "references": len(self.references),
-            "citations": len(self.citations),
-            "words": words,
-            "chars": len(body),
-            "sections": len([s for s in self.sections if s.level == 1]),
-        }

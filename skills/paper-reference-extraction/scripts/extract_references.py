@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _common import dump_json, setup_io  # noqa: E402
-from pdfparse.references import NUM_CITE_RE, expand_numbers, extract_citations  # noqa: E402  (no PyMuPDF needed)
+from pdfparse.references import NUM_CITE_RE, expand_numbers, extract_citations  # noqa: E402
 
 
 def dangling_numeric_markers(paragraphs, ref_ids: set[int]) -> list[int]:

@@ -137,22 +137,6 @@ def _merge_tiny(sents: list[str], min_len: int = 6) -> list[str]:
     return out
 
 
-def word_count(text: str, lang: str) -> int:
-    if lang == "zh":
-        return len(_CJK_RE.findall(text)) + len(re.findall(r"[A-Za-z]+", text))
-    return len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", text))
-
-
-def norm_title(s: str) -> str:
-    """标题比对用的归一化：去重音、小写、去标点。"""
-    s = unicodedata.normalize("NFKD", s or "")
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    s = s.lower()
-    s = re.sub(r"<[^>]+>", " ", s)  # 去掉 Crossref 里的 <i> 等标签
-    s = re.sub(r"[^\w一-鿿]+", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
-
-
 def ascii_fold(s: str) -> str:
     s = unicodedata.normalize("NFKD", s or "")
     return "".join(c for c in s if not unicodedata.combining(c))

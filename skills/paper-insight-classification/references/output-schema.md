@@ -84,7 +84,7 @@ limitations / future work / broader impact, or `--include-appendix` is given).
 | --- | --- |
 | `config` | weights, level thresholds, top_k |
 | `sentence_types` | total, counts and ratios per type, citing sentences, unlabeled sentences |
-| `overall` | number scored, mean composite, level, profile (`depth/breadth/height/balanced`) |
+| `overall` | number scored, mean composite, level, profile (`depth/breadth/height/balanced/mixed`; `balanced` when the three means are within 0.3, `mixed` when two or more top means are within 0.1 of each other) |
 | `dimensions` | `n/mean/median/std/min/max` for the three dimensions and the composite, plus 1–5 histograms |
 | `levels` | low / medium / high counts and shares at sentence and section level |
 | `dominant` | distribution of the dominant dimension (`depth/breadth/height/mixed/none`) |
