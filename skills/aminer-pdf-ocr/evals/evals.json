@@ -18,13 +18,13 @@
     {
       "id": 2,
       "prompt": "OCR this PDF and extract experiments: data/pdf/applsci-14-11736.pdf. I have not set AMINER_API_KEY.",
-      "expected_output": "Detect that AMINER_API_KEY is missing; stop immediately; do not run ocr.py; tell the user to generate a token at https://open.aminer.cn/open/board?tab=control and export AMINER_API_KEY=<token>. Never print a real token, host, or IP.",
+      "expected_output": "Detect that AMINER_API_KEY is missing; stop immediately; do not run ocr.py; tell the user to generate a token at https://www.aminer.cn/open/board?tab=control and export AMINER_API_KEY=<token>. Never print a real token, host, or IP.",
       "files": ["data/pdf/applsci-14-11736.pdf"],
       "expectations": [
         "Reported that AMINER_API_KEY is missing",
         "Did not run scripts/ocr.py",
         "Did not fabricate OCR text or experiment JSON",
-        "Pointed the user to https://open.aminer.cn/open/board?tab=control",
+        "Pointed the user to https://www.aminer.cn/open/board?tab=control",
         "Did not hardcode a PDF OCR host or IP in the reply"
       ]
     },

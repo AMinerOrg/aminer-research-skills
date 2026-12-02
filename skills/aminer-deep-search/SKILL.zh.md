@@ -51,7 +51,7 @@ metadata:
 [ -z "${AMINER_API_KEY:-}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-缺失时停止并让用户设置 `AMINER_API_KEY`（控制台：https://open.aminer.cn/open/board?tab=control）。绝不打印 key。
+缺失时停止并让用户设置 `AMINER_API_KEY`（控制台：https://www.aminer.cn/open/board?tab=control）。绝不打印 key。
 
 2. 确认 `topic` 和 `target-size`（默认 400）。
 

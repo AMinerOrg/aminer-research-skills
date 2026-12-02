@@ -114,11 +114,11 @@ All academic data in this skill comes from the **AMiner Open Platform APIs**, in
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-If missing, stop immediately and guide the user to https://open.aminer.cn/open/board?tab=control to generate one. **Never print the key's value in any output.**
+If missing, stop immediately and guide the user to https://www.aminer.cn/open/board?tab=control to generate one. **Never print the key's value in any output.**
 
 ### Invocation
 
-Use `scripts/aminer_client.py` throughout; the full API catalog (parameters, response fields, pagination limits, error codes) is in the open-platform docs: https://open.aminer.cn/open/docs
+Use `scripts/aminer_client.py` throughout; the full API catalog (parameters, response fields, pagination limits, error codes) is in the open-platform docs: https://www.aminer.cn/open/docs
 
 ```bash
 # Free search: title + keywords, optional year window (default size=10)

@@ -24,7 +24,7 @@ except ImportError:
     from url_guard import UrlGuardError, fetch_public_url
 
 DEFAULT_BASE_URL = "https://datacenter.aminer.cn/gateway/open_platform/api/v3"
-CONSOLE_URL = "https://open.aminer.cn/open/board?tab=control"
+CONSOLE_URL = "https://www.aminer.cn/open/board?tab=control"
 URL_PREFIXES = ("http://", "https://")
 
 

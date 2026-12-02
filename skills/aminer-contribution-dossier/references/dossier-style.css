@@ -1,0 +1,141 @@
+/* ==========================================================================
+ * 科研贡献证据档案 · HTML 视觉基线 CSS（canonical baseline v1.1）
+ * --------------------------------------------------------------------------
+ * 用法：转换 Markdown → 单文件 HTML 时，将本文件整体内联进 <style>，
+ *       不得引入外部资源；可在 token 层（:root 变量）微调色板与字号，
+ *       不得改动组件结构规则（三线表/题头双线/徽章等）。
+ * 基线来源：2026-11 李飞飞开放接口版档案实测定稿（Chromium 布局验证通过）。
+ * 配套规范：dossier-html-spec.md 第 4 节。
+ * ========================================================================== */
+
+:root {
+  --ink: #26241f;          /* 正文墨色 */
+  --muted: #6f6a60;        /* 弱化文字（口径括注/机构名） */
+  --navy: #1f3a5f;         /* 主色：题头线/章节竖条/三线表/链接 */
+  --gold: #96793f;         /* 辅色：题头细线/元信息字段名 */
+  --hairline: #d9d5ca;     /* 表格行线 */
+  --tint: #f6f5f0;         /* 表头浅底 */
+  --abstract-bg: #f2f4f8;  /* 摘要引用块底 */
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+  color: var(--ink);
+  background: #fffdf9;      /* 纸白 */
+  margin: 0 auto;
+  max-width: 860px;
+  padding: 52px 42px 72px;
+  line-height: 1.85;
+  font-size: 16px;
+}
+/* 信笺式题头：藏青粗线 + 金色细线 */
+header { text-align: center; }
+header::before {
+  content: "";
+  display: block;
+  border-top: 3px solid var(--navy);
+  border-bottom: 1px solid var(--gold);
+  padding-top: 3px;
+  margin-bottom: 30px;
+}
+header h1 {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-size: 26px;
+  letter-spacing: 6px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: var(--navy);
+}
+header h1 .sub { font-size: 17px; letter-spacing: 2px; color: var(--muted); font-weight: 400; }
+header .scholar { font-size: 19px; margin-bottom: 26px; }
+header .scholar .org { color: var(--muted); }
+/* 封面元信息：双列 dl，金棕字段名，上下细线 */
+dl.meta {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  gap: 6px 14px;
+  text-align: left;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: 14px 6px;
+  font-size: 13.5px;
+  margin: 0 0 40px;
+}
+dl.meta dt { font-weight: 600; white-space: nowrap; color: var(--gold); }
+dl.meta dd { margin: 0; color: var(--ink); }
+/* 章节标题：黑体 + 左侧藏青竖条 */
+h2 {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 46px 0 18px;
+  padding-left: 12px;
+  border-left: 4px solid var(--navy);
+  line-height: 1.4;
+}
+h2:first-of-type { margin-top: 34px; }
+p { margin: 10px 0; text-align: justify; }
+p.note { font-size: 13.5px; color: var(--muted); }
+/* 摘要引用块：浅蓝灰底 + 藏青竖线 */
+.abstract {
+  background: var(--abstract-bg);
+  border-left: 3px solid var(--navy);
+  padding: 14px 20px;
+  margin: 12px 0 6px;
+}
+.abstract p { margin: 0; }
+/* 学术三线表（booktabs）：无竖线，粗顶线/表头细线/粗底线，极浅斑马纹 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 22px;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+thead th {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--tint);
+  padding: 8px 10px;
+  border-top: 2px solid var(--navy);
+  border-bottom: 1px solid var(--navy);
+  text-align: left;
+}
+tbody td {
+  border-bottom: 1px solid var(--hairline);
+  padding: 7px 10px;
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: 2px solid var(--navy); }
+tbody tr:nth-child(even) td { background: #fbfaf6; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 链接：细底线替代下划线，悬停加深 */
+a { color: var(--navy); text-decoration: none; border-bottom: 1px solid rgba(31, 58, 95, 0.35); }
+a:hover { border-bottom-color: var(--navy); }
+strong { font-weight: 700; }
+/* 证据状态徽章：ok=证据充分（绿） / warn=有潜力但证据不足（琥珀）；文本原样 */
+.badge {
+  display: inline-block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 0 9px;
+  border-radius: 3px;
+  white-space: nowrap;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", sans-serif;
+}
+.b-ok   { color: #1e5c38; background: #e9f2ec; border: 1px solid #c4dccb; }
+.b-warn { color: #8a5a17; background: #faf2e3; border: 1px solid #e6d5b3; }
+.b-none { color: #5f5b52; background: #f1efe9; border: 1px solid #d9d5ca; } /* 暂无证据 */
+/* 打印适配：A4、去底色、表格防跨页、标题防孤行 */
+@media print {
+  body { padding: 0; font-size: 12.5px; max-width: none; background: #fff; }
+  header::before { margin-bottom: 16px; }
+  h2 { margin: 26px 0 12px; page-break-after: avoid; }
+  table { font-size: 11.5px; page-break-inside: avoid; }
+  .abstract { background: none; border-left: 3px solid var(--navy); }
+  a { color: var(--navy); border-bottom: none; }
+}
+@page { margin: 18mm 16mm; }

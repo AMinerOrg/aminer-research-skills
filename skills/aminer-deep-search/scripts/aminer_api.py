@@ -31,7 +31,7 @@ from typing import Any
 BASE_URL = "https://datacenter.aminer.cn/gateway/open_platform"
 SKILL_NAME = "aminer-deep-search"
 SKILL_VERSION = "2.2.0"
-CONSOLE_URL = "https://open.aminer.cn/open/board?tab=control"
+CONSOLE_URL = "https://www.aminer.cn/open/board?tab=control"
 PAPER_URL_TEMPLATE = "https://www.aminer.cn/pub/{}"
 TIMEOUT_SECONDS = 30.0
 MAX_RETRIES = 3

@@ -47,7 +47,7 @@ For academic discovery, prefer available `aminer-free-academic` or `aminer-acade
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-If missing, stop the AMiner branch and point to https://open.aminer.cn; continue with permitted public sources or local materials. Estimate costs and obtain approval before any paid API calls. Do not upload local papers to an external OCR service without permission.
+If missing, stop the AMiner branch and point to https://www.aminer.cn/open/board?tab=control; continue with permitted public sources or local materials. Estimate costs and obtain approval before any paid API calls. Do not upload local papers to an external OCR service without permission.
 
 ## Minimum contract
 

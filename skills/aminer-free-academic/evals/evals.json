@@ -47,7 +47,7 @@
       "expectations": [
         "Clearly inform the user that a token is currently missing and AMiner API calls cannot continue",
         "No API calls were made",
-        "Provide the console link https://open.aminer.cn/open/board?tab=control",
+        "Provide the console link https://www.aminer.cn/open/board?tab=control",
         "Prompt the user to continue after obtaining a token"
       ]
     },

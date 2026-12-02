@@ -287,7 +287,7 @@ def main() -> int:
     api_key = os.environ.get("AMINER_API_KEY")
     if not api_key:
         print(
-            "ERROR: AMINER_API_KEY is not set. Get a token from https://open.aminer.cn and "
+            "ERROR: AMINER_API_KEY is not set. Get a token from https://www.aminer.cn/open/board?tab=control and "
             "export it before running this skill.",
             file=sys.stderr,
         )

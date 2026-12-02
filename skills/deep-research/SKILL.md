@@ -91,7 +91,7 @@ system's job, not the skill's.
    it (e.g. `export AMINER_API_KEY=…` or a sourced `.env`) before invoking the skill,
    and `aminer_open.py` reads it from there and nowhere else. If the key is
    missing or invalid the script returns an auth error — then stop and point the
-   user to the [AMiner Console](https://open.aminer.cn/open/board?tab=control).
+   user to the [AMiner Console](https://www.aminer.cn/open/board?tab=control).
    Never request, print, log, or save the token.
 
 ## Tools

@@ -19,7 +19,7 @@ The Python wrapper validates a PDF, uploads it to the AMiner PDF OCR open platfo
 
 ## Pre-flight
 
-1. Confirm `AMINER_API_KEY` exists (same token as other AMiner skills). If missing, stop and send the user to https://open.aminer.cn/open/board?tab=control. Never print its value. `OPEN_PLATFORM_TOKEN` is accepted only as a deprecated fallback.
+1. Confirm `AMINER_API_KEY` exists (same token as other AMiner skills). If missing, stop and send the user to https://www.aminer.cn/open/board?tab=control. Never print its value. `OPEN_PLATFORM_TOKEN` is accepted only as a deprecated fallback.
 2. Install `requests` and `pypdf` from `requirements.txt`.
 3. Confirm the input is a local PDF or an HTTP(S) URL. The open platform accepts only unencrypted PDFs of 1-30 pages and at most 10 MiB. Refuse localhost / private-network URLs.
 

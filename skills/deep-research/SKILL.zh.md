@@ -67,7 +67,7 @@ Deep Research Engine (scripts/evidence.py + scripts/aminer_open.py)
 
 1. 除非用户另有要求，用用户的语言作答。
 2. 至多问两个问题，且仅当不同答案会改变研究范围时才问。否则说出你的假设并开始。
-3. AMiner key 在 shell 环境里作为 `AMINER_API_KEY` —— 宿主在调用 skill 前把它 export 进来（如 `export AMINER_API_KEY=…` 或 source 一个 `.env`），`aminer_open.py` 只从这里读，别处不读。若 key 缺失或无效，脚本返回鉴权错误——此时停下，指引用户去 [AMiner Console](https://open.aminer.cn/open/board?tab=control)。绝不请求、打印、记录或保存 token。
+3. AMiner key 在 shell 环境里作为 `AMINER_API_KEY` —— 宿主在调用 skill 前把它 export 进来（如 `export AMINER_API_KEY=…` 或 source 一个 `.env`），`aminer_open.py` 只从这里读，别处不读。若 key 缺失或无效，脚本返回鉴权错误——此时停下，指引用户去 [AMiner Console](https://www.aminer.cn/open/board?tab=control)。绝不请求、打印、记录或保存 token。
 
 ## 工具
 

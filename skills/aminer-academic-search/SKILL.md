@@ -25,7 +25,7 @@ metadata:
 # AMiner Open Platform Academic Data Query
 
 30 APIs + 6 workflows. Token required: set `AMINER_API_KEY` env var.
-- Docs: https://open.aminer.cn/open/docs | Console: https://open.aminer.cn/open/board?tab=control
+- Docs: https://www.aminer.cn/open/docs | Console: https://www.aminer.cn/open/board?tab=control
 
 ---
 
@@ -56,7 +56,7 @@ Check `AMINER_API_KEY` exists before any API call. Never expose token in plain t
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-- If `${AMINER_API_KEY}` exists: proceed. If not: check `--token` parameter. If neither: **stop**, guide user to [Console](https://open.aminer.cn/open/board?tab=control) to generate one.
+- If `${AMINER_API_KEY}` exists: proceed. If not: check `--token` parameter. If neither: **stop**, guide user to [Console](https://www.aminer.cn/open/board?tab=control) to generate one.
 - If the user provides `AMINER_API_KEY` inline (e.g. "My token is xxx"), accept it for the current session, but recommend setting it as an environment variable for better security.
 - Default headers: `Authorization: ${AMINER_API_KEY}`, `X-Platform` (current host: `claude-code` / `cursor` / `codex` / `openclaw`; `unknown` if it cannot be determined), `X-Skill-Name: aminer-academic-search`, `X-Skill-Version` (this file's frontmatter `version`), `Content-Type: application/json;charset=utf-8` (POST). Always send `X-Platform` and the two `X-Skill-*` headers.
 
@@ -307,5 +307,5 @@ Single POST; no paper-title resolution. Returns `{ "results": [...] }` (or a str
 - Full API parameter documentation: read `references/api-catalog.md`
 - Optional Python client: `scripts/aminer_client.py`
 - Test cases: `evals/evals.json`
-- Official documentation: https://open.aminer.cn/open/docs
-- Console: https://open.aminer.cn/open/board?tab=control
+- Official documentation: https://www.aminer.cn/open/docs
+- Console: https://www.aminer.cn/open/board?tab=control

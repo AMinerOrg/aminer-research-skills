@@ -5,7 +5,7 @@ Personalized academic paper recommendation via the AMiner rec5 API. Intended for
 ## Requirements
 
 - Python 3.10+
-- `AMINER_API_KEY` environment variable — obtain at https://open.aminer.cn/open/board?tab=control
+- `AMINER_API_KEY` environment variable — obtain at https://www.aminer.cn/open/board?tab=control
 
 ## Installation
 

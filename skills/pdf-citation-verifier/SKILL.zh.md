@@ -63,7 +63,7 @@ Skill 返回这个记录加上 `job_id`，用户后续可凭 `job_id` 再次查�
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-缺失则停止，引导用户到 https://open.aminer.cn 获取 Token，然后 `export AMINER_API_KEY=<token>`。**任何输出中都不得打印 token 的值。**
+缺失则停止，引导用户到 https://www.aminer.cn/open/board?tab=control 获取 Token，然后 `export AMINER_API_KEY=<token>`。**任何输出中都不得打印 token 的值。**
 
 **2. Python 依赖**
 

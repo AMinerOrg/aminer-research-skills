@@ -2,8 +2,8 @@
   <h1>AMiner Research Skills</h1>
   <p>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
-    <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.15.0-0969da"></a>
-    <a href="SKILLS.md"><img alt="Skills" src="https://img.shields.io/badge/skills-24-0ea5e9"></a>
+    <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.16.0-0969da"></a>
+    <a href="SKILLS.md"><img alt="Skills" src="https://img.shields.io/badge/skills-25-0ea5e9"></a>
     <a href="INSTALL.md"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-111827"></a>
     <a href="README.en.md"><img alt="Language" src="https://img.shields.io/badge/language-中文%20%7C%20English-1f6feb"></a>
   </p>
@@ -20,7 +20,7 @@
     · <a href="#在线使用科研工作流技能">在线使用</a>
     · <a href="SKILLS.md">技能目录</a>
     · <a href="INSTALL.md">安装指南</a>
-    · <a href="https://open.aminer.cn/open/docs">开放平台文档</a>
+    · <a href="https://www.aminer.cn/open/docs">AMiner数据API</a>
     · <a href="README.en.md">English</a>
   </p>
   <p>
@@ -34,6 +34,15 @@
 ---
 
 `aminer-research-skills` 面向科研全流程收录基于 AMiner 学术数据的可复用技能，强调真实学术数据、可验证证据链与可直接使用的科研产物。
+
+## 数据查询：AMiner 学术数据技能
+
+以下 2 个技能直接查询 AMiner 学术数据，安装到本地 Agent 使用，安装见下方[快速安装](#快速安装)。使用前点击右侧按钮进入 API 控制台，用「一键生成 Token」生成密钥，并设置为环境变量 `AMINER_API_KEY`；接口说明见[开放平台文档](https://www.aminer.cn/open/docs)。
+
+| 技能 | 能做什么 | API&nbsp;控&#8288;制&#8288;台 |
+|---|---|:---:|
+| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | 免费检索论文、学者、机构、期刊、专利的基本信息 | [![获取 API Key](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_API_Key_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
+| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | 完整学术数据查询（29 个 API），含论文实验数据的结构化查询 | [![获取 API Key](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_API_Key_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
 
 ## 在线使用：科研工作流技能
 
@@ -52,12 +61,10 @@
 
 ## 本地技能
 
-其余 16 个技能安装到本地 Agent（Claude Code、Codex、OpenClaw 等）使用，安装见下方[快速安装](#快速安装)。点击类别后的链接查看完整说明与示例提示词。
+其余 15 个技能安装到本地 Agent（Claude Code、Codex、OpenClaw 等）使用，安装见下方[快速安装](#快速安装)。点击类别后的链接查看完整说明与示例提示词。
 
 **检索与发现** · [示例与详情 →](SKILLS.md#检索与发现)
 
-- [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md)：免费检索论文、学者、机构、期刊、专利的基本信息
-- [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md)：完整学术数据查询（29 个 API），含论文实验数据的结构化查询
 - [`aminer-daily-paper`](skills/aminer-daily-paper/SKILL.md)：按主题或学者画像推荐论文
 - [`aminer-deep-search`](skills/aminer-deep-search/SKILL.zh.md)：为综述收集数百篇候选论文
 - [`sota-finder`](skills/sota-finder/SKILL.zh.md)：查找任务的 SOTA 结果，生成带来源的榜单
@@ -72,6 +79,7 @@
 **调研报告** · [示例与详情 →](SKILLS.md#调研报告)
 
 - [`deep-research`](skills/deep-research/SKILL.zh.md)：撰写带引用、证据可追溯的调研报告
+- [`aminer-contribution-dossier`](skills/aminer-contribution-dossier/SKILL.zh.md)：系统性学者调研与五维科研贡献证据档案
 - [`surveying-paper-benchmarks`](skills/surveying-paper-benchmarks/SKILL.zh.md)：盘点研究论文涉及的数据集与 benchmark，区分实验与其他使用或提及，按家族和具体版本统计论文频次
 
 **稿件覆盖核查** · [示例与详情 →](SKILLS.md#稿件覆盖核查)
@@ -100,7 +108,7 @@ Claude Code 用户也可以用插件方式安装，会同时注册技能自带�
 /plugin install aminer-free-academic@aminer-research-skills
 ```
 
-**2. 配置 Token**：在 [AMiner 控制台](https://open.aminer.cn/open/board?tab=control)生成 Token，并在 Agent 的运行环境中配置：
+**2. 配置 Token**：在 [AMiner 控制台](https://www.aminer.cn/open/board?tab=control)生成 Token，并在 Agent 的运行环境中配置：
 
 ```bash
 export AMINER_API_KEY="<YOUR_TOKEN>"
@@ -114,7 +122,7 @@ export AMINER_API_KEY="<YOUR_TOKEN>"
 
 - 使用问题与 Bug：[GitHub Issues](https://github.com/AMinerOrg/aminer-research-skills/issues)
 - 邮件：[report@aminer.cn](mailto:report@aminer.cn)
-- API 接入与计费：[AMiner 开放平台](https://open.aminer.cn/open/docs)
+- API 接入与计费：[AMiner 开放平台](https://www.aminer.cn/open/docs)
 - 参与贡献：[贡献指南](CONTRIBUTING.md)
 
 

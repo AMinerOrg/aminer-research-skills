@@ -47,7 +47,7 @@ PY
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-缺失时停止 AMiner 分支，引导至 https://open.aminer.cn；其余获准公开来源或本地流程可继续。付费接口调用前先估算费用并征得同意。未经许可，不向外部 OCR 服务上传本地论文。
+缺失时停止 AMiner 分支，引导至 https://www.aminer.cn/open/board?tab=control；其余获准公开来源或本地流程可继续。付费接口调用前先估算费用并征得同意。未经许可，不向外部 OCR 服务上传本地论文。
 
 ## 最小契约
 

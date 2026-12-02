@@ -110,11 +110,11 @@ metadata:
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-缺失即停，引导用户去 https://open.aminer.cn/open/board?tab=control 生成。**任何输出中绝不打印 key 的值。**
+缺失即停，引导用户去 https://www.aminer.cn/open/board?tab=control 生成。**任何输出中绝不打印 key 的值。**
 
 ### 调用方式
 
-统一走 `scripts/aminer_client.py`，完整 API 目录（参数/响应字段/分页上限/错误码）见开放平台文档：https://open.aminer.cn/open/docs
+统一走 `scripts/aminer_client.py`，完整 API 目录（参数/响应字段/分页上限/错误码）见开放平台文档：https://www.aminer.cn/open/docs
 
 ```bash
 # 免费检索：标题/关键词，可加年份窗（默认 size=10）

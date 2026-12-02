@@ -24,7 +24,7 @@ Verify the `AMINER_API_KEY` env var is set:
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-If missing, stop and tell the user to set it (token from <https://open.aminer.cn>). Do not call the script.
+If missing, stop and tell the user to set it (token from <https://www.aminer.cn/open/board?tab=control>). Do not call the script.
 
 ### 2. Parse `$ARGUMENTS` into structured fields
 

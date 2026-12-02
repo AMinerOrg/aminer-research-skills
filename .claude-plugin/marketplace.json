@@ -152,6 +152,12 @@
       "description": "专利与技术情报：指标对标、URS/SOP 合规文书、专利布局规避；对比文件检索（以申请日为截止）、权利要求与交底书起草、审查意见答复、发明构思梳理",
       "source": "./skills/aminer-patent-tech-intelligence",
       "strict": false
+    },
+    {
+      "name": "aminer-contribution-dossier",
+      "description": "科研贡献证据档案：五维证据链（研究内容/个人贡献/成果可靠性与复用/合作与培养/任务适配）、证据四级分级、数字双口径披露、无分数适配，产出可对外交付的学者贡献评价档案",
+      "source": "./skills/aminer-contribution-dossier",
+      "strict": false
     }
   ]
 }
