@@ -89,6 +89,7 @@ Skill scripts need `python3`. Most skills use only the standard library; the fol
 | `aminer-daily-paper` | PyYAML |
 | `aminer-pdf-ocr` | requests, pypdf |
 | `aminer-exp-extraction` / `pdf-citation-verifier` / `structured-reference-audit` | requests |
+| `aminer-contribution-dossier` | None (open-API mode uses only the standard library) |
 | `deep-research` | matplotlib (report figures) |
 | `sota-finder` | openpyxl (Excel export) |
 | `baseline-finder` | httpx, openai, pypdf |

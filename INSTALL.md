@@ -89,6 +89,7 @@ ln -s ~/ai-skills/aminer-research-skills/skills/aminer-free-academic ~/.codex/sk
 | `aminer-daily-paper` | PyYAML |
 | `aminer-pdf-ocr` | requests、pypdf |
 | `aminer-exp-extraction` / `pdf-citation-verifier` / `structured-reference-audit` | requests |
+| `aminer-contribution-dossier` | 无（开放 API 模式纯标准库） |
 | `deep-research` | matplotlib（报告插图） |
 | `sota-finder` | openpyxl（导出 Excel） |
 | `baseline-finder` | httpx、openai、pypdf |

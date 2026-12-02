@@ -2,7 +2,7 @@
 
 [← 返回 README](README.md) · [English](SKILLS.en.md)
 
-当前 `skills/` 下包含以下 23 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
+当前 `skills/` 下包含以下 24 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
 
 **目录**：
 
@@ -79,10 +79,12 @@
 | 技能 | 用途 | 触发词 | Token | 状态 |
 | --- | --- | --- | --- | --- |
 | [`deep-research`](skills/deep-research/SKILL.zh.md) | 撰写带引用的调研报告：分层结构，每个论断均可追溯到证据台账 | 「调研 XX 行业，撰写一份带引用的报告」 | 必须配置；免费优先，计费上限 ¥20 | Stable |
+| [`aminer-contribution-dossier`](skills/aminer-contribution-dossier/SKILL.zh.md) | 科研贡献证据档案：五维证据链（研究内容/个人贡献/成果可靠性与复用/合作与培养/任务适配）、证据四级分级、数字双口径，产出可评审的学者贡献档案；不做匹配打分 | 「帮我调研一下这位学者」「给 XX 生成科研贡献证据档案」「评估这位学者的个人贡献」 | 需要 AMINER_API_KEY；实测 ≈¥12/份，缺分区/正向被引两统计块（B2/B3/B4） | Beta |
 
 **示例提示词**：
 
 - 撰写带引用的研究报告（`deep-research`）：调研中国大模型行业，撰写一份带引用的报告，每个论断都有证据台账支撑。
+- 生成科研贡献证据档案（`aminer-contribution-dossier`）：给清华大学的李涓子生成一份科研贡献证据档案，用于人才评审材料，推断结论都要标注依据。
 
 ## 稿件覆盖核查
 
@@ -125,6 +127,8 @@
 | 核查论文是否可能遗漏直接实验基线 | `baseline-finder` | `aminer-deep-search`（它收集候选论文，不评估基线覆盖） |
 | 核查特定稿件可能遗漏的相关工作 | `related-work-audit` | `aminer-deep-search`（它收集候选论文，不核查稿件书目） |
 | 将 PDF 转换为全文 Markdown | `aminer-pdf-ocr` | `aminer-exp-extraction`（输入已是 Markdown 时才用） |
+| 系统性调研或正式评价一位学者（学者调研、五维证据档案、尽调/背书材料） | `aminer-contribution-dossier` | `aminer-advisor-selection`（求学选导师的应用场景）、`aminer-academic-search`（通用画像查询，无证据分级与合规剔除） |
+| 求学场景选导师、写套磁信并跟进回复 | `aminer-advisor-selection` | `aminer-contribution-dossier`（人才评审用的正式档案形态） |
 
 ## 设计原则
 
