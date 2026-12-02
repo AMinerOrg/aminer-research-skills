@@ -9,7 +9,7 @@ references/dossier-template.md 完成。
   openapi 开放 API 模式（公开用法）：纯开放平台接口生成档案主体（2026-12-01 实测）：
           person_search(name+org) 定位 → person/stat 指标 → person/paper/relation
           全量论文 → paper_detail/batch（含作者消歧 id）→ 位次/合作/学生推断；
-          另采 person/figure 履历、project(NSF/NIH)、patent。
+          另采 person/figure 履历、project（国基金 NSFC 与境外基金均覆盖，按学者覆盖有限）、patent。
           缺分区标签与正向被引两统计块（B2/B3/B4），
           清单见 references/data-interface-requirements.md。实测成本 ≈¥12/份。
   mongo   内部部署模式：直连内部库补齐分区标签等剩余维度，仅限内部环境使用
