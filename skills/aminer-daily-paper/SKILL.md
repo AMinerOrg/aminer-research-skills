@@ -23,7 +23,7 @@ metadata:
 # aminer-daily-paper
 
 Personalized paper recommendation via AMiner rec5 API. Token required: set `AMINER_API_KEY` env var.
-- Docs: https://open.aminer.cn/open/docs | Console: https://open.aminer.cn/open/board?tab=control
+- Docs: https://www.aminer.cn/open/docs | Console: https://www.aminer.cn/open/board?tab=control
 
 **When to activate**: any time the user asks for paper recommendations — explicit command (`/aminer-dp ...`) or natural language (`recommend me papers on RAG`, `帮我推荐最近的多模态论文`).
 
@@ -38,7 +38,7 @@ Personalized paper recommendation via AMiner rec5 API. Token required: set `AMIN
 ```
 
 If missing, stop and tell the user:
-> `AMINER_API_KEY` is not set. Please obtain a token at https://open.aminer.cn and set it as an environment variable.
+> `AMINER_API_KEY` is not set. Please obtain a token at https://www.aminer.cn/open/board?tab=control and set it as an environment variable.
 
 No other environment variables are required.
 

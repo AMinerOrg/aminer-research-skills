@@ -33,7 +33,7 @@ Run the checks below in order. **Any failed check stops the flow — do not run 
    [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
    ```
 
-   If missing, tell the user to get a token from https://open.aminer.cn and `export AMINER_API_KEY=<token>`. Never echo the token value.
+   If missing, tell the user to get a token from https://www.aminer.cn/open/board?tab=control and `export AMINER_API_KEY=<token>`. Never echo the token value.
 
 2. Check Python dependency:
 
@@ -126,7 +126,7 @@ Prefer the `.filtered.json` when the local non-reference filter produced one. Te
    [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
    ```
 
-   缺失则提示用户到 https://open.aminer.cn 申请 token，然后 `export AMINER_API_KEY=<token>`。**禁止回显 token 值。**
+   缺失则提示用户到 https://www.aminer.cn/open/board?tab=control 申请 token，然后 `export AMINER_API_KEY=<token>`。**禁止回显 token 值。**
 
 2. 检查 Python 依赖：
 

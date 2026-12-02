@@ -114,7 +114,7 @@ metadata:
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-If a key is missing, stop immediately and direct the user to https://open.aminer.cn to get a token. **Never print a key's value in any output.**
+If a key is missing, stop immediately and direct the user to https://www.aminer.cn/open/board?tab=control to get a token. **Never print a key's value in any output.**
 
 **Usage example**: give a bash command that runs as-is, with default parameters where possible, so readers can see at a glance how to run it.
 

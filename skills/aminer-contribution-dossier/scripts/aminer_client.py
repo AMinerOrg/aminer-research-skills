@@ -11,8 +11,8 @@ Usage:
 Token: read from env AMINER_API_KEY (preferred) or --token <TOKEN>.
 Never printed anywhere.
 
-Console (Generate Token): https://open.aminer.cn/open/board?tab=control
-Docs: https://open.aminer.cn/open/docs
+Console (Generate Token): https://www.aminer.cn/open/board?tab=control
+Docs: https://www.aminer.cn/open/docs
 --params is sent to the API verbatim: use the API's native parameter names.
 """
 
@@ -196,7 +196,7 @@ def _cost_footer(actions: list[tuple[str, float]]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="AMiner Open Platform thin client")
     parser.add_argument("--action", required=True, choices=sorted(ACTIONS),
-                        help="API action name (parameters: https://open.aminer.cn/open/docs)")
+                        help="API action name (parameters: https://www.aminer.cn/open/docs)")
     parser.add_argument("--params", default="{}",
                         help="JSON object of API parameters, e.g. '{\"query\":\"...\",\"size\":10}'")
     parser.add_argument("--token", default=None,
@@ -206,7 +206,7 @@ def main() -> int:
     token = args.token or os.environ.get("AMINER_API_KEY")
     if not token:
         print("AMINER_API_KEY missing. Set the env var or pass --token. "
-              "Generate one at https://open.aminer.cn/open/board?tab=control", file=sys.stderr)
+              "Generate one at https://www.aminer.cn/open/board?tab=control", file=sys.stderr)
         return 2
 
     try:

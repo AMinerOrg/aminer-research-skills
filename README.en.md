@@ -20,7 +20,7 @@
     · <a href="#use-online-research-workflow-skills">Use online</a>
     · <a href="SKILLS.en.md">Skill Catalog</a>
     · <a href="INSTALL.en.md">Installation</a>
-    · <a href="https://open.aminer.cn/open/docs">AMiner Data API</a>
+    · <a href="https://www.aminer.cn/open/docs">AMiner Data API</a>
     · <a href="README.md">中文</a>
   </p>
   <p>
@@ -107,7 +107,7 @@ Claude Code users can also install as plugins, which also registers each skill's
 /plugin install aminer-free-academic@aminer-research-skills
 ```
 
-**2. Configure the token**: generate one in the [AMiner Console](https://open.aminer.cn/open/board?tab=control) and set it in the agent's environment:
+**2. Configure the token**: generate one in the [AMiner Console](https://www.aminer.cn/open/board?tab=control) and set it in the agent's environment:
 
 ```bash
 export AMINER_API_KEY="<YOUR_TOKEN>"
@@ -121,7 +121,7 @@ Manual install, Python dependencies, OpenClaw setup, and billing notes are in th
 
 - Usage questions and bugs: [GitHub Issues](https://github.com/AMinerOrg/aminer-research-skills/issues)
 - Email: [report@aminer.cn](mailto:report@aminer.cn)
-- API access and billing: [AMiner Open Platform](https://open.aminer.cn/open/docs)
+- API access and billing: [AMiner Open Platform](https://www.aminer.cn/open/docs)
 - Contributing: [Contributing guide](CONTRIBUTING.en.md)
 
 

@@ -107,7 +107,7 @@ python3 -m pip install -r skills/<skill-name>/requirements.txt
 
 ## 5. 配置 Token
 
-在 [AMiner 控制台](https://open.aminer.cn/open/board?tab=control)生成 Token，然后在 AI 助手使用的环境中配置 `AMINER_API_KEY`：
+在 [AMiner 控制台](https://www.aminer.cn/open/board?tab=control)生成 Token，然后在 AI 助手使用的环境中配置 `AMINER_API_KEY`：
 
 ```bash
 export AMINER_API_KEY="<YOUR_TOKEN>"
@@ -136,7 +136,7 @@ openclaw config set env.vars.AMINER_API_KEY "<YOUR_TOKEN>"
 - AMiner 免费接口仍需 Token。建议先用 `aminer-free-academic`，仅在必要时调用计费 API。
 - 部分任务会产生 API 费用。执行大规模检索或高成本调用前，应先查看预估成本。
 - `tools/` 下的 Token 配置脚本（`setup-aminer-token.*`）只面向本地对话式环境。OpenClaw、CLI、CI 和定时任务需要单独配置。
-- 如果需要直接集成 API 而不是使用 Skill，请参考 [AMiner 开放平台文档](https://open.aminer.cn/open/docs)。
+- 如果需要直接集成 API 而不是使用 Skill，请参考 [AMiner 开放平台文档](https://www.aminer.cn/open/docs)。
 
 ## 7. 仓库目录结构
 

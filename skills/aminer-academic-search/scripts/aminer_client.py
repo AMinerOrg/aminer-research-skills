@@ -21,8 +21,8 @@ Workflows:
 Direct single API call:
     raw               Call any API directly; requires --api and --params
 
-Console (Generate Token): https://open.aminer.cn/open/board?tab=control
-Docs: https://open.aminer.cn/open/docs
+Console (Generate Token): https://www.aminer.cn/open/board?tab=control
+Docs: https://www.aminer.cn/open/docs
 """
 
 import argparse
@@ -1158,8 +1158,8 @@ Examples:
   python aminer_client.py --token <TOKEN> --action raw \\
     --api paper_search --params '{"query":"BERT","page":1,"size":5}'
 
-Console (Generate Token): https://open.aminer.cn/open/board?tab=control
-Docs: https://open.aminer.cn/open/docs
+Console (Generate Token): https://www.aminer.cn/open/board?tab=control
+Docs: https://www.aminer.cn/open/docs
         """
     )
     p.add_argument(
@@ -1167,7 +1167,7 @@ Docs: https://open.aminer.cn/open/docs
         default=None,
         help=(
             "AMiner API Token. If not provided, reads from the environment variable AMINER_API_KEY by default; "
-            "or go to https://open.aminer.cn/open/board?tab=control to generate one."
+            "or go to https://www.aminer.cn/open/board?tab=control to generate one."
         ),
     )
     p.add_argument("--action", required=True,
@@ -1285,7 +1285,7 @@ def main():
     if not token or not token.strip():
         parser.error(
             "Missing --token; cannot call AMiner API. Please go to "
-            "https://open.aminer.cn/open/board?tab=control to generate a token first."
+            "https://www.aminer.cn/open/board?tab=control to generate a token first."
         )
 
     def _parse_id_filter(value: Optional[str]) -> Optional[list]:

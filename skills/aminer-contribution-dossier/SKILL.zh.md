@@ -67,7 +67,7 @@ metadata:
 
 ### 第 2 步：采集数据
 
-先检查 token 是否配置（缺失时到 [AMiner 控制台](https://open.aminer.cn/open/board?tab=control) 生成并 `export AMINER_API_KEY=<token>`）：
+先检查 token 是否配置（缺失时到 [AMiner 控制台](https://www.aminer.cn/open/board?tab=control) 生成并 `export AMINER_API_KEY=<token>`）：
 
 ```bash
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"

@@ -55,7 +55,7 @@ Do not trigger on the words "survey" / "literature review" alone; trigger on the
 [ -z "${AMINER_API_KEY:-}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-If missing, stop and ask the user to set `AMINER_API_KEY` (console: https://open.aminer.cn/open/board?tab=control). Never print the key.
+If missing, stop and ask the user to set `AMINER_API_KEY` (console: https://www.aminer.cn/open/board?tab=control). Never print the key.
 
 2. Confirm the `topic` and the `target-size` (default 400).
 

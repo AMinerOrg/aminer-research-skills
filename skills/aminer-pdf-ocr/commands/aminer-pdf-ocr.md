@@ -25,7 +25,7 @@ $ARGUMENTS
 
 ### 1. Pre-flight
 
-1. Check that `AMINER_API_KEY` exists without printing its value. If missing, stop and send the user to https://open.aminer.cn/open/board?tab=control. `OPEN_PLATFORM_TOKEN` is a deprecated fallback only.
+1. Check that `AMINER_API_KEY` exists without printing its value. If missing, stop and send the user to https://www.aminer.cn/open/board?tab=control. `OPEN_PLATFORM_TOKEN` is a deprecated fallback only.
 2. Check that `requests` and `pypdf` are installed.
 3. Confirm the user supplied a local PDF or an HTTP(S) URL. The open API accepts only unencrypted PDFs with 1-30 pages and size <= 10 MiB.
 
@@ -45,7 +45,7 @@ Unless `ocr-only: yes`, read the complete `<output-dir>/result.md`, read `refere
 
 ### 1. 执行前检查
 
-1. 检查 `AMINER_API_KEY` 是否存在，禁止回显值；缺失则停止，并引导用户前往 https://open.aminer.cn/open/board?tab=control。`OPEN_PLATFORM_TOKEN` 仅作兼容回退。
+1. 检查 `AMINER_API_KEY` 是否存在，禁止回显值；缺失则停止，并引导用户前往 https://www.aminer.cn/open/board?tab=control。`OPEN_PLATFORM_TOKEN` 仅作兼容回退。
 2. 检查 `requests` 和 `pypdf` 依赖。
 3. 确认用户提供本地 PDF 或 HTTP(S) URL。开放接口只接受未加密、1–30 页且不超过 10 MiB 的 PDF。
 

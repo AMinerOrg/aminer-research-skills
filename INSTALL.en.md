@@ -107,7 +107,7 @@ python3 -m pip install -r skills/<skill-name>/requirements.txt
 
 ## 5. Configure the token when required
 
-Generate a token in the [AMiner Console](https://open.aminer.cn/open/board?tab=control), then set `AMINER_API_KEY` in the environment used by your assistant:
+Generate a token in the [AMiner Console](https://www.aminer.cn/open/board?tab=control), then set `AMINER_API_KEY` in the environment used by your assistant:
 
 ```bash
 export AMINER_API_KEY="<YOUR_TOKEN>"
@@ -136,7 +136,7 @@ Standalone CLI commands, CI jobs, and scheduled tasks must set the token where t
 - Free AMiner APIs still require a token. Start with `aminer-free-academic` before using paid APIs.
 - Some tasks may incur API charges. Review the estimated cost before approving large searches or expensive calls.
 - The token setup scripts under `tools/` (`setup-aminer-token.*`) configure local chat sessions only. Set the token separately for OpenClaw, CLI, CI, and scheduled jobs.
-- For direct API integration rather than Skill usage, see the [AMiner Open Platform documentation](https://open.aminer.cn/open/docs).
+- For direct API integration rather than Skill usage, see the [AMiner Open Platform documentation](https://www.aminer.cn/open/docs).
 
 ## 7. Repository layout
 

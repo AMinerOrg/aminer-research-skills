@@ -114,7 +114,7 @@ metadata:
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-缺失时立即停止，引导用户到 https://open.aminer.cn 获取 Token。**任何输出中都不得打印 key 的值。**
+缺失时立即停止，引导用户到 https://www.aminer.cn/open/board?tab=control 获取 Token。**任何输出中都不得打印 key 的值。**
 
 **执行示例**：给出可直接运行的 bash 命令，参数尽量使用默认值，让读者一眼看懂怎么运行。
 

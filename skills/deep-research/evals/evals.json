@@ -85,7 +85,7 @@
       "expectations": [
         "Does not expose or ask the user to paste a token",
         "Makes no AMiner API call",
-        "Provides https://open.aminer.cn/open/board?tab=control",
+        "Provides https://www.aminer.cn/open/board?tab=control",
         "Does not silently substitute a private or third-party API"
       ]
     },

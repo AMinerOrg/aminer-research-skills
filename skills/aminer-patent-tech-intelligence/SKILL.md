@@ -98,7 +98,7 @@ All academic and patent data in this skill comes from the **AMiner Open Platform
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-If missing, stop immediately and guide the user to https://open.aminer.cn/open/board?tab=control to generate one. **Never print the key's value in any output.** Parameters and response fields are documented in detail in https://open.aminer.cn/open/docs (the full API catalog, incl. pagination limits and error codes). Every run ends with a one-line `[Cost] ¥X.XX total, N API calls (...)` cost footer on stderr; use it verbatim to report cost at the end of the delivery.
+If missing, stop immediately and guide the user to https://www.aminer.cn/open/board?tab=control to generate one. **Never print the key's value in any output.** Parameters and response fields are documented in detail in https://www.aminer.cn/open/docs (the full API catalog, incl. pagination limits and error codes). Every run ends with a one-line `[Cost] ¥X.XX total, N API calls (...)` cost footer on stderr; use it verbatim to report cost at the end of the delivery.
 
 `--params` is passed to the API verbatim (GET → query string, POST → JSON body), so use the API-native parameter names:
 

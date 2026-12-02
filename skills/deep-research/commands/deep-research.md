@@ -31,7 +31,7 @@ Check the key without printing it:
 [ -z "${AMINER_API_KEY:-}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-If missing, stop and ask the user to set `AMINER_API_KEY` (console: https://open.aminer.cn/open/board?tab=control). Never print the key. The scripts are pure stdlib — no dependency installation is needed except `matplotlib` for figure rendering (see `requirements.txt`).
+If missing, stop and ask the user to set `AMINER_API_KEY` (console: https://www.aminer.cn/open/board?tab=control). Never print the key. The scripts are pure stdlib — no dependency installation is needed except `matplotlib` for figure rendering (see `requirements.txt`).
 
 Set the workspace once — the skill owns no ledger location, the path is the host's choice. The default (overridable via `$DR_WORKDIR`) is a **per-run** directory under the current project: `outputs/<topic-slug>-<YYYYMMDD-HHMM>/`, resolved to an absolute path at invocation time. Derive the slug from the topic (letters / digits / CJK / hyphens, ≤40 chars); every run gets its own directory, so runs never overwrite each other:
 

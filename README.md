@@ -20,7 +20,7 @@
     · <a href="#在线使用科研工作流技能">在线使用</a>
     · <a href="SKILLS.md">技能目录</a>
     · <a href="INSTALL.md">安装指南</a>
-    · <a href="https://open.aminer.cn/open/docs">AMiner数据API</a>
+    · <a href="https://www.aminer.cn/open/docs">AMiner数据API</a>
     · <a href="README.en.md">English</a>
   </p>
   <p>
@@ -107,7 +107,7 @@ Claude Code 用户也可以用插件方式安装，会同时注册技能自带�
 /plugin install aminer-free-academic@aminer-research-skills
 ```
 
-**2. 配置 Token**：在 [AMiner 控制台](https://open.aminer.cn/open/board?tab=control)生成 Token，并在 Agent 的运行环境中配置：
+**2. 配置 Token**：在 [AMiner 控制台](https://www.aminer.cn/open/board?tab=control)生成 Token，并在 Agent 的运行环境中配置：
 
 ```bash
 export AMINER_API_KEY="<YOUR_TOKEN>"
@@ -121,7 +121,7 @@ export AMINER_API_KEY="<YOUR_TOKEN>"
 
 - 使用问题与 Bug：[GitHub Issues](https://github.com/AMinerOrg/aminer-research-skills/issues)
 - 邮件：[report@aminer.cn](mailto:report@aminer.cn)
-- API 接入与计费：[AMiner 开放平台](https://open.aminer.cn/open/docs)
+- API 接入与计费：[AMiner 开放平台](https://www.aminer.cn/open/docs)
 - 参与贡献：[贡献指南](CONTRIBUTING.md)
 
 

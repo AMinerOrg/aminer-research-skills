@@ -173,7 +173,7 @@ f. **人设演练**：审稿专家视角 = 逐条可接受性预报 + 回复信�
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-缺失即停，引导用户去 https://open.aminer.cn/open/board?tab=control 生成。**任何输出中绝不打印 key 的值。** 参数与响应字段详见 https://open.aminer.cn/open/docs（完整 API 目录，含分页上限与错误码）。每次运行结束 stderr 打一行 `[Cost] ¥X.XX total, N API calls (...)` 费用脚注，交付末尾如实用它报费用。
+缺失即停，引导用户去 https://www.aminer.cn/open/board?tab=control 生成。**任何输出中绝不打印 key 的值。** 参数与响应字段详见 https://www.aminer.cn/open/docs（完整 API 目录，含分页上限与错误码）。每次运行结束 stderr 打一行 `[Cost] ¥X.XX total, N API calls (...)` 费用脚注，交付末尾如实用它报费用。
 
 **调用示例**——`--params` 原样透传给 API（GET → query string，POST → JSON body），参数名必须用 API 原生名。分页起点不同：`paper_search` 页码从 1 开始、size ≤20；`paper_search_pro` 页码从 0 开始、size ≤100。
 

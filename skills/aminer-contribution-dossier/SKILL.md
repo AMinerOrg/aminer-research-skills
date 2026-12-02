@@ -60,7 +60,7 @@ Deliverable: one externally presentable Markdown dossier, formatted strictly per
 ## Workflow (seven steps)
 
 1. **Locate the scholar** — prefer a user-supplied AMiner scholar ID; otherwise `person_search` (free) by name+org. Same-name collisions are the norm (surname-first formats like "Li Fei-Fei", or "Fei Li" noise): if search is noisy, locate a landmark paper via `paper_search`, pull its full author list via `paper_info`, and lock the disambiguated ID by name+org. Verify identity (org, interests, active years) against public knowledge before proceeding.
-2. **Collect data** — check the token first (if missing, generate one at the [AMiner Console](https://open.aminer.cn/open/board?tab=control) and `export AMINER_API_KEY=<token>`):
+2. **Collect data** — check the token first (if missing, generate one at the [AMiner Console](https://www.aminer.cn/open/board?tab=control) and `export AMINER_API_KEY=<token>`):
 
    ```bash
    [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"

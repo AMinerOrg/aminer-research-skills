@@ -19,7 +19,7 @@ metadata:
 
 ## 执行前检查
 
-1. 确认 `AMINER_API_KEY` 已设置（与其他 AMiner skill 同一套 token）。缺失则停止，引导用户前往 https://open.aminer.cn/open/board?tab=control。绝不打印其值。`OPEN_PLATFORM_TOKEN` 仅作兼容回退。
+1. 确认 `AMINER_API_KEY` 已设置（与其他 AMiner skill 同一套 token）。缺失则停止，引导用户前往 https://www.aminer.cn/open/board?tab=control。绝不打印其值。`OPEN_PLATFORM_TOKEN` 仅作兼容回退。
 2. 安装 `requests` 和 `pypdf`。
 3. 输入必须是本地 PDF 或 HTTP(S) URL。开放平台只接受未加密、1–30 页且不超过 10 MiB 的真实 PDF。拒绝 localhost / 私网地址。
 

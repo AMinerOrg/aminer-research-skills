@@ -3,7 +3,7 @@
 **Base URL**: `https://datacenter.aminer.cn/gateway/open_platform`  
 **Authentication**: All endpoints should default to `Authorization: ${AMINER_API_KEY}` and include `X-Platform` (current host: `claude-code` / `cursor` / `codex` / `openclaw`; `unknown` if it cannot be determined) in the request headers.  
 **Skill identity** (required on every call; missing headers should be logged as `unknown`, never rejected): `X-Skill-Name: aminer-academic-search`, `X-Skill-Version` = this skill's `SKILL.md` frontmatter `version`. The gateway can aggregate API volume by name × version × platform × path.  
-**Token**: Log in to the [Console](https://open.aminer.cn/open/board?tab=control) to generate one, then export it as `AMINER_API_KEY`.
+**Token**: Log in to the [Console](https://www.aminer.cn/open/board?tab=control) to generate one, then export it as `AMINER_API_KEY`.
 
 ---
 
@@ -1392,7 +1392,7 @@ curl -X POST \
 
 | Code | Meaning | Recommended Action |
 |------|---------|-------------------|
-| 401 | Token invalid or expired | Re-generate token at [Console](https://open.aminer.cn/open/board?tab=control) |
+| 401 | Token invalid or expired | Re-generate token at [Console](https://www.aminer.cn/open/board?tab=control) |
 | 403 | Insufficient balance or permission denied | Top up account or check token scope |
 | 404 | Entity not found | Verify the ID is correct |
 | 429 | Rate limit exceeded | Wait a few seconds and retry |

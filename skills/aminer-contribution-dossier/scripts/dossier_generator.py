@@ -267,7 +267,7 @@ def run_openapi(args) -> dict:
 
     return {
         "mode": "openapi",
-        "provenance": "open.aminer.cn open platform (live calls, 2026-12-01 pipeline)",
+        "provenance": "www.aminer.cn/open open platform (live calls, 2026-12-01 pipeline)",
         "limited_run": bool(args.limit),
         "cost_log": [{"api": a, "cny": c} for a, c in cost],
         "cost_cny_total": round(sum(c for _, c in cost), 2),

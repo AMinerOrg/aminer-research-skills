@@ -23,7 +23,7 @@ from typing import Any
 
 
 BASE_URL = "https://datacenter.aminer.cn/gateway/open_platform"
-CONSOLE_URL = "https://open.aminer.cn/open/board?tab=control"
+CONSOLE_URL = "https://www.aminer.cn/open/board?tab=control"
 DEFAULT_TIMEOUT_SECONDS = 30.0
 DEFAULT_RETRIES = 3
 HIGH_COST_CNY = 10.0

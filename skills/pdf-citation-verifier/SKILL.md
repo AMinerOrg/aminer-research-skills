@@ -63,7 +63,7 @@ Run these checks before invoking the script. Stop and surface the error to the u
 [ -z "${AMINER_API_KEY+x}" ] && echo "AMINER_API_KEY missing" || echo "AMINER_API_KEY exists"
 ```
 
-If missing, stop and tell the user to obtain a token from https://open.aminer.cn and `export AMINER_API_KEY=<token>`. **Never print the token value.**
+If missing, stop and tell the user to obtain a token from https://www.aminer.cn/open/board?tab=control and `export AMINER_API_KEY=<token>`. **Never print the token value.**
 
 **2. Python dependency**
 
