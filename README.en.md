@@ -72,7 +72,7 @@ The other 16 skills run in a local agent (Claude Code, Codex, OpenClaw, and othe
 **Research reports** · [Examples and details →](SKILLS.en.md#research-reports)
 
 - [`deep-research`](skills/deep-research/SKILL.md): Write cited research reports with a traceable evidence ledger
-- [`surveying-paper-benchmarks`](skills/surveying-paper-benchmarks/SKILL.md): Survey actual benchmark usage across papers, separate experiments from mentions, and count usage by family and variant
+- [`surveying-paper-benchmarks`](skills/surveying-paper-benchmarks/SKILL.md): Survey datasets and benchmarks involved in research papers, separate experiments from other uses or mentions, and count papers by family and variant
 
 **Manuscript coverage checks** · [Examples and details →](SKILLS.en.md#manuscript-coverage-checks)
 

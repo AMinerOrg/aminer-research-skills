@@ -351,8 +351,12 @@ def read_results(directory, papers, issues):
     for path in sorted(directory.glob("*.json")):
         try:
             data = load(path)
-            rows = data if isinstance(data, list) else [data]
-            for row in rows:
+        except (OSError, ValueError) as exc:
+            issues.append(issue("result", f"{path.name}: {exc}", "repair this JSON file; other valid files are retained"))
+            continue
+        rows = data if isinstance(data, list) else [data]
+        for index, row in enumerate(rows, 1):
+            try:
                 if not isinstance(row, dict):
                     raise ValueError("each paper result must be an object")
                 pid = row["paper_id"]
@@ -374,8 +378,8 @@ def read_results(directory, papers, issues):
                 if pid in results:
                     conflicts.add(pid)
                 results[pid] = row
-        except (OSError, ValueError, KeyError, TypeError) as exc:
-            issues.append(issue("result", f"{path.name}: {exc}", "repair this shard; other valid papers are retained"))
+            except (ValueError, KeyError, TypeError) as exc:
+                issues.append(issue("result", f"{path.name}, record {index}: {exc}", "repair this record; other valid papers are retained"))
     for pid in conflicts:
         results.pop(pid, None)
         issues.append(issue("result", f"duplicate result submissions for {pid}; all excluded", "leave one valid result per paper_id and rerun"))

@@ -72,7 +72,7 @@
 **调研报告** · [示例与详情 →](SKILLS.md#调研报告)
 
 - [`deep-research`](skills/deep-research/SKILL.zh.md)：撰写带引用、证据可追溯的调研报告
-- [`surveying-paper-benchmarks`](skills/surveying-paper-benchmarks/SKILL.zh.md)：盘点论文实际使用的 benchmark，区分实验与提及，生成家族和具体版本使用频次
+- [`surveying-paper-benchmarks`](skills/surveying-paper-benchmarks/SKILL.zh.md)：盘点研究论文涉及的数据集与 benchmark，区分实验与其他使用或提及，按家族和具体版本统计论文频次
 
 **稿件覆盖核查** · [示例与详情 →](SKILLS.md#稿件覆盖核查)
 
