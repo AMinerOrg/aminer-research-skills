@@ -37,12 +37,12 @@
 
 ## 数据查询：AMiner 学术数据技能
 
-以下 2 个技能直接查询 AMiner 学术数据，安装到本地 Agent 使用，安装见下方[快速安装](#快速安装)。使用前点击右侧按钮在 API 控制台生成 Token，并设置为环境变量 `AMINER_API_KEY`；接口说明见[开放平台文档](https://www.aminer.cn/open/docs)。
+以下 2 个技能直接查询 AMiner 学术数据，安装到本地 Agent 使用，安装见下方[快速安装](#快速安装)。使用前点击右侧按钮进入 API 控制台，用「一键生成 Token」生成密钥，并设置为环境变量 `AMINER_API_KEY`；接口说明见[开放平台文档](https://www.aminer.cn/open/docs)。
 
 | 技能 | 能做什么 | API&nbsp;控&#8288;制&#8288;台 |
 |---|---|:---:|
-| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | 免费检索论文、学者、机构、期刊、专利的基本信息 | [![获取 Token](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_Token_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
-| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | 完整学术数据查询（29 个 API），含论文实验数据的结构化查询 | [![获取 Token](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_Token_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
+| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | 免费检索论文、学者、机构、期刊、专利的基本信息 | [![获取 API Key](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_API_Key_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
+| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | 完整学术数据查询（29 个 API），含论文实验数据的结构化查询 | [![获取 API Key](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_API_Key_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
 
 ## 在线使用：科研工作流技能
 

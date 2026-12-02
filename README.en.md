@@ -37,12 +37,12 @@
 
 ## Data queries: AMiner academic data skills
 
-The following 2 skills query AMiner academic data directly and run in a local agent; see [Quick install](#quick-install) below. Before use, click the button on the right to generate a token in the API console and set it as the `AMINER_API_KEY` environment variable; see the [Open Platform docs](https://www.aminer.cn/open/docs) for API details.
+The following 2 skills query AMiner academic data directly and run in a local agent; see [Quick install](#quick-install) below. Before use, click the button on the right to open the API console, create a key with "一键生成 Token" (Generate Token), and set it as the `AMINER_API_KEY` environment variable; see the [Open Platform docs](https://www.aminer.cn/open/docs) for API details.
 
 | Skill | What it does | API&nbsp;Console |
 |---|---|:---:|
-| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | Free lookups of papers, scholars, institutions, venues, and patents | [![Get token](https://img.shields.io/badge/Get_token_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
-| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | Full academic data queries (29 APIs), including structured experiment data | [![Get token](https://img.shields.io/badge/Get_token_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
+| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | Free lookups of papers, scholars, institutions, venues, and patents | [![Get API key](https://img.shields.io/badge/Get_API_key_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
+| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | Full academic data queries (29 APIs), including structured experiment data | [![Get API key](https://img.shields.io/badge/Get_API_key_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
 
 ## Use online: research workflow skills
 
