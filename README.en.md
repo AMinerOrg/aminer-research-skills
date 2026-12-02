@@ -35,6 +35,15 @@
 
 `aminer-research-skills` collects reusable research skills built on AMiner academic data for the full research lifecycle, emphasizing real academic data, verifiable evidence chains, and directly usable research artifacts.
 
+## Data queries: AMiner academic data skills
+
+The following 2 skills query AMiner academic data directly and run in a local agent; see [Quick install](#quick-install) below.
+
+| Skill | What it does |
+|---|---|
+| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | Free lookups of papers, scholars, institutions, venues, and patents |
+| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | Full academic data queries (29 APIs), including structured experiment data |
+
 ## Use online: research workflow skills
 
 The following 8 skills can be used directly in the AMiner web app: click the button on the right to open one, no installation needed. They can also be installed to a local agent, see [Installation Guide](INSTALL.en.md).
@@ -52,12 +61,10 @@ The following 8 skills can be used directly in the AMiner web app: click the but
 
 ## Local skills
 
-The other 16 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
+The other 14 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
 
 **Search and discovery** · [Examples and details →](SKILLS.en.md#search-and-discovery)
 
-- [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md): Free lookups of papers, scholars, institutions, venues, and patents
-- [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md): Full academic data queries (29 APIs), including structured experiment data
 - [`aminer-daily-paper`](skills/aminer-daily-paper/SKILL.md): Paper recommendations by topic or scholar profile
 - [`aminer-deep-search`](skills/aminer-deep-search/SKILL.md): Collect hundreds of candidate papers for a survey
 - [`sota-finder`](skills/sota-finder/SKILL.md): Find SOTA results and build sourced leaderboards

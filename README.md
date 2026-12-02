@@ -35,6 +35,15 @@
 
 `aminer-research-skills` 面向科研全流程收录基于 AMiner 学术数据的可复用技能，强调真实学术数据、可验证证据链与可直接使用的科研产物。
 
+## 数据查询：AMiner 学术数据技能
+
+以下 2 个技能直接查询 AMiner 学术数据，安装到本地 Agent 使用，安装见下方[快速安装](#快速安装)。
+
+| 技能 | 能做什么 |
+|---|---|
+| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | 免费检索论文、学者、机构、期刊、专利的基本信息 |
+| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | 完整学术数据查询（29 个 API），含论文实验数据的结构化查询 |
+
 ## 在线使用：科研工作流技能
 
 以下 8 个技能可在 AMiner 网页版直接使用，点击右侧按钮即可打开，无需安装；也可以按 [安装指南](INSTALL.md) 装到本地 Agent。
@@ -52,12 +61,10 @@
 
 ## 本地技能
 
-其余 16 个技能安装到本地 Agent（Claude Code、Codex、OpenClaw 等）使用，安装见下方[快速安装](#快速安装)。点击类别后的链接查看完整说明与示例提示词。
+其余 14 个技能安装到本地 Agent（Claude Code、Codex、OpenClaw 等）使用，安装见下方[快速安装](#快速安装)。点击类别后的链接查看完整说明与示例提示词。
 
 **检索与发现** · [示例与详情 →](SKILLS.md#检索与发现)
 
-- [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md)：免费检索论文、学者、机构、期刊、专利的基本信息
-- [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md)：完整学术数据查询（29 个 API），含论文实验数据的结构化查询
 - [`aminer-daily-paper`](skills/aminer-daily-paper/SKILL.md)：按主题或学者画像推荐论文
 - [`aminer-deep-search`](skills/aminer-deep-search/SKILL.zh.md)：为综述收集数百篇候选论文
 - [`sota-finder`](skills/sota-finder/SKILL.zh.md)：查找任务的 SOTA 结果，生成带来源的榜单
