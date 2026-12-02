@@ -37,12 +37,12 @@
 
 ## Data queries: AMiner academic data skills
 
-The following 2 skills query AMiner academic data directly and run in a local agent; see [Quick install](#quick-install) below.
+The following 2 skills query AMiner academic data directly and run in a local agent; see [Quick install](#quick-install) below. Click the button on the right to open the data API docs on the AMiner Open Platform.
 
-| Skill | What it does |
-|---|---|
-| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | Free lookups of papers, scholars, institutions, venues, and patents |
-| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | Full academic data queries (29 APIs), including structured experiment data |
+| Skill | What it does | Open&nbsp;Platform |
+|---|---|:---:|
+| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | Free lookups of papers, scholars, institutions, venues, and patents | [![API docs](https://img.shields.io/badge/API_docs_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/docs) |
+| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | Full academic data queries (29 APIs), including structured experiment data | [![API docs](https://img.shields.io/badge/API_docs_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/docs) |
 
 ## Use online: research workflow skills
 

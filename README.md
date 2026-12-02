@@ -37,12 +37,12 @@
 
 ## 数据查询：AMiner 学术数据技能
 
-以下 2 个技能直接查询 AMiner 学术数据，安装到本地 Agent 使用，安装见下方[快速安装](#快速安装)。
+以下 2 个技能直接查询 AMiner 学术数据，安装到本地 Agent 使用，安装见下方[快速安装](#快速安装)；点击右侧按钮查看 AMiner 开放平台的数据 API 文档。
 
-| 技能 | 能做什么 |
-|---|---|
-| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | 免费检索论文、学者、机构、期刊、专利的基本信息 |
-| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | 完整学术数据查询（29 个 API），含论文实验数据的结构化查询 |
+| 技能 | 能做什么 | 开&#8288;放&#8288;平&#8288;台 |
+|---|---|:---:|
+| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | 免费检索论文、学者、机构、期刊、专利的基本信息 | [![API 文档](https://img.shields.io/badge/API_%E6%96%87%E6%A1%A3_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/docs) |
+| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | 完整学术数据查询（29 个 API），含论文实验数据的结构化查询 | [![API 文档](https://img.shields.io/badge/API_%E6%96%87%E6%A1%A3_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/docs) |
 
 ## 在线使用：科研工作流技能
 
