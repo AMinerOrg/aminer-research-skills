@@ -20,7 +20,7 @@
     · <a href="#在线使用科研工作流技能">在线使用</a>
     · <a href="SKILLS.md">技能目录</a>
     · <a href="INSTALL.md">安装指南</a>
-    · <a href="https://open.aminer.cn/open/docs">开放平台文档</a>
+    · <a href="https://open.aminer.cn/open/docs">AMiner数据API</a>
     · <a href="README.en.md">English</a>
   </p>
   <p>

@@ -20,7 +20,7 @@
     · <a href="#use-online-research-workflow-skills">Use online</a>
     · <a href="SKILLS.en.md">Skill Catalog</a>
     · <a href="INSTALL.en.md">Installation</a>
-    · <a href="https://open.aminer.cn/open/docs">Open Platform Docs</a>
+    · <a href="https://open.aminer.cn/open/docs">AMiner Data API</a>
     · <a href="README.md">中文</a>
   </p>
   <p>
