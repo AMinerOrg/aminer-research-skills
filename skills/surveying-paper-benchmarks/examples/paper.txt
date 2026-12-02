@@ -1,0 +1,11 @@
+Synthetic benchmark-survey fixture. This is not a real publication.
+
+Experimental setup
+We evaluate our method on SQuAD 1.1 and SQuAD 2.0.
+Both versions belong to the SQuAD benchmark family.
+
+Related work
+Prior work reports results on TriviaQA; we do not evaluate TriviaQA here.
+
+This short text exists only to demonstrate material preparation and counting tests.
+It has no authors, publication venue, DOI, or verified academic identity.

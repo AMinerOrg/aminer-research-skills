@@ -1,0 +1,23 @@
+{
+  "title": "Synthetic benchmark survey — not research evidence",
+  "generated_at": "unknown (synthetic fixture; replace with actual generation time)",
+  "notice": "Synthetic offline fixture. No publication identity or search coverage has been verified.",
+  "category_note": "No task taxonomy has been established for this synthetic input; unmapped families remain unclassified.",
+  "categories": {},
+  "resources": {},
+  "mention_collection": {
+    "status": "not_collected",
+    "note": "No semantic extraction has been performed; an empty table is not evidence of no mentions."
+  },
+  "insights": [{
+    "section": "1",
+    "title": "No research conclusion from this fixture",
+    "text": "This supplied text only demonstrates the offline pipeline. Its identity is unverified and no experiment enters confirmed frequencies.",
+    "kind": "gap",
+    "period": "all",
+    "paper_ids": [],
+    "source_urls": [],
+    "basis": "The bundled manifest labels the only paper as synthetic and unverified."
+  }],
+  "limitations": ["Replace every illustrative field before using this metadata for a real survey."]
+}

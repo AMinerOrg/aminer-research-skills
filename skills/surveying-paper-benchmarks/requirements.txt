@@ -1,0 +1,3 @@
+# Optional for PDF inputs; text-only runs use the standard library.
+# An existing pdftotext executable can be used instead.
+PyMuPDF>=1.24.0

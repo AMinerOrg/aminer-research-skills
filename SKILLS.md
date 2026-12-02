@@ -2,7 +2,7 @@
 
 [← 返回 README](README.md) · [English](SKILLS.en.md)
 
-当前 `skills/` 下包含以下 23 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
+当前 `skills/` 下包含以下 24 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
 
 **目录**：
 
@@ -79,10 +79,12 @@
 | 技能 | 用途 | 触发词 | Token | 状态 |
 | --- | --- | --- | --- | --- |
 | [`deep-research`](skills/deep-research/SKILL.zh.md) | 撰写带引用的调研报告：分层结构，每个论断均可追溯到证据台账 | 「调研 XX 行业，撰写一份带引用的报告」 | 必须配置；免费优先，计费上限 ¥20 | Stable |
+| [`surveying-paper-benchmarks`](skills/surveying-paper-benchmarks/SKILL.zh.md) | 调研论文实际使用的 benchmark，区分实验与提及，按家族和版本统计论文频次，支持增量续跑 | 「这些论文实际用了哪些 benchmark」「统计某方向的数据集使用频次」 | 可选；仅 AMiner 检索时需要，无需额外模型 Key | Beta |
 
 **示例提示词**：
 
 - 撰写带引用的研究报告（`deep-research`）：调研中国大模型行业，撰写一份带引用的报告，每个论断都有证据台账支撑。
+- 盘点 benchmark 使用（`surveying-paper-benchmarks`）：调研 2024—2025 年 ACL Main 和 Findings 中 RAG 论文实际使用的 benchmark，区分实验与仅提及，按家族和具体版本统计论文数，并说明覆盖缺口。
 
 ## 稿件覆盖核查
 
@@ -116,6 +118,7 @@
 |---|---|---|
 | 单步检索论文、学者、机构、期刊、专利，零费用 | `aminer-free-academic` | `aminer-academic-search`（需要完整摘要、学者履历、引用关系、组合工作流时才用） |
 | 数百篇候选文献清单，不撰写报告 | `aminer-deep-search` | `deep-research` |
+| 盘点论文实际使用哪些 benchmark、各有多少篇 | `surveying-paper-benchmarks` | `sota-finder`（比较分数和排名）、`baseline-finder`（检查稿件遗漏基线）、`aminer-deep-search`（只收集文献） |
 | 一份带引用、有证据台账的研究报告 | `deep-research` | `aminer-deep-search` |
 | 几篇个性化推荐阅读 | `aminer-daily-paper` | `aminer-deep-search` |
 | 判断参考文献是否真实存在，直接给出判定 | `pdf-citation-verifier` | `structured-reference-audit` |

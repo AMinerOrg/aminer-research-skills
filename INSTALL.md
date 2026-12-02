@@ -91,6 +91,7 @@ ln -s ~/ai-skills/aminer-research-skills/skills/aminer-free-academic ~/.codex/sk
 | `aminer-exp-extraction` / `pdf-citation-verifier` / `structured-reference-audit` | requests |
 | `deep-research` | matplotlib（报告插图） |
 | `sota-finder` | openpyxl（导出 Excel） |
+| `surveying-paper-benchmarks` | PyMuPDF（PDF 解析，可用系统 pdftotext 替代；纯文本模式仅标准库） |
 | `baseline-finder` | httpx、openai、pypdf |
 | `related-work-audit` | httpx、openai、pypdf |
 
@@ -103,6 +104,8 @@ python3 -m pip install -r skills/<skill-name>/requirements.txt
 `baseline-finder` 和 `related-work-audit` 均提供独立 CLI；按各自的 [Baseline SKILL.md](skills/baseline-finder/SKILL.md) 与 [RW SKILL.md](skills/related-work-audit/SKILL.md) 安装技能目录，可同时安装依赖并注册命令。
 
 `structured-reference-audit` 还需要可访问的 [GROBID](https://github.com/kermitt2/grobid) 服务，或已有的 TEI 文件。
+
+`surveying-paper-benchmarks` 需要 Python 3.10+。PDF 模式可安装该技能的 `requirements.txt`，或使用系统已有的 `pdftotext`；纯文本/Markdown 模式无需第三方包。宿主 Agent 完成检索与阅读，不需要额外模型 Key，只有使用可选 AMiner 检索时才需要 `AMINER_API_KEY`。
 
 ## 5. 配置 Token
 

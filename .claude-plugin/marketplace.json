@@ -46,6 +46,12 @@
       "strict": false
     },
     {
+      "name": "surveying-paper-benchmarks",
+      "description": "调研论文实际使用的 benchmark，区分实验与提及，按家族和具体版本汇总有证据的使用频次，支持增量续跑",
+      "source": "./skills/surveying-paper-benchmarks",
+      "strict": false
+    },
+    {
       "name": "baseline-finder",
       "description": "Audit a paper for potentially missing direct experimental baselines using experiment and citation evidence",
       "source": "./skills/baseline-finder",
