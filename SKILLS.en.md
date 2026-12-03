@@ -2,7 +2,7 @@
 
 [← Back to README](README.en.md) · [中文](SKILLS.md)
 
-`skills/` currently contains the following 25 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
+`skills/` currently contains the following 26 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
 
 **Contents**:
 
@@ -43,11 +43,12 @@
 
 | Skill | Purpose | Triggers | Token | Status |
 | --- | --- | --- | --- | --- |
-| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | Zero-cost lookup of papers, scholars, institutions, venues, and patents via 7 free APIs | "find this paper by title", "the scholar's research interests and citation counts" | Free APIs, token still required | Stable |
-| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | Full academic data queries across papers, scholars, institutions, venues, and patents, plus structured experiment retrieval (29 APIs) | "build a full scholar profile", "return the Experiment JSON" | Required; some APIs billed; experiment retrieval ¥0.10/call | Stable |
+| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | Zero-cost lookup of papers, institutions, venues, and patents via 7 free APIs (person lookups: `aminer-academic-search`) | "find this paper by title", "what is the canonical name of this institution" | Free APIs, token still required | Stable |
+| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | Full academic data queries across papers, scholars, institutions, venues, and patents, structured experiment retrieval, and person lookup (same-name disambiguation, evidence-backed profile cards, batch profile lists exported to a table, experts matching a direction plus constraints, paper-author lookup) (30 APIs) | "build a full scholar profile", "look up this person for me", "return the Experiment JSON" | Required; some APIs billed; person lookup about ¥0.05 per person, deep fields billed per module; experiment retrieval ¥0.10/call | Stable |
 | [`aminer-daily-paper`](skills/aminer-daily-paper/SKILL.md) | Personalized paper recommendations by topic, scholar profile, or author | "recommend 8 recent highly-cited papers on X" | Required | Stable |
 | [`aminer-deep-search`](skills/aminer-deep-search/SKILL.md) | Collect hundreds of candidate papers for a survey: multi-round search, deduplication, citation snowballing | "collect 200 candidate papers for a survey" | Required | Stable |
 | [`sota-finder`](skills/sota-finder/SKILL.md) | Find the current or historical best result (SOTA) on a task, split incomparable scopes, build a sourced leaderboard | "what is the current SOTA on X" | Optional; only for AMiner enrichment | Stable |
+| [`aminer-panel-matcher`](skills/aminer-panel-matcher/SKILL.md) | Reviewer matching: five-piece set per candidate (fit by specific part / supporting works / potential recusals / self-disclosure items / alternates), two-tier conflicts, pairwise recusal matrix for panels | "find 5 reviewers for this paper", "assemble a conflict-free expert panel" | Requires a model API key (`GLM_API_KEY`) and an AMiner token; about ¥0.4 per AMiner run (20-candidate pool) | Preview |
 
 **Example prompts**:
 
@@ -57,6 +58,8 @@
 - Get a focused reading list (`aminer-daily-paper`): Recommend 8 papers on tool-using multimodal agents, prioritizing recent and highly cited work.
 - Collect literature for a survey (`aminer-deep-search`): Collect 200 candidate papers on retrieval-augmented generation, expand from strong seed papers, remove duplicates, and export the bibliography.
 - Find SOTA and build a leaderboard (`sota-finder`): Find the current DocVQA SOTA, separate incompatible evaluation scopes, and return a sourced leaderboard with the standard artifact bundle.
+- Look people up and build profiles (`aminer-academic-search`): Find Li Ming, who works on computer vision — list the same-name candidates first, then build a profile card; then profile these 10 people as well and export a table.
+- Find reviewers for a manuscript (`aminer-panel-matcher`): Find 5 reviewers for this perovskite solar cell paper, listing the method points each is fit to judge, a supporting paper, conflicts with the authors, and an alternate.
 
 ## Reading and organizing
 
@@ -118,7 +121,7 @@
 
 | Your need | Use | Not |
 |---|---|---|
-| A single-step lookup of papers, scholars, institutions, venues, or patents, at zero cost | `aminer-free-academic` | `aminer-academic-search` (only for full abstracts, scholar careers, citation relations, or combined workflows) |
+| A single-step lookup of papers, institutions, venues, or patents, at zero cost | `aminer-free-academic` | `aminer-academic-search` (only for full abstracts, citation relations, person lookups, or combined workflows) |
 | A list of hundreds of candidate papers, without a report | `aminer-deep-search` | `deep-research` |
 | Which datasets and benchmarks research papers involve, with experiments counted separately from other uses or mentions | `surveying-paper-benchmarks` | `sota-finder` (scores and rankings), `baseline-finder` (missing manuscript baselines), `aminer-deep-search` (bibliography only) |
 | A cited research report backed by an evidence ledger | `deep-research` | `aminer-deep-search` |
@@ -132,6 +135,8 @@
 | Convert a PDF to full-text Markdown | `aminer-pdf-ocr` | `aminer-exp-extraction` (only when the input is already Markdown) |
 | Systematically survey or formally evaluate a scholar (scholar survey, five-dimension evidence dossier, due-diligence material) | `aminer-contribution-dossier` | `aminer-advisor-selection` (advisor-picking application scenario), `aminer-academic-search` (general profile queries; no evidence grading or compliance filtering) |
 | Pick an advisor for graduate study, draft outreach emails, follow up replies | `aminer-advisor-selection` | `aminer-contribution-dossier` (the formal dossier artifact for talent review) |
+| Look up a person or a list of people and build profiles | `aminer-academic-search` | `aminer-advisor-selection` (only when choosing an advisor to apply to, or running the application process), `aminer-contribution-dossier` (systematic surveys and formal five-dimension dossiers) |
+| Find reviewers for a manuscript and check conflicts with its authors | `aminer-panel-matcher` | `aminer-academic-search` (it builds profiles and runs no recusal checks) |
 
 ## Design principles
 

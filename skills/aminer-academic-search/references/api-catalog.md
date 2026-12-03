@@ -85,7 +85,7 @@ curl -G 'https://datacenter.aminer.cn/gateway/open_platform/api/paper/search' \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -138,7 +138,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -154,7 +154,7 @@ curl -X GET \
 
 | Parameter | Type | Required | Description |
 |--------|------|------|------|
-| use_topic | boolean | Yes | When `true`, searches with topic fields and/or keywords extracted from `query`; when `false`, only `title`/`doi` are read and `query` is ignored. Set `true` for any `query` or topic search. |
+| use_topic | boolean | Yes | When `true`, searches with topic fields and/or keywords extracted from `query`; when `false`, only `title`/`doi` are read as text and `query` is ignored, while `author_id`, `year` and the `force_*_sort` flags still apply (measured: `use_topic: false` + `author_id` + `force_citation_sort` returns exactly that author's papers, most cited first). Set `true` for any `query` or topic search. |
 | topic_high | string | No | Valid when use_topic=true; keywords that must match (AND logic). Nested array format: `[["termA","termB"],["termC"]]` — outer AND, inner OR. |
 | topic_middle | string | No | Strongly boosted terms; same format as topic_high. |
 | topic_low | string | No | Weakly boosted terms; same format as topic_high. |
@@ -200,7 +200,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"use_topic": true, "query": "deep learning protein structure prediction", "size": 10, "sci_flag": true}'
 ```
 
@@ -212,7 +212,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{
     "use_topic": true,
     "topic_high": "[[\\"transformer\\",\\"self-attention\\"],[\\"protein folding\\"]]",
@@ -305,7 +305,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{
     "query": "大模型比较新的高引论文",
     "query_type": "auto",
@@ -323,7 +323,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"cursor":"<NEXT_CURSOR_FROM_PREVIOUS_RESPONSE>"}'
 ```
 
@@ -370,7 +370,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"ids": ["53e9ab9bb7602d97023e53b2", "53e9a98eb7602d9703e42e5a"]}'
 ```
 
@@ -421,7 +421,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"ids": ["53e9ab9bb7602d97023e53b2", "53e9a98eb7602d9703e42e5a"]}'
 ```
 
@@ -459,7 +459,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -497,7 +497,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -538,7 +538,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -583,7 +583,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"name": "Andrew Ng", "size": 5}'
 ```
 
@@ -623,7 +623,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -662,7 +662,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"id": "53f46a3edabfaee43ed05f08"}'
 ```
 
@@ -697,7 +697,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -729,7 +729,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -763,7 +763,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -801,7 +801,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -837,7 +837,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"orgs": ["Tsinghua University"]}'
 ```
 
@@ -877,7 +877,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"ids": ["5f71b2091c455f439fe9a7d7"]}'
 ```
 
@@ -913,7 +913,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -947,7 +947,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -981,7 +981,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -1012,7 +1012,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"org": "MIT CSAIL"}'
 ```
 
@@ -1048,7 +1048,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"org": "Department of Computer Science, Tsinghua University"}'
 ```
 
@@ -1087,7 +1087,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"name": "tkde"}'
 ```
 
@@ -1124,7 +1124,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"id": "<VENUE_ID>"}'
 ```
 
@@ -1163,7 +1163,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"id": "<VENUE_ID>", "year": 2023, "offset": 0, "limit": 20}'
 ```
 
@@ -1204,7 +1204,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"page":0,"query":"Si02","size":20}'
 ```
 
@@ -1244,7 +1244,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -1289,7 +1289,7 @@ curl -X GET \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1'
+  -H 'X-Skill-Version: 1.8.0'
 ```
 
 ---
@@ -1369,7 +1369,7 @@ curl -X POST \
   -H 'Authorization: ${AMINER_API_KEY}' \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-academic-search' \
-  -H 'X-Skill-Version: 1.7.1' \
+  -H 'X-Skill-Version: 1.8.0' \
   -d '{"paper_id":"<PAPER_ID>","method":"","dataset":"","search_text":"Baseline"}'
 ```
 

@@ -2,7 +2,7 @@
 
 [← 返回 README](README.md) · [English](SKILLS.en.md)
 
-当前 `skills/` 下包含以下 25 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
+当前 `skills/` 下包含以下 26 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
 
 **目录**：
 
@@ -43,11 +43,12 @@
 
 | 技能 | 用途 | 触发词 | Token | 状态 |
 | --- | --- | --- | --- | --- |
-| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | 用 7 个免费接口检索论文、学者、机构、期刊、专利的基本信息，零费用 | 「按标题检索这篇论文」「该学者的研究兴趣和引用量」 | 接口免费，仍需 Token | Stable |
-| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | 完整学术数据查询：论文、学者、机构、期刊、专利的深度检索，以及论文实验数据的结构化查询（29 个 API） | 「构建学者完整画像」「返回 Experiment JSON」 | 必须配置；部分 API 计费；实验检索 ¥0.10/次 | Stable |
+| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | 用 7 个免费接口检索论文、机构、期刊、专利的基本信息，零费用（查人用 `aminer-academic-search`） | 「按标题检索这篇论文」「这个机构的标准名称是什么」 | 接口免费，仍需 Token | Stable |
+| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | 完整学术数据查询：论文、学者、机构、期刊、专利的深度检索，论文实验数据的结构化查询，以及查人（同名先出候选卡、逐字段挂证据的人物卡、批量建档并导出表格、按条件找专家、论文作者反查）（30 个 API） | 「构建学者完整画像」「帮我查一下这个人」「返回 Experiment JSON」 | 必须配置；部分 API 计费；查人约 ¥0.05/人，深度字段按模块另计；实验检索 ¥0.10/次 | Stable |
 | [`aminer-daily-paper`](skills/aminer-daily-paper/SKILL.md) | 按主题、学者画像或作者信息推荐论文，输出 Markdown 或飞书卡片 | 「推荐 8 篇 XX 方向近期高引论文」 | 必须配置 | Stable |
 | [`aminer-deep-search`](skills/aminer-deep-search/SKILL.zh.md) | 为综述收集数百篇候选论文：多轮检索、去重、沿参考文献雪球式扩展 | 「收集 200 篇综述候选论文」 | 必须配置 | Stable |
 | [`sota-finder`](skills/sota-finder/SKILL.zh.md) | 检索某任务当前或历史上的最优结果（SOTA），按可比口径拆分榜单，每条标注来源 | 「当前 XX 任务的 SOTA 是多少」 | 可选；仅 AMiner 增强时需要 | Stable |
+| [`aminer-panel-matcher`](skills/aminer-panel-matcher/SKILL.zh.md) | 评审人匹配：为稿件/申报书出评审人五件套（适合评审的具体部分/对应成果/潜在回避项/待本人申报/可替代人选），硬软回避分级，组专家组附两两回避矩阵 | 「帮这篇稿子找 5 个审稿人」「组一个回避到位的专家组」 | 需要模型 API Key（GLM_API_KEY）和 AMiner Token；AMiner 约 ¥0.4/次（20 人池） | Preview |
 
 **示例提示词**：
 
@@ -57,6 +58,8 @@
 - 获取聚焦阅读清单（`aminer-daily-paper`）：推荐 8 篇关于工具调用型多模态智能体的论文，优先选择近期且高引用的工作。
 - 为综述收集文献（`aminer-deep-search`）：收集 200 篇检索增强生成方向的候选论文，从高质量种子论文继续扩展，去重后导出文献清单。
 - 查找 SOTA 并建立榜单（`sota-finder`）：查找当前 DocVQA SOTA，拆分不可比的评测范围，并生成带来源的榜单和标准产物。
+- 找人并建档（`aminer-academic-search`）：帮我查一下做计算机视觉的李明，先把重名候选列出来再建人物卡；再把这个名单里的 10 个人都建档并导出表格。
+- 给稿件找审稿人（`aminer-panel-matcher`）：为这篇钙钛矿太阳能电池的稿件找 5 位审稿人，列出每位适合审的方法点、对应成果和与作者的利益冲突，并给替补。
 
 ## 阅读与整理
 
@@ -118,7 +121,7 @@
 
 | 你的需求 | 选用 | 而非 |
 |---|---|---|
-| 单步检索论文、学者、机构、期刊、专利，零费用 | `aminer-free-academic` | `aminer-academic-search`（需要完整摘要、学者履历、引用关系、组合工作流时才用） |
+| 单步检索论文、机构、期刊、专利，零费用 | `aminer-free-academic` | `aminer-academic-search`（需要完整摘要、引用关系、查人或组合工作流时才用） |
 | 数百篇候选文献清单，不撰写报告 | `aminer-deep-search` | `deep-research` |
 | 盘点研究论文涉及哪些数据集／benchmark，分别统计实验与其他使用或提及 | `surveying-paper-benchmarks` | `sota-finder`（比较分数和排名）、`baseline-finder`（检查稿件遗漏基线）、`aminer-deep-search`（只收集文献） |
 | 一份带引用、有证据台账的研究报告 | `deep-research` | `aminer-deep-search` |
@@ -132,6 +135,8 @@
 | 将 PDF 转换为全文 Markdown | `aminer-pdf-ocr` | `aminer-exp-extraction`（输入已是 Markdown 时才用） |
 | 系统性调研或正式评价一位学者（学者调研、五维证据档案、尽调/背书材料） | `aminer-contribution-dossier` | `aminer-advisor-selection`（求学选导师的应用场景）、`aminer-academic-search`（通用画像查询，无证据分级与合规剔除） |
 | 求学场景选导师、写套磁信并跟进回复 | `aminer-advisor-selection` | `aminer-contribution-dossier`（人才评审用的正式档案形态） |
+| 查某个人或一批人的资料并建档 | `aminer-academic-search` | `aminer-advisor-selection`（决定报考哪位导师、走申请流程时才用）、`aminer-contribution-dossier`（系统性调研、正式的五维证据档案） |
+| 给稿件找审稿人、查与作者的利益冲突 | `aminer-panel-matcher` | `aminer-academic-search`（它只建人物档案，不做回避核查） |
 
 ## 设计原则
 

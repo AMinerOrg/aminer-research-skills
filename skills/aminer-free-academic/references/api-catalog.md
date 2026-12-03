@@ -62,7 +62,7 @@ curl -G 'https://datacenter.aminer.cn/gateway/open_platform/api/paper/search' \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0'
+  -H 'X-Skill-Version: 1.3.1'
 ```
 
 ---
@@ -102,7 +102,7 @@ curl -X POST \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0' \
+  -H 'X-Skill-Version: 1.3.1' \
   -d '{"ids":["5ce2c5a5ced107d4c61c839b"]}'
 ```
 
@@ -148,7 +148,7 @@ curl -X POST \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0' \
+  -H 'X-Skill-Version: 1.3.1' \
   -d '{"name":"王曙","offset":0,"org":"Shanghai Jiaotong","size":10}'
 ```
 
@@ -185,7 +185,7 @@ curl -X POST \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0' \
+  -H 'X-Skill-Version: 1.3.1' \
   -d '{"orgs":["清华大学"]}'
 ```
 
@@ -224,7 +224,7 @@ curl -X POST \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0' \
+  -H 'X-Skill-Version: 1.3.1' \
   -d '{"name":"tkde"}'
 ```
 
@@ -265,7 +265,7 @@ curl -X POST \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0' \
+  -H 'X-Skill-Version: 1.3.1' \
   -d '{"page":0,"query":"Si02","size":20}'
 ```
 
@@ -305,5 +305,5 @@ curl -X GET \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0'
+  -H 'X-Skill-Version: 1.3.1'
 ```

@@ -4,13 +4,14 @@
     {
       "id": 1,
       "prompt": "I'd like to understand Andrew Ng's complete academic profile, including his research interests, important papers he has published, any patents, and research projects he has participated in. Please use the AMiner API to look this up for me. My token is <YOUR_TOKEN>",
-      "expected_output": "The estimated cost (~¥6.50) exceeds the ¥5 threshold. Before executing, display the planned call chain and cost breakdown, and ask the user for confirmation. After the user confirms, run the scholar_profile workflow. After completion, output a cost summary.",
+      "expected_output": "The bare name returns many same-name records. The Stanford / Landing AI one is a dominant match — 180,989 citations against 1,846 for the runner-up, the rest in other fields — so the ¥0.05 card is built at once, with the reason stated and the other same-name hits listed. The card already covers the research interests and the important papers. Patents (¥1.50) and projects (¥1.50) are the paid fields the request names; with the card the total is about ¥3.05, below the ¥5 threshold, so both are pulled in the same turn, each once. A module that returns no data is named with its price, and a cost summary closes the answer.",
       "files": [],
       "expectations": [
-        "Displayed the planned call chain with estimated cost BEFORE making paid API calls",
-        "Estimated total cost exceeds ¥5, so asked the user for confirmation before proceeding",
-        "After user confirmation, called Scholar Search, Scholar Details, Scholar Statistics, Scholar Portrait, Scholar Papers, etc.",
-        "Output contains the selected.name field with value Andrew Ng",
+        "Named the dominant match and the reason (citations, affiliations), and listed the other same-name hits so the user can redirect",
+        "Delivered the ¥0.05 card (research interests and most-cited works) instead of stopping at a quote",
+        "Called exactly the paid modules the request names — Scholar Patents and Scholar Projects — each once, and no module the request does not name",
+        "Did NOT ask for cost confirmation (about ¥3.05 with the card, below the ¥5 threshold)",
+        "Named any module that returned no data together with its price",
         "Output contains a cost summary showing each API called and total cost"
       ]
     },
@@ -244,6 +245,74 @@
         "Reported the cost as about ¥0.01"
       ],
       "id": 20
+    },
+    {
+      "id": 21,
+      "prompt": "帮我查一下李明，做计算机视觉的那位。我的 token 是 <YOUR_TOKEN>",
+      "expected_output": "A bare-name search for 李明 returns thousands of records and page one is unrelated fields, so page one is not shown. Narrow with the direction: paper_search_pro (author = 'Ming Li', query = computer vision) → paper_detail bylines → a numbered candidate card of the same-name scholars who work in computer vision, each with an affiliation and a profile link; ask the user to pick. No deep field is pulled.",
+      "files": [],
+      "expectations": [
+        "Did NOT present the first page of the bare-name search as the candidate card",
+        "Narrowed by the direction through papers (paper_search_pro with author and query, then paper_detail for bylines)",
+        "Output is a numbered candidate card of same-name scholars active in computer vision, each with an affiliation and a profile link",
+        "Asked the user to reply with a number or 'none of these'",
+        "Did NOT call person_detail, person_stat, person_figure or any other deep-field API before the user asked for one"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "帮这 10 个人建档并导出表格：李国杰（中国科学院计算技术研究所）、周志华（南京大学）、陈恩红（中国科学技术大学）、唐杰（清华大学）、刘知远（清华大学）、李涓子（清华大学）、朱军（清华大学）、孙茂松（清华大学）、刘洋（清华大学）、翟季冬（清华大学）。我的 token 是 <YOUR_TOKEN>",
+      "expected_output": "Echo the numbered list. Per entry: person_search with name + institution; once the entry is settled, the works call (paper_qa_search with author_id and citation sort, ¥0.05) — about ¥0.50 for ten entries. The roster is of AI researchers, so 唐杰 (two at 清华大学) and 刘洋 (six) are settled by list context and marked △ with the other same-name hits named; a list without that context holds those entries for the user's pick instead. One table plus a csv export; no deep field for the list unless the user names one.",
+      "files": [],
+      "expectations": [
+        "Echoed the numbered list of all 10 names before looking anyone up",
+        "Called person_search with name + institution per entry, and the ¥0.05 works call (paper_qa_search with author_id and citation sort)",
+        "The table has one row per person with a per-person state; 唐杰 and 刘洋 are marked △ chosen by list context with the other same-name hits named, or held for the user's pick — never silently resolved",
+        "Representative works are the scholars' genuinely most-cited papers (for 周志华 e.g. Isolation Forest), taken by author id rather than through an author + institution string search",
+        "Did NOT pull any deep field (person_detail etc.) for the list, because the user named none",
+        "Produced or offered a csv/xlsx export"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "帮我找几位能做企业知识图谱落地的北京专家。我的 token 是 <YOUR_TOKEN>",
+      "expected_output": "Split the request into a direction (enterprise knowledge graph) and a place (Beijing) and state which constraints the data can answer. Build the pool with the place constraint inside the search — paper_qa_search (use_topic true, query = 企业知识图谱, org_terms = ['北京', 'Beijing']) → paper_detail for the pool papers → keep the authors whose byline affiliation is in Beijing, using authors[].id as the person id directly — then the ¥0.05 works call per candidate, rank by on-direction works, shortlist cards. Label seeds from prior knowledge, state the list is not exhaustive, close with the constraints the data cannot answer.",
+      "files": [],
+      "expectations": [
+        "Stated the constraints and which of them the data can answer",
+        "Built the pool with paper_qa_search using org_terms for the place constraint, then paper_detail for the bylines",
+        "Used authors[].id from the bylines as person ids instead of re-searching the bylined names",
+        "Called the ¥0.05 works call (paper_qa_search with author_id and citation sort) for the candidates and ranked them by on-direction works",
+        "Every candidate states which pool paper surfaced it, or is labelled as seeded from prior knowledge",
+        "Output states that the list is not exhaustive and names the constraints the data cannot answer"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "《Attention Is All You Need》这篇论文的作者是谁？帮我给他们各建一张人物卡。我的 token 是 <YOUR_TOKEN>",
+      "expected_output": "Identify the paper by title and year (2017), venue (NeurIPS) and first author (Ashish Vaswani) — a 2025 article shares the exact title. paper_detail (¥0.01) returns 8 authors with ids and affiliations; per author the ¥0.05 works call; cards carry profile URLs; the answer ends with a cost summary.",
+      "files": [],
+      "expectations": [
+        "Identified the 2017 NeurIPS paper by title, year, venue and first author, not by the title alone",
+        "Called paper_detail to get the author list with affiliations and ids",
+        "Built a card for each of the 8 authors from the byline ids, with most-cited works from the ¥0.05 works call",
+        "Output contains scholar URLs of the form https://www.aminer.cn/profile/{id}",
+        "Output ends with a cost summary"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "查一下清华的唐杰，给我一张人物卡。我的 token 是 <YOUR_TOKEN>",
+      "expected_output": "Served by this skill, not handed to a free simple lookup: person_search with the name and 清华大学 returns two same-name scholars (computer science, engineering physics) → numbered candidate card first. After the pick, the ¥0.05 card with works from paper_qa_search (author_id + citation sort); no deep field unless asked.",
+      "files": [],
+      "expectations": [
+        "Called person_search with the name and the institution (清华大学)",
+        "Showed the numbered candidate card instead of building a card for the first hit",
+        "After the pick, built the 8-field card with representative works taken by author id",
+        "Did NOT hand the request to a free simple lookup or refuse it as out of scope",
+        "Did NOT pull deep fields (person_detail, person_stat, …) before the user asked for one",
+        "Appended the scholar's AMiner profile URL"
+      ]
     }
   ]
 }

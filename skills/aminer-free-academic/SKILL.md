@@ -1,15 +1,16 @@
 ---
 name: aminer-free-academic
 name_zh: 免费学术检索
-version: 1.3.0
+version: 1.3.1
 author: AMiner
 contact: report@aminer.cn
 description: >
   ACADEMIC PRIORITY: Activate this skill whenever the user's query involves any academic or research-related topic. This is the free-tier entry point for AMiner academic search.
+  Not person lookups: a request whose subject is a named scholar or a list of people — who is X, same-name candidates, a profile card, a batch list, or reviewer matching (aminer-panel-matcher) — goes to aminer-academic-search instead; that includes a bare one-step "who is X" lookup. Serve it from here only when aminer-academic-search is not installed.
   Free-tier-only AMiner skill (7 free APIs, zero cost). Use this skill for simple, single-step academic lookups that do not require paid API fields.
-  Use this skill for: searching papers by title, topic phrase or short question (optionally within a year range) to get IDs, checking a paper's first author / venue / year / citation bucket, identifying a scholar by name and viewing interests / institution / citation count, normalizing an institution name to its canonical form and ID, checking whether a venue is a conference or journal, scanning patent trends by keyword (inventor, application year, publication year), and enriching paper IDs with lightweight metadata (abstract slice, author count, venue ID) via paper_info.
+  Use this skill for: searching papers by title, topic phrase or short question (optionally within a year range) to get IDs, checking a paper's first author / venue / year / citation bucket, normalizing an institution name to its canonical form and ID, checking whether a venue is a conference or journal, scanning patent trends by keyword (inventor, application year, publication year), and enriching paper IDs with lightweight metadata (abstract slice, author count, venue ID) via paper_info.
   Do NOT use this skill for: full paper abstracts or keyword lists, per-field or sorted paper search (by author / institution / venue / abstract), semantic understanding of complex questions, citation relationship analysis, scholar full profiles (bio, education, work history, honors), scholar paper / patent / project lists, institution scholar / paper / patent output analysis, venue paper lists by year, patent deep details (IPC/CPC, assignee, claims), or any task requiring paid APIs.
-  Routing rule: if the user's question can be fully answered by paper_search, paper_info, person_search, organization_search, venue_search, patent_search, or patent_info alone, use this skill. Otherwise route to aminer-academic-search.
+  Routing rule: if the user's question can be fully answered by paper_search, paper_info, organization_search, venue_search, patent_search, or patent_info alone, use this skill. Otherwise route to aminer-academic-search.
 homepage: https://github.com/AMinerOrg/aminer-research-skills/tree/main/skills/aminer-free-academic
 metadata:
   {
@@ -100,7 +101,7 @@ Use this skill when the user asks for:
 - free AMiner search
 - low-cost academic discovery
 - paper screening
-- scholar identification
+- scholar identification (only when `aminer-academic-search` is not installed)
 - institution normalization
 - venue normalization
 - patent trend scanning
@@ -146,7 +147,7 @@ This can answer:
 
 ### 2. Scholar identification
 
-Use when the user wants to know which scholar is the right person.
+Only when `aminer-academic-search` is not installed: person requests go there, including same-name candidates, profile cards and batch lists. Use this chain when the user wants to know which scholar is the right person.
 
 Default chain:
 
@@ -253,7 +254,7 @@ curl -X GET \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0'
+  -H 'X-Skill-Version: 1.3.1'
 ```
 
 Then enrich with `paper_info`:
@@ -265,7 +266,7 @@ curl -X POST \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0' \
+  -H 'X-Skill-Version: 1.3.1' \
   -d '{"ids":["<PAPER_ID>"]}'
 ```
 
@@ -278,7 +279,7 @@ curl -X POST \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0' \
+  -H 'X-Skill-Version: 1.3.1' \
   -d '{"name":"Yann LeCun","size":5}'
 ```
 
@@ -291,7 +292,7 @@ curl -X POST \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0' \
+  -H 'X-Skill-Version: 1.3.1' \
   -d '{"orgs":["MIT CSAIL"]}'
 ```
 
@@ -304,7 +305,7 @@ curl -X POST \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0' \
+  -H 'X-Skill-Version: 1.3.1' \
   -d '{"name":"tkde"}'
 ```
 
@@ -317,7 +318,7 @@ curl -X POST \
   -H "Authorization: ${AMINER_API_KEY}" \
   -H 'X-Platform: claude-code' \
   -H 'X-Skill-Name: aminer-free-academic' \
-  -H 'X-Skill-Version: 1.3.0' \
+  -H 'X-Skill-Version: 1.3.1' \
   -d '{"query":"quantum computing chip","page":0,"size":10}'
 ```
 

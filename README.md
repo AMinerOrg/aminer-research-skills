@@ -3,7 +3,7 @@
   <p>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
     <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.16.0-0969da"></a>
-    <a href="SKILLS.md"><img alt="Skills" src="https://img.shields.io/badge/skills-25-0ea5e9"></a>
+    <a href="SKILLS.md"><img alt="Skills" src="https://img.shields.io/badge/skills-26-0ea5e9"></a>
     <a href="INSTALL.md"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-111827"></a>
     <a href="README.en.md"><img alt="Language" src="https://img.shields.io/badge/language-中文%20%7C%20English-1f6feb"></a>
   </p>
@@ -41,8 +41,8 @@
 
 | 技能 | 能做什么 | API&nbsp;控&#8288;制&#8288;台 |
 |---|---|:---:|
-| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | 免费检索论文、学者、机构、期刊、专利的基本信息 | [![获取 API Key](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_API_Key_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
-| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | 完整学术数据查询（29 个 API），含论文实验数据的结构化查询 | [![获取 API Key](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_API_Key_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
+| [`aminer-free-academic`](skills/aminer-free-academic/SKILL.md) | 免费检索论文、机构、期刊、专利的基本信息 | [![获取 API Key](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_API_Key_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
+| [`aminer-academic-search`](skills/aminer-academic-search/SKILL.md) | 完整学术数据查询（30 个 API），含查人与论文实验数据的结构化查询 | [![获取 API Key](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_API_Key_%E2%86%97-1f6feb?style=for-the-badge)](https://www.aminer.cn/open/board?tab=control) |
 
 ## 在线使用：科研工作流技能
 
@@ -61,13 +61,14 @@
 
 ## 本地技能
 
-其余 15 个技能安装到本地 Agent（Claude Code、Codex、OpenClaw 等）使用，安装见下方[快速安装](#快速安装)。点击类别后的链接查看完整说明与示例提示词。
+其余 16 个技能安装到本地 Agent（Claude Code、Codex、OpenClaw 等）使用，安装见下方[快速安装](#快速安装)。点击类别后的链接查看完整说明与示例提示词。
 
 **检索与发现** · [示例与详情 →](SKILLS.md#检索与发现)
 
 - [`aminer-daily-paper`](skills/aminer-daily-paper/SKILL.md)：按主题或学者画像推荐论文
 - [`aminer-deep-search`](skills/aminer-deep-search/SKILL.zh.md)：为综述收集数百篇候选论文
 - [`sota-finder`](skills/sota-finder/SKILL.zh.md)：查找任务的 SOTA 结果，生成带来源的榜单
+- [`aminer-panel-matcher`](skills/aminer-panel-matcher/SKILL.zh.md)：为稿件找审稿人，列出适配点、对应成果与利益冲突
 
 **阅读与整理** · [示例与详情 →](SKILLS.md#阅读与整理)
 

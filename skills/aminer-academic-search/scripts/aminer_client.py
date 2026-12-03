@@ -41,7 +41,7 @@ from typing import Any, Optional
 
 BASE_URL = "https://datacenter.aminer.cn/gateway/open_platform"
 SKILL_NAME = "aminer-academic-search"
-SKILL_VERSION = "1.7.1"
+SKILL_VERSION = "1.8.0"
 
 REQUEST_TIMEOUT_SECONDS = 30
 MAX_RETRIES = 3

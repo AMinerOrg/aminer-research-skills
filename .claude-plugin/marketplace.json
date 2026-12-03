@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "aminer-academic-search",
-      "description": "全套学术数据查询，支持论文/学者/机构/期刊/专利检索、分析与结构化实验检索（29 API + 6 工作流；含论文问答搜索 Pro 与 Experiment Retrieval）",
+      "description": "全套学术数据查询，支持论文/学者/机构/期刊/专利检索、分析与结构化实验检索，以及查人（同名候选卡、人物卡、批量建档、按条件找专家）（30 API + 8 工作流；含论文问答搜索 Pro 与 Experiment Retrieval）",
       "source": "./skills/aminer-academic-search",
       "strict": false
     },
@@ -157,6 +157,12 @@
       "name": "aminer-contribution-dossier",
       "description": "科研贡献证据档案：五维证据链（研究内容/个人贡献/成果可靠性与复用/合作与培养/任务适配）、证据四级分级、数字双口径披露、无分数适配，产出可对外交付的学者贡献评价档案",
       "source": "./skills/aminer-contribution-dossier",
+      "strict": false
+    },
+    {
+      "name": "aminer-panel-matcher",
+      "description": "评审人匹配：为稿件/申报书推荐评审人五件套（适合评审的具体部分、对应成果、潜在回避项、待本人申报、可替代人选），硬冲突排除、软回避按政策裁量、组专家组附两两回避矩阵",
+      "source": "./skills/aminer-panel-matcher",
       "strict": false
     }
   ]
