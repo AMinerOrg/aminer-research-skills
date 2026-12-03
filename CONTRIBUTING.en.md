@@ -290,3 +290,4 @@ PRs in this repository are **not merged with GitHub's merge button**. They go th
 **If the bot comments on your PR**:
 - **It conflicts with `main`**: rebase your branch onto the latest `main`, resolve the conflicts, and push again (`git push --force-with-lease`).
 - **It touches restricted paths**: remove the changes to those paths from the PR and push again.
+- **Automated review**: after each push, an automatically generated review appears on the PR, pointing out things you may want to change. It is for reference only; maintainers make the final decision.
