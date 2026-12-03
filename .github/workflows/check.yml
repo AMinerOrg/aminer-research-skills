@@ -30,7 +30,7 @@ jobs:
         env:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
-          if printf '%s' "$TITLE" | grep -qE '^(feat|fix|docs|refactor|perf|test|chore|ci|build|style|revert)(\([A-Za-z0-9._/-]+\))?!?: [^ ]'; then
+          if printf '%s' "$TITLE" | grep -qE '^(feat|fix|docs|refactor|perf|test|chore|ci|build|style|revert)(\([A-Za-z0-9._/-]+(, ?[A-Za-z0-9._/-]+)*\))?!?: [^ ]'; then
             echo "PR title OK: $TITLE"
           else
             echo "::error::PR title must follow Conventional Commits, e.g. 'feat(skill-name): add X' or 'docs: fix typo'. Got: $TITLE"
