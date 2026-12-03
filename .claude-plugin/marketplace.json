@@ -88,6 +88,12 @@
       "strict": false
     },
     {
+      "name": "citation-integrity-auditor",
+      "description": "引用完整性审计：对 .bib / .ris / 粘贴的文献清单逐条交叉核验 Crossref、OpenAlex、DBLP、arXiv 四个开放索引，给出五级判定与检索证据，标出编造、作者调包与元数据错误；数据集、软件、标准类引用不因索引未命中判假；无需 API Key",
+      "source": "./skills/citation-integrity-auditor",
+      "strict": false
+    },
+    {
       "name": "aminer-pdf-ocr",
       "description": "PDF OCR 与结构化实验提取：将论文 PDF 提交至 AMiner 开放平台 PDF OCR 异步解析，产出全文 Markdown，并由 Agent 按内置提示词提取实验方法/数据集/指标等结构化信息",
       "source": "./skills/aminer-pdf-ocr",

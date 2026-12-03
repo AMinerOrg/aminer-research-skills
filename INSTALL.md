@@ -90,6 +90,7 @@ ln -s ~/ai-skills/aminer-research-skills/skills/aminer-free-academic ~/.codex/sk
 | `aminer-pdf-ocr` | requests、pypdf |
 | `aminer-exp-extraction` / `pdf-citation-verifier` / `structured-reference-audit` | requests |
 | `aminer-contribution-dossier` | 无（开放 API 模式纯标准库） |
+| `citation-integrity-auditor` | 无（纯标准库；仅 PDF 输入需 `pip install pypdf`） |
 | `deep-research` | matplotlib（报告插图） |
 | `sota-finder` | openpyxl（导出 Excel） |
 | `baseline-finder` | httpx、openai、pypdf |

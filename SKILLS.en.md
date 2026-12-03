@@ -2,7 +2,7 @@
 
 [← Back to README](README.en.md) · [中文](SKILLS.md)
 
-`skills/` currently contains the following 24 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
+`skills/` currently contains the following 25 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
 
 **Contents**:
 
@@ -105,12 +105,14 @@
 | [`pdf-citation-verifier`](skills/pdf-citation-verifier/SKILL.md) | Verify every reference in a paper PDF actually exists; flag fabricated citations | "are the references in this PDF fabricated" | Required | Stable |
 | [`structured-reference-audit`](skills/structured-reference-audit/SKILL.md) | Conservative reference audit: parse the PDF into a ledger, resolve each entry; "unresolved" is not "fabricated" | "conservatively audit the references" | AMiner resolution needs a token; GROBID or TEI required | Stable |
 | [`citation-faithfulness`](skills/citation-faithfulness/SKILL.md) | Check each in-text citation actually supports the claim, catching distortions of the cited source | "does citation [12] actually support this claim" | No AMiner token; web access required | Stable |
+| [`citation-integrity-auditor`](skills/citation-integrity-auditor/SKILL.md) | No PDF needed: audit a `.bib` / `.ris` / pasted reference list against four open indexes, flagging fabrications, author swaps and metadata errors; datasets, software and standards are never called fake just because an index miss | "check whether these references are real", "did an LLM invent these citations" | No AMiner token; web access required | Preview |
 
 **Example prompts**:
 
 - Detect fabricated references (`pdf-citation-verifier`): Check every reference in this paper PDF and flag entries that are missing, suspicious, or need manual review.
 - Audit parsed bibliography entries conservatively (`structured-reference-audit`): Parse this PDF into a reference ledger, then resolve each eligible reference through AMiner without treating an unresolved match as fabrication.
 - Check citation faithfulness (`citation-faithfulness`): For each in-text citation in this paper, retrieve the cited source and determine whether the surrounding claim is supported by the original text.
+- Audit a bibliography (`citation-integrity-auditor`): Check whether the works in this `.bib` actually exist, separating fabrications, author swaps and metadata errors, with retrievable evidence for every flagged entry.
 
 ## Choosing between similar skills
 
@@ -123,6 +125,7 @@
 | A direct verdict on whether references exist | `pdf-citation-verifier` | `structured-reference-audit` |
 | A conservative reference audit where "unresolved" is not "fabricated" | `structured-reference-audit` | `pdf-citation-verifier` |
 | Whether a citation faithfully represents the cited source | `citation-faithfulness` | `pdf-citation-verifier` |
+| A bibliography but no PDF, and a zero-token cross-check against open indexes | `citation-integrity-auditor` | `structured-reference-audit` (requires a PDF / GROBID and a token) |
 | Tracing claims to sources and citation intent, with a citation map | `paper-source-trace` | `citation-faithfulness` |
 | Audit potentially missing direct experimental baselines | `baseline-finder` | `aminer-deep-search` (it gathers candidate papers; it does not assess baseline coverage) |
 | Audit potentially missing related work in a specific manuscript | `related-work-audit` | `aminer-deep-search` (it gathers papers; it does not compare them with the manuscript bibliography) |

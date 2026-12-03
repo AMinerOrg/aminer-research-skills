@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "input": "examples/sample.bib",
+    "sources": [
+      "crossref",
+      "arxiv"
+    ],
+    "time": "2026-12-03 11:35:19",
+    "version": "1.0.0",
+    "offline": false
+  },
+  "summary": {
+    "total": 7,
+    "by_status": {
+      "LIKELY_REAL": 2,
+      "VERIFIED": 3,
+      "FABRICATED": 1,
+      "NEEDS_REVIEW": 1
+    },
+    "fake": 1,
+    "fake_rate": 0.1429,
+    "needs_review": 1,
+    "needs_review_rate": 0.1429,
+    "verified": 5,
+    "verified_rate": 0.7143,
+    "mean_score": 0.6814
+  },
+  "items": [
+    {
+      "key": "vaswani2017attention",
+      "raw": "@article{vaswani2017attention,\n  title = {Attention Is All You Need},\n  author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},\n  journal = {Advances in Neural Information Processing Systems},\n  year = {2017},\n  volume = {30},\n  doi = {10.5555/3295222.3295349}\n}",
+      "parsed": {
+        "key": "vaswani2017attention",
+        "raw": "@article{vaswani2017attention,\n  title = {Attention Is All You Need},\n  author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},\n  journal = {Advances in Neural Information Processing Systems},\n  year = {2017},\n  volume = {30},\n  doi = {10.5555/3295222.3295349}\n}",
+        "title": "Attention Is All You Need",
+        "authors": [
+          "vaswani",
+          "shazeer",
+          "parmar",
+          "uszkoreit",
+          "jones",
+          "gomez",
+          "kaiser",
+          "polosukhin"
+        ],
+        "year": 2017,
+        "venue": "Advances in Neural Information Processing Systems",
+        "doi": "10.5555/3295222.3295349",
+        "url": "",
+        "arxiv": "",
+        "source_line": 1
+      },
+      "verdict": {
+        "status": "LIKELY_REAL",
+        "status_cn": "可能真实",
+        "score": 0.72,
+        "reasons": [
+          "主要字段匹配，但存在年份/会议/作者不完全一致，判定为可能真实"
+        ],
+        "signals": {
+          "garbled": false,
+          "garbled_hits": [],
+          "coverage": null,
+          "has_doi": true,
+          "has_arxiv": false,
+          "candidates": 6,
+          "title_sim": 1.0,
+          "author_overlap": 0.875,
+          "year_match": false,
+          "year_near": false,
+          "venue_match": false,
+          "strong_sources": [
+            "crossref"
+          ],
+          "best_source": "crossref",
+          "best_title": "Attention Is All You Need"
+        },
+        "evidence": [
+          {
+            "source": "crossref",
+            "title": "Attention Is All You Need",
+            "authors": [
+              "vaswani",
+              "shazeer",
+              "parmar",
+              "uszkoreit",
+              "jones",
+              "ngomez",
+              "kaiser",
+              "polosukhin"
+            ],
+            "year": 2025,
+            "venue": "",
+            "doi": "10.65215/r5bs2d54",
+            "url": "https://doi.org/10.65215/r5bs2d54",
+            "type": "posted-content"
+          },
+          {
+            "source": "crossref",
+            "title": "Attention Is All You Need",
+            "authors": [
+              "vaswani",
+              "shazeer",
+              "parmar",
+              "uszkoreit",
+              "jones",
+              "ngomez",
+              "kaiser",
+              "polosukhin"
+            ],
+            "year": 2025,
+            "venue": "",
+            "doi": "10.65215/ysbyhc05",
+            "url": "https://doi.org/10.65215/ysbyhc05",
+            "type": "posted-content"
+          },
+          {
+            "source": "crossref",
+            "title": "Attention Is All You Need",
+            "authors": [
+              "vaswani",
+              "shazeer",
+              "parmar",
+              "uszkoreit",
+              "jones",
+              "ngomez",
+              "kaiser",
+              "polosukhin"
+            ],
+            "year": 2025,
+            "venue": "",
+            "doi": "10.65215/nxvz2v36",
+            "url": "https://doi.org/10.65215/nxvz2v36",
+            "type": "posted-content"
+          }
+        ],
+        "candidates": 6
+      },
+      "source_status": {
+        "crossref": "ok(3)",
+        "arxiv": "ok(3)",
+        "crossref_doi": "miss"
+      }
+    },
+    {
+      "key": "lopez2009grobid",
+      "raw": "@inproceedings{lopez2009grobid,\n  title = {GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction for Scholarship Publications},\n  author = {Lopez, Patrice},\n  booktitle = {International Conference on Theory and Practice of Digital Libraries},\n  year = {2009},\n  pages = {473--474},\n  doi = {10.1007/978-3-642-04346-8_62}\n}",
+      "parsed": {
+        "key": "lopez2009grobid",
+        "raw": "@inproceedings{lopez2009grobid,\n  title = {GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction for Scholarship Publications},\n  author = {Lopez, Patrice},\n  booktitle = {International Conference on Theory and Practice of Digital Libraries},\n  year = {2009},\n  pages = {473--474},\n  doi = {10.1007/978-3-642-04346-8_62}\n}",
+        "title": "GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction for Scholarship Publications",
+        "authors": [
+          "lopez"
+        ],
+        "year": 2009,
+        "venue": "International Conference on Theory and Practice of Digital Libraries",
+        "doi": "10.1007/978-3-642-04346-8_62",
+        "url": "",
+        "arxiv": "",
+        "source_line": 10
+      },
+      "verdict": {
+        "status": "VERIFIED",
+        "status_cn": "已核实",
+        "score": 1.0,
+        "reasons": [
+          "标题、作者、年份在多源上一致，判定为真实存在"
+        ],
+        "signals": {
+          "garbled": false,
+          "garbled_hits": [],
+          "coverage": null,
+          "has_doi": true,
+          "has_arxiv": false,
+          "candidates": 7,
+          "title_sim": 1.0,
+          "author_overlap": 1.0,
+          "year_match": true,
+          "year_near": false,
+          "venue_match": false,
+          "strong_sources": [
+            "crossref"
+          ],
+          "best_source": "crossref",
+          "best_title": "GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction for Scholarship Publications"
+        },
+        "evidence": [
+          {
+            "source": "crossref",
+            "title": "GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction for Scholarship Publications",
+            "authors": [
+              "lopez"
+            ],
+            "year": 2009,
+            "venue": "Lecture Notes in Computer Science Research and Advanced Technology for Digital Libraries",
+            "doi": "10.1007/978-3-642-04346-8_62",
+            "url": "https://doi.org/10.1007/978-3-642-04346-8_62",
+            "type": "book-chapter"
+          },
+          {
+            "source": "crossref",
+            "title": "GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction for Scholarship Publications",
+            "authors": [
+              "lopez"
+            ],
+            "year": 2009,
+            "venue": "Lecture Notes in Computer Science Research and Advanced Technology for Digital Libraries",
+            "doi": "10.1007/978-3-642-04346-8_62",
+            "url": "https://doi.org/10.1007/978-3-642-04346-8_62",
+            "type": "book-chapter"
+          },
+          {
+            "source": "crossref",
+            "title": "How Grobid uses Crossref metadata to enrich bibliographic information",
+            "authors": [
+              "montilla"
+            ],
+            "year": 2026,
+            "venue": "",
+            "doi": "10.64000/ynpwj-ks824",
+            "url": "https://doi.org/10.64000/ynpwj-ks824",
+            "type": "posted-content"
+          }
+        ],
+        "candidates": 7
+      },
+      "source_status": {
+        "crossref": "ok(3)",
+        "arxiv": "ok(3)",
+        "crossref_doi": "hit"
+      }
+    },
+    {
+      "key": "shi2024maskgpt",
+      "raw": "@article{shi2024maskgpt,\n  title = {MaskGPT: Uniform Denoising Diffusion for Language},\n  author = {Shi, Sheng and others},\n  journal = {arXiv preprint arXiv:2401.XXXX},\n  year = {2024}\n}",
+      "parsed": {
+        "key": "shi2024maskgpt",
+        "raw": "@article{shi2024maskgpt,\n  title = {MaskGPT: Uniform Denoising Diffusion for Language},\n  author = {Shi, Sheng and others},\n  journal = {arXiv preprint arXiv:2401.XXXX},\n  year = {2024}\n}",
+        "title": "MaskGPT: Uniform Denoising Diffusion for Language",
+        "authors": [
+          "shi"
+        ],
+        "year": 2024,
+        "venue": "arXiv preprint arXiv:2401.XXXX",
+        "doi": "",
+        "url": "",
+        "arxiv": "",
+        "source_line": 19
+      },
+      "verdict": {
+        "status": "FABRICATED",
+        "status_cn": "结构性编造",
+        "score": 0.05,
+        "reasons": [
+          "引用中含占位符（如 XXXX / TODO），在正式文献中不可能出现"
+        ],
+        "signals": {
+          "garbled": false,
+          "garbled_hits": [],
+          "coverage": null,
+          "has_doi": false,
+          "has_arxiv": false,
+          "candidates": 6
+        },
+        "evidence": [],
+        "candidates": 6
+      },
+      "source_status": {
+        "crossref": "ok(3)",
+        "arxiv": "ok(3)"
+      }
+    },
+    {
+      "key": "weimer2025opencitation",
+      "raw": "@misc{weimer2025opencitation,\n  title = {Open Citation Data for Educational Research},\n  author = {Weimer, Verena and Shahid, Muhammad Ahsan and Heck, Tamara and Oerder, Tom and Mayr, Philipp and Schindler, Christoph},\n  year = {2025},\n  howpublished = {\\url{https://doi.org/10.5281/zenodo.16325125}}\n}",
+      "parsed": {
+        "key": "weimer2025opencitation",
+        "raw": "@misc{weimer2025opencitation,\n  title = {Open Citation Data for Educational Research},\n  author = {Weimer, Verena and Shahid, Muhammad Ahsan and Heck, Tamara and Oerder, Tom and Mayr, Philipp and Schindler, Christoph},\n  year = {2025},\n  howpublished = {\\url{https://doi.org/10.5281/zenodo.16325125}}\n}",
+        "title": "Open Citation Data for Educational Research",
+        "authors": [
+          "weimer",
+          "shahid",
+          "heck",
+          "oerder",
+          "mayr",
+          "schindler"
+        ],
+        "year": 2025,
+        "venue": "",
+        "doi": "10.5281/zenodo.16325125",
+        "url": "https://doi.org/10.5281/zenodo.16325125",
+        "arxiv": "",
+        "source_line": 26
+      },
+      "verdict": {
+        "status": "NEEDS_REVIEW",
+        "status_cn": "待复核",
+        "score": 0.45,
+        "reasons": [
+          "链接指向机构或数据平台，学术索引不覆盖，按覆盖边界规则不判假"
+        ],
+        "signals": {
+          "garbled": false,
+          "garbled_hits": [],
+          "coverage": "institutional",
+          "has_doi": true,
+          "has_arxiv": false,
+          "candidates": 6,
+          "title_sim": 0.377,
+          "author_overlap": 0.0,
+          "year_match": true,
+          "year_near": false,
+          "venue_match": false,
+          "strong_sources": [],
+          "best_source": "arxiv",
+          "best_title": "Overview of SCIDOCA 2025 Shared Task on Citation Prediction, Discovery, and Placement"
+        },
+        "evidence": [
+          {
+            "source": "crossref",
+            "title": "Incentivizing Open Science: Examining the Open Data Citation Advantage in Visual Search Research",
+            "authors": [
+              "nir"
+            ],
+            "year": 2026,
+            "venue": "",
+            "doi": "10.31234/osf.io/q8jrd_v3",
+            "url": "https://doi.org/10.31234/osf.io/q8jrd_v3",
+            "type": "posted-content"
+          },
+          {
+            "source": "crossref",
+            "title": "Open data and citation impact",
+            "authors": [
+              "suber"
+            ],
+            "year": 2007,
+            "venue": "",
+            "doi": "10.63485/v69bw-9wh88",
+            "url": "https://doi.org/10.63485/v69bw-9wh88",
+            "type": "posted-content"
+          },
+          {
+            "source": "crossref",
+            "title": "Open data and citation impact",
+            "authors": [
+              "suber"
+            ],
+            "year": 2007,
+            "venue": "",
+            "doi": "10.63485/7fb0y-19y93",
+            "url": "https://doi.org/10.63485/7fb0y-19y93",
+            "type": "posted-content"
+          }
+        ],
+        "candidates": 6
+      },
+      "source_status": {
+        "crossref": "ok(3)",
+        "arxiv": "ok(3)",
+        "crossref_doi": "miss"
+      }
+    },
+    {
+      "key": "ren2023selfeval",
+      "raw": "@inproceedings{ren2023selfeval,\n  title = {Self-Evaluation Improves Selective Generation in Large Language Models},\n  author = {Ren, Jie and Zhao, Yao and Vu, Tu and Liu, Peter J. and Lakshminarayanan, Balaji},\n  booktitle = {NeurIPS 2023 Workshop on Uncertainty and Robustness in Deep Learning},\n  year = {2023}\n}",
+      "parsed": {
+        "key": "ren2023selfeval",
+        "raw": "@inproceedings{ren2023selfeval,\n  title = {Self-Evaluation Improves Selective Generation in Large Language Models},\n  author = {Ren, Jie and Zhao, Yao and Vu, Tu and Liu, Peter J. and Lakshminarayanan, Balaji},\n  booktitle = {NeurIPS 2023 Workshop on Uncertainty and Robustness in Deep Learning},\n  year = {2023}\n}",
+        "title": "Self-Evaluation Improves Selective Generation in Large Language Models",
+        "authors": [
+          "ren",
+          "zhao",
+          "vu",
+          "liu",
+          "lakshminarayanan"
+        ],
+        "year": 2023,
+        "venue": "NeurIPS 2023 Workshop on Uncertainty and Robustness in Deep Learning",
+        "doi": "",
+        "url": "",
+        "arxiv": "",
+        "source_line": 33
+      },
+      "verdict": {
+        "status": "VERIFIED",
+        "status_cn": "已核实",
+        "score": 0.82,
+        "reasons": [
+          "标题、作者、年份在多源上一致，判定为真实存在"
+        ],
+        "signals": {
+          "garbled": false,
+          "garbled_hits": [],
+          "coverage": null,
+          "has_doi": false,
+          "has_arxiv": false,
+          "candidates": 6,
+          "title_sim": 1.0,
+          "author_overlap": 1.0,
+          "year_match": true,
+          "year_near": false,
+          "venue_match": false,
+          "strong_sources": [
+            "arxiv"
+          ],
+          "best_source": "arxiv",
+          "best_title": "Self-Evaluation Improves Selective Generation in Large Language Models"
+        },
+        "evidence": [
+          {
+            "source": "crossref",
+            "title": "Autoregressive Self-Evaluation: A Case Study of Music Generation Using Large Language Models",
+            "authors": [
+              "banar",
+              "colton"
+            ],
+            "year": 2023,
+            "venue": "2023 IEEE Conference on Artificial Intelligence (CAI)",
+            "doi": "10.1109/cai54212.2023.00118",
+            "url": "https://doi.org/10.1109/cai54212.2023.00118",
+            "type": "proceedings-article"
+          },
+          {
+            "source": "crossref",
+            "title": "Confidence Elicitation Improves Selective Generation in Black-Box Large Language Models",
+            "authors": [
+              "liu",
+              "yue",
+              "li"
+            ],
+            "year": 2024,
+            "venue": "2024 IEEE International Conference on Systems, Man, and Cybernetics (SMC)",
+            "doi": "10.1109/smc54092.2024.10831438",
+            "url": "https://doi.org/10.1109/smc54092.2024.10831438",
+            "type": "proceedings-article"
+          },
+          {
+            "source": "crossref",
+            "title": "Self-regulation shapes who benefits from large language models",
+            "authors": [
+              "teng",
+              "ren"
+            ],
+            "year": 2026,
+            "venue": "",
+            "doi": "10.31234/osf.io/nytj8_v1",
+            "url": "https://doi.org/10.31234/osf.io/nytj8_v1",
+            "type": "posted-content"
+          }
+        ],
+        "candidates": 6
+      },
+      "source_status": {
+        "crossref": "ok(3)",
+        "arxiv": "ok(3)"
+      }
+    },
+    {
+      "key": "touvron2023llama",
+      "raw": "@article{touvron2023llama,\n  title = {Llama: Open and Efficient Foundation Language Models},\n  author = {Touvron, Hugo and Martin, Thibaut and Stone, Kevin and Lachaux, Marie-Anne and Albert, Timoth{\\'e}e and others},\n  journal = {arXiv preprint arXiv:2302.13971},\n  year = {2023}\n}",
+      "parsed": {
+        "key": "touvron2023llama",
+        "raw": "@article{touvron2023llama,\n  title = {Llama: Open and Efficient Foundation Language Models},\n  author = {Touvron, Hugo and Martin, Thibaut and Stone, Kevin and Lachaux, Marie-Anne and Albert, Timoth{\\'e}e and others},\n  journal = {arXiv preprint arXiv:2302.13971},\n  year = {2023}\n}",
+        "title": "Llama: Open and Efficient Foundation Language Models",
+        "authors": [
+          "touvron",
+          "martin",
+          "stone",
+          "lachaux",
+          "albert"
+        ],
+        "year": 2023,
+        "venue": "arXiv preprint arXiv:2302.13971",
+        "doi": "",
+        "url": "",
+        "arxiv": "2302.13971",
+        "source_line": 40
+      },
+      "verdict": {
+        "status": "LIKELY_REAL",
+        "status_cn": "可能真实",
+        "score": 0.73,
+        "reasons": [
+          "主要字段匹配，但存在年份/会议/作者不完全一致，判定为可能真实"
+        ],
+        "signals": {
+          "garbled": false,
+          "garbled_hits": [],
+          "coverage": null,
+          "has_doi": false,
+          "has_arxiv": true,
+          "candidates": 7,
+          "title_sim": 1.0,
+          "author_overlap": 0.4,
+          "year_match": true,
+          "year_near": false,
+          "venue_match": true,
+          "strong_sources": [
+            "arxiv"
+          ],
+          "best_source": "arxiv",
+          "best_title": "LLaMA: Open and Efficient Foundation Language Models"
+        },
+        "evidence": [
+          {
+            "source": "arxiv",
+            "title": "LLaMA: Open and Efficient Foundation Language Models",
+            "authors": [
+              "touvron",
+              "lavril",
+              "izacard",
+              "martinet",
+              "lachaux",
+              "lacroix",
+              "rozire",
+              "goyal",
+              "hambro",
+              "azhar",
+              "rodriguez",
+              "joulin",
+              "grave",
+              "lample"
+            ],
+            "year": 2023,
+            "venue": "arXiv",
+            "doi": "",
+            "url": "http://arxiv.org/abs/2302.13971v1",
+            "type": "preprint"
+          },
+          {
+            "source": "crossref",
+            "title": "Hierarchical Prompt Composition for Memory-Efficient Open-World Continual Learning in Vision-Language Foundation Models",
+            "authors": [
+              "siham"
+            ],
+            "year": 2025,
+            "venue": "",
+            "doi": "10.21203/rs.3.rs-7970696/v1",
+            "url": "https://doi.org/10.21203/rs.3.rs-7970696/v1",
+            "type": "posted-content"
+          },
+          {
+            "source": "crossref",
+            "title": "NiftyLLaMA: An open information extraction system integrated with sentiment analysis for Nifty-50 companies using LLaMa-2",
+            "authors": [
+              "yadav",
+              "kumar"
+            ],
+            "year": 2024,
+            "venue": "2024 2nd International Conference on Foundation and Large Language Models (FLLM)",
+            "doi": "10.1109/fllm63129.2024.10852501",
+            "url": "https://doi.org/10.1109/fllm63129.2024.10852501",
+            "type": "proceedings-article"
+          }
+        ],
+        "candidates": 7
+      },
+      "source_status": {
+        "crossref": "ok(3)",
+        "arxiv": "ok(3)",
+        "arxiv_id": "hit"
+      }
+    },
+    {
+      "key": "du2021softcite",
+      "raw": "@article{du2021softcite,\n  title = {SoftCite Dataset: A Dataset of Software Mentions in Biomedical and Economic Research Publications},\n  author = {Du, Caifan and others},\n  journal = {Journal of the Association for Information Science and Technology},\n  year = {2021},\n  volume = {72},\n  number = {7},\n  pages = {870--884},\n  doi = {10.1002/asi.24454}\n}",
+      "parsed": {
+        "key": "du2021softcite",
+        "raw": "@article{du2021softcite,\n  title = {SoftCite Dataset: A Dataset of Software Mentions in Biomedical and Economic Research Publications},\n  author = {Du, Caifan and others},\n  journal = {Journal of the Association for Information Science and Technology},\n  year = {2021},\n  volume = {72},\n  number = {7},\n  pages = {870--884},\n  doi = {10.1002/asi.24454}\n}",
+        "title": "SoftCite Dataset: A Dataset of Software Mentions in Biomedical and Economic Research Publications",
+        "authors": [
+          "du"
+        ],
+        "year": 2021,
+        "venue": "Journal of the Association for Information Science and Technology",
+        "doi": "10.1002/asi.24454",
+        "url": "",
+        "arxiv": "",
+        "source_line": 47
+      },
+      "verdict": {
+        "status": "VERIFIED",
+        "status_cn": "已核实",
+        "score": 1.0,
+        "reasons": [
+          "标题、作者、年份在多源上一致，判定为真实存在"
+        ],
+        "signals": {
+          "garbled": false,
+          "garbled_hits": [],
+          "coverage": null,
+          "has_doi": true,
+          "has_arxiv": false,
+          "candidates": 7,
+          "title_sim": 1.0,
+          "author_overlap": 1.0,
+          "year_match": true,
+          "year_near": false,
+          "venue_match": true,
+          "strong_sources": [
+            "crossref"
+          ],
+          "best_source": "crossref",
+          "best_title": "Softcite dataset: A dataset of software mentions in biomedical and economic research publications"
+        },
+        "evidence": [
+          {
+            "source": "crossref",
+            "title": "Softcite dataset: A dataset of software mentions in biomedical and economic research publications",
+            "authors": [
+              "du",
+              "cohoon",
+              "lopez",
+              "howison"
+            ],
+            "year": 2021,
+            "venue": "Journal of the Association for Information Science and Technology",
+            "doi": "10.1002/asi.24454",
+            "url": "https://doi.org/10.1002/asi.24454",
+            "type": "journal-article"
+          },
+          {
+            "source": "crossref",
+            "title": "Softcite dataset: A dataset of software mentions in biomedical and economic research publications",
+            "authors": [
+              "du",
+              "cohoon",
+              "lopez",
+              "howison"
+            ],
+            "year": 2021,
+            "venue": "Journal of the Association for Information Science and Technology",
+            "doi": "10.1002/asi.24454",
+            "url": "https://doi.org/10.1002/asi.24454",
+            "type": "journal-article"
+          },
+          {
+            "source": "crossref",
+            "title": "Figure 1: Number of extracted software mentions and their associated details in the Softcite-CORD-19 dataset.",
+            "authors": [],
+            "year": null,
+            "venue": "",
+            "doi": "10.7717/peerjcs.1022/fig-1",
+            "url": "https://doi.org/10.7717/peerjcs.1022/fig-1",
+            "type": "component"
+          }
+        ],
+        "candidates": 7
+      },
+      "source_status": {
+        "crossref": "ok(3)",
+        "arxiv": "ok(3)",
+        "crossref_doi": "hit"
+      }
+    }
+  ]
+}

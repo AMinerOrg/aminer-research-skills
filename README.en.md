@@ -2,8 +2,8 @@
   <h1>AMiner Research Skills</h1>
   <p>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
-    <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.16.0-0969da"></a>
-    <a href="SKILLS.en.md"><img alt="Skills" src="https://img.shields.io/badge/skills-24-0ea5e9"></a>
+    <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.17.0-0969da"></a>
+    <a href="SKILLS.en.md"><img alt="Skills" src="https://img.shields.io/badge/skills-25-0ea5e9"></a>
     <a href="INSTALL.en.md"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-111827"></a>
     <a href="README.md"><img alt="Language" src="https://img.shields.io/badge/language-English%20%7C%20中文-1f6feb"></a>
   </p>
@@ -61,7 +61,7 @@ The following 8 skills can be used directly in the AMiner web app: click the but
 
 ## Local skills
 
-The other 14 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
+The other 15 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
 
 **Search and discovery** · [Examples and details →](SKILLS.en.md#search-and-discovery)
 
@@ -91,6 +91,7 @@ The other 14 skills run in a local agent (Claude Code, Codex, OpenClaw, and othe
 - [`pdf-citation-verifier`](skills/pdf-citation-verifier/SKILL.md): Verify that the references in a paper PDF actually exist
 - [`structured-reference-audit`](skills/structured-reference-audit/SKILL.md): Conservative reference audit: unresolved does not mean fabricated
 - [`citation-faithfulness`](skills/citation-faithfulness/SKILL.md): Check whether citations faithfully represent their sources
+- [`citation-integrity-auditor`](skills/citation-integrity-auditor/SKILL.md): Audit a reference list with a zero-token cross-check, flagging fabrications, author swaps and metadata errors
 
 ## Quick install
 

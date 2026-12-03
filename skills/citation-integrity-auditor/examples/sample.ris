@@ -1,0 +1,39 @@
+TY  - JOUR
+TI  - Attention is all you need
+AU  - Vaswani, Ashish
+AU  - Shazeer, Noam
+AU  - Parmar, Niki
+PY  - 2017
+JO  - Advances in Neural Information Processing Systems
+DO  - 10.5555/3295222.3295349
+UR  - https://papers.nips.cc/paper/7181-attention-is-all-you-need
+ER  -
+
+TY  - CONF
+TI  - Deep residual learning for image recognition
+AU  - He, Kaiming
+AU  - Zhang, Xiangyu
+AU  - Ren, Shaoqing
+AU  - Sun, Jian
+PY  - 2016
+T2  - Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition
+DO  - 10.1109/CVPR.2016.90
+ER  -
+
+TY  - ELEC
+TI  - Generative agents interactive simulacra of human behavior
+AU  - Park, Joon Sung
+AU  - O'Brien, Joseph
+PY  - 2023
+UR  - https://arxiv.org/abs/2304.03442
+AN  - arXiv:2304.03442
+ER  -
+
+TY  - JOUR
+TI  - Quantum supremacy using a programmable superconducting processor
+AU  - Arute, Frank
+AU  - Arya, Kunal
+PY  - 2019
+JO  - Nature
+DO  - 10.1038/s41586-019-1666-5
+ER  -

@@ -2,7 +2,7 @@
 
 [← 返回 README](README.md) · [English](SKILLS.en.md)
 
-当前 `skills/` 下包含以下 24 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
+当前 `skills/` 下包含以下 25 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
 
 **目录**：
 
@@ -105,12 +105,14 @@
 | [`pdf-citation-verifier`](skills/pdf-citation-verifier/SKILL.zh.md) | 逐条核验论文 PDF 的参考文献是否真实存在，找出编造的引用 | 「检查这篇 PDF 的参考文献是否真实存在」 | 必须配置 | Stable |
 | [`structured-reference-audit`](skills/structured-reference-audit/SKILL.zh.md) | 保守核验参考文献：先解析 PDF 建立台账，再逐条查询；查不到不等于伪造 | 「保守核验参考文献」 | AMiner 解析需 Token；需 GROBID 或已有 TEI | Stable |
 | [`citation-faithfulness`](skills/citation-faithfulness/SKILL.zh.md) | 逐条检查正文引用是否真正支持论断、是否曲解被引文献 | 「引用是否忠于原文」「该引用是否支撑这一论断」 | 不需要 AMiner Token，需联网 | Stable |
+| [`citation-integrity-auditor`](skills/citation-integrity-auditor/SKILL.zh.md) | 不给 PDF 也能审：对 `.bib` / `.ris` / 粘贴的文献清单逐条交叉核验四个开放索引，标出编造、作者调包与元数据错误；数据集、软件、标准类引用不因索引未命中判假 | 「帮我核对这份参考文献」「有没有编造的引用」「AI 生成的文献能信吗」 | 不需要 AMiner Token，需联网 | Preview |
 
 **示例提示词**：
 
 - 识别虚假参考文献（`pdf-citation-verifier`）：核验这篇论文 PDF 中的所有参考文献，标出不存在、可疑或需要人工复核的条目。
 - 保守核验结构化参考文献（`structured-reference-audit`）：将这篇 PDF 拆成参考文献台账，再逐条通过 AMiner 解析；未命中不能直接判定为伪造。
 - 核查引用忠实性（`citation-faithfulness`）：逐条检查这篇论文的正文引用，获取被引来源，并判断上下文中的论断是否得到原文支持。
+- 审计参考文献表（`citation-integrity-auditor`）：核对我这份 `.bib` 里的文献是否真实存在，把编造、作者调包和元数据错误分别标出来，并给出可复核的检索证据。
 
 ## 易混技能如何选择
 
@@ -123,6 +125,7 @@
 | 判断参考文献是否真实存在，直接给出判定 | `pdf-citation-verifier` | `structured-reference-audit` |
 | 保守核验参考文献，未命中不等于伪造 | `structured-reference-audit` | `pdf-citation-verifier` |
 | 判断引用内容是否忠于被引原文 | `citation-faithfulness` | `pdf-citation-verifier` |
+| 手上只有参考文献表、没有 PDF，想零 Token 交叉核验 | `citation-integrity-auditor` | `structured-reference-audit`（需要 PDF / GROBID 与 Token） |
 | 追溯论点来源、引用意图，生成引用图 | `paper-source-trace` | `citation-faithfulness` |
 | 核查论文是否可能遗漏直接实验基线 | `baseline-finder` | `aminer-deep-search`（它收集候选论文，不评估基线覆盖） |
 | 核查特定稿件可能遗漏的相关工作 | `related-work-audit` | `aminer-deep-search`（它收集候选论文，不核查稿件书目） |
