@@ -2,7 +2,7 @@
 
 [← 返回 README](README.md) · [English](SKILLS.en.md)
 
-当前 `skills/` 下包含以下 24 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
+当前 `skills/` 下包含以下 25 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
 
 **目录**：
 
@@ -80,11 +80,13 @@
 | --- | --- | --- | --- | --- |
 | [`deep-research`](skills/deep-research/SKILL.zh.md) | 撰写带引用的调研报告：分层结构，每个论断均可追溯到证据台账 | 「调研 XX 行业，撰写一份带引用的报告」 | 必须配置；免费优先，计费上限 ¥20 | Stable |
 | [`aminer-contribution-dossier`](skills/aminer-contribution-dossier/SKILL.zh.md) | 科研贡献证据档案：五维证据链（研究内容/个人贡献/成果可靠性与复用/合作与培养/任务适配）、证据四级分级、数字双口径，产出可评审的学者贡献档案；不做匹配打分 | 「帮我调研一下这位学者」「给 XX 生成科研贡献证据档案」「评估这位学者的个人贡献」 | 需要 AMINER_API_KEY；实测 ≈¥12/份，缺分区/正向被引两统计块（B2/B3/B4） | Beta |
+| [`surveying-paper-benchmarks`](skills/surveying-paper-benchmarks/SKILL.zh.md) | 调研研究论文涉及的数据集与 benchmark，区分实验与其他使用或提及，按家族和版本统计论文频次，支持增量续跑 | 「这些论文涉及哪些 benchmark」「统计某方向的数据集使用频次」 | 可选；仅 AMiner 检索时需要，无需额外模型 Key | Beta |
 
 **示例提示词**：
 
 - 撰写带引用的研究报告（`deep-research`）：调研中国大模型行业，撰写一份带引用的报告，每个论断都有证据台账支撑。
 - 生成科研贡献证据档案（`aminer-contribution-dossier`）：给清华大学的李涓子生成一份科研贡献证据档案，用于人才评审材料，推断结论都要标注依据。
+- 盘点涉及的数据集（`surveying-paper-benchmarks`）：调研 2024—2025 年 ACL Main 和 Findings 中 RAG 研究论文涉及的数据集／benchmark，区分实验与其他使用或提及，按家族和具体版本统计论文数，并说明覆盖缺口。
 
 ## 稿件覆盖核查
 
@@ -118,6 +120,7 @@
 |---|---|---|
 | 单步检索论文、学者、机构、期刊、专利，零费用 | `aminer-free-academic` | `aminer-academic-search`（需要完整摘要、学者履历、引用关系、组合工作流时才用） |
 | 数百篇候选文献清单，不撰写报告 | `aminer-deep-search` | `deep-research` |
+| 盘点研究论文涉及哪些数据集／benchmark，分别统计实验与其他使用或提及 | `surveying-paper-benchmarks` | `sota-finder`（比较分数和排名）、`baseline-finder`（检查稿件遗漏基线）、`aminer-deep-search`（只收集文献） |
 | 一份带引用、有证据台账的研究报告 | `deep-research` | `aminer-deep-search` |
 | 几篇个性化推荐阅读 | `aminer-daily-paper` | `aminer-deep-search` |
 | 判断参考文献是否真实存在，直接给出判定 | `pdf-citation-verifier` | `structured-reference-audit` |

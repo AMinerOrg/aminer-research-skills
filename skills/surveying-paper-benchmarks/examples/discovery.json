@@ -1,0 +1,9 @@
+[
+  {
+    "id": "p001",
+    "title": "Synthetic benchmark-survey fixture",
+    "decision": "included",
+    "reason": "Explicitly supplied synthetic input; included for the offline workflow example, not a verified publication.",
+    "source": "paper.txt"
+  }
+]

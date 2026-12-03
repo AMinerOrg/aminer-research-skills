@@ -2,7 +2,7 @@
 
 [← Back to README](README.en.md) · [中文](SKILLS.md)
 
-`skills/` currently contains the following 24 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
+`skills/` currently contains the following 25 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
 
 **Contents**:
 
@@ -80,11 +80,13 @@
 | --- | --- | --- | --- | --- |
 | [`deep-research`](skills/deep-research/SKILL.md) | Write a cited research report where every claim traces back to an evidence ledger | "research the X industry and write a cited report" | Required; free-first, billed APIs capped (¥20 hard stop) | Stable |
 | [`aminer-contribution-dossier`](skills/aminer-contribution-dossier/SKILL.md) | Research contribution evidence dossier: five evidence dimensions (research content / individual contribution / reliability & reuse / collaboration & mentorship / task fit), four-grade evidence levels, dual-caliber numbers; scoreless by design | "survey this scholar for me", "generate a contribution dossier for X", "evaluate this scholar's individual contribution" | Requires AMINER_API_KEY; ≈¥12 per dossier live-verified, missing the partition / forward-citation blocks (B2/B3/B4) | Beta |
+| [`surveying-paper-benchmarks`](skills/surveying-paper-benchmarks/SKILL.md) | Survey datasets and benchmarks involved in research papers, separate experiments from other uses or mentions, count papers by family and variant, and resume incrementally | "which benchmarks are involved in these papers", "count dataset usage in this field" | Optional; only for AMiner discovery; no additional model key | Beta |
 
 **Example prompts**:
 
 - Produce a sourced research report (`deep-research`): Research the Chinese LLM industry and write a cited report with an evidence ledger backing every claim.
 - Generate a contribution dossier (`aminer-contribution-dossier`): Generate a research contribution evidence dossier for Juanzi Li at Tsinghua for a talent review, with every inference tagged with its evidence.
+- Inventory involved datasets (`surveying-paper-benchmarks`): Survey datasets and benchmarks involved in RAG research papers from ACL Main and Findings in 2024–2025. Separate experiments from other uses or mentions, count papers by family and variant, and disclose coverage gaps.
 
 ## Manuscript coverage checks
 
@@ -118,6 +120,7 @@
 |---|---|---|
 | A single-step lookup of papers, scholars, institutions, venues, or patents, at zero cost | `aminer-free-academic` | `aminer-academic-search` (only for full abstracts, scholar careers, citation relations, or combined workflows) |
 | A list of hundreds of candidate papers, without a report | `aminer-deep-search` | `deep-research` |
+| Which datasets and benchmarks research papers involve, with experiments counted separately from other uses or mentions | `surveying-paper-benchmarks` | `sota-finder` (scores and rankings), `baseline-finder` (missing manuscript baselines), `aminer-deep-search` (bibliography only) |
 | A cited research report backed by an evidence ledger | `deep-research` | `aminer-deep-search` |
 | A few personalized reading recommendations | `aminer-daily-paper` | `aminer-deep-search` |
 | A direct verdict on whether references exist | `pdf-citation-verifier` | `structured-reference-audit` |

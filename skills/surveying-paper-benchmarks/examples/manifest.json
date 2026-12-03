@@ -1,0 +1,50 @@
+{
+  "scope": {
+    "topic": "Synthetic offline example, not a literature survey",
+    "topic_analysis": {
+      "summary": "This offline fixture covers only the supplied synthetic text, illustrating benchmark evaluations versus mentions. It makes no claims about a real research field or publication venue.",
+      "sources": [],
+      "status": "skipped",
+      "gaps": ["Fixed synthetic input; no topic research or citation tracing performed"]
+    },
+    "topic_boundary": {
+      "core": "The bundled synthetic text only",
+      "related": "None",
+      "exclude": "Real-world research claims"
+    },
+    "date_range": {"start": "2025-01-01", "end": "2025-12-31", "inclusive": true},
+    "venue_policy": {"label": "Synthetic fixture; no venue qualification", "edition": "unknown", "source_url": null},
+    "discovery_file": "discovery.json",
+    "discovery": [],
+    "coverage_review": {"status": "skipped", "sources": [], "queries": [], "gaps": ["Fixed synthetic input; no search performed"]},
+    "venues": [
+      {
+        "conference": "Synthetic example (not a conference)",
+        "year": 2025,
+        "track": "fixture",
+        "sources": [],
+        "queries": [],
+        "status": "not_started",
+        "gaps": ["Replace with actual conference-year-track slices for a real survey"]
+      }
+    ],
+    "exclusions": [],
+    "assumptions": ["All records are illustrative; no publication identity or search coverage has been verified"]
+  },
+  "papers": [
+    {
+      "id": "p001",
+      "title": "Synthetic benchmark-survey fixture",
+      "conference": "Synthetic example (not a conference)",
+      "year": 2025,
+      "track": "fixture",
+      "identity": "unverified",
+      "relevance": "core",
+      "identity_note": "Synthetic text, not an academically verified publication",
+      "source_url": null,
+      "text_path": "paper.txt",
+      "pdf_urls": [],
+      "issues": []
+    }
+  ]
+}

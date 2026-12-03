@@ -92,6 +92,7 @@ Skill scripts need `python3`. Most skills use only the standard library; the fol
 | `aminer-contribution-dossier` | None (open-API mode uses only the standard library) |
 | `deep-research` | matplotlib (report figures) |
 | `sota-finder` | openpyxl (Excel export) |
+| `surveying-paper-benchmarks` | PyMuPDF (PDF parsing; system pdftotext is an alternative; text-only mode uses the standard library) |
 | `baseline-finder` | httpx, openai, pypdf |
 | `related-work-audit` | httpx, openai, pypdf |
 
@@ -104,6 +105,8 @@ python3 -m pip install -r skills/<skill-name>/requirements.txt
 `baseline-finder` and `related-work-audit` both provide standalone CLIs. Install their directories as described in the [Baseline SKILL.md](skills/baseline-finder/SKILL.md) and [RW SKILL.md](skills/related-work-audit/SKILL.md); this installs dependencies and registers their commands.
 
 `structured-reference-audit` also needs a reachable [GROBID](https://github.com/kermitt2/grobid) service or existing TEI files.
+
+`surveying-paper-benchmarks` needs Python 3.10+. For PDFs, install the skill's `requirements.txt` or use an existing system `pdftotext`; text/Markdown mode needs no third-party packages. The host agent performs discovery and reading without an additional model key. `AMINER_API_KEY` is needed only for optional AMiner discovery.
 
 ## 5. Configure the token when required
 

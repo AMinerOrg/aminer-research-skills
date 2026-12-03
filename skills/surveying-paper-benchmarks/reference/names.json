@@ -1,0 +1,17 @@
+{
+  "Natural Questions": {"name": "NQ", "family": "NQ"},
+  "NaturalQuestions": {"name": "NQ", "family": "NQ"},
+  "NQ": {"name": "NQ", "family": "NQ"},
+  "NQ-open": {"name": "NQ-open", "family": "NQ"},
+  "TQA": {"name": "TriviaQA", "family": "TriviaQA"},
+  "Trivia QA": {"name": "TriviaQA", "family": "TriviaQA"},
+  "WebQuestions": {"name": "WebQ", "family": "WebQ"},
+  "Zero-shot RE": {"name": "zsRE", "family": "zsRE"},
+  "MMLU-Med": {"name": "MMLU-Med", "family": "MMLU"},
+  "MMLU-Sci": {"name": "MMLU-Sci", "family": "MMLU"},
+  "MedQA-US": {"name": "MedQA-US", "family": "MedQA"},
+  "BioASQ-Y/N": {"name": "BioASQ-Y/N", "family": "BioASQ"},
+  "SQuAD v1.1": {"name": "SQuAD 1.1", "family": "SQuAD"},
+  "SQuAD 1.1": {"name": "SQuAD 1.1", "family": "SQuAD"},
+  "SQuAD 2.0": {"name": "SQuAD 2.0", "family": "SQuAD"}
+}
