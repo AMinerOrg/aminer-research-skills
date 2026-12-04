@@ -1,0 +1,421 @@
+{
+  "generated": "2026-12-07T04:33:41.657443+00:00",
+  "summary": {
+    "total": 82,
+    "passed": 82,
+    "failed": 0
+  },
+  "results": [
+    {
+      "test": "doi normalization dedup",
+      "pass": true,
+      "detail": "keys=['doi:10.1/abc', 'arxiv_id:2401.001']"
+    },
+    {
+      "test": "work_key stable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "arxiv version stripped",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "incremental only-new",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "alias union-find merges three sources into one",
+      "pass": true,
+      "detail": "n=1 keys=['doi:10.1/abc', 'arxiv_id:2401.001']"
+    },
+    {
+      "test": "merged record keeps both alias families",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "merged record records its sources",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "arxiv-form DOI bridges to arxiv id",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "different DOIs stay distinct",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "incremental matches on any alias",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "baseline_keys unions stored aliases",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "baseline_keys keeps legacy keys",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "page entry back-compat with a bare hash string",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "page entry dict carries algo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "proceedings entry filtered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "proceedings filter keeps real papers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "digest separates recent vs backfill",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "digest states first_seen != published",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "digest reports both counts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "opportunity classification",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "opportunity negative",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "opportunity plural openings",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "opportunity CJK inline",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "opportunity CJK postdoc",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "opportunity CJK graduate admission",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "opportunity opening-remarks negative",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "opportunity join-us lab page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "opportunity open-source negative",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "opportunity snippet context",
+      "pass": true,
+      "detail": "[{'keyword': '招收', 'priority': 'high', 'category': 'recruiting', 'context': '课题组招收博士研究生 2 名'}]"
+    },
+    {
+      "test": "opportunity empty text no snippet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "admissions page is recruiting",
+      "pass": true,
+      "detail": "recruiting"
+    },
+    {
+      "test": "roles identify both degrees",
+      "pass": true,
+      "detail": "['phd', 'masters']"
+    },
+    {
+      "test": "English lab page roles",
+      "pass": true,
+      "detail": "['postdoc', 'phd']"
+    },
+    {
+      "test": "call-for-papers is not recruiting",
+      "pass": true,
+      "detail": "call"
+    },
+    {
+      "test": "bare deadline never claims recruiting",
+      "pass": true,
+      "detail": "deadline_only"
+    },
+    {
+      "test": "non-opportunity category none",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "recruiting beats co-occurring deadline",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "research assistant role",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "snippet carries category",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "confidence confirmed when roles found",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "test": "confidence probable when no role named",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "confidence weak for nav-only join us",
+      "pass": true,
+      "detail": "weak"
+    },
+    {
+      "test": "roles scoped to match window",
+      "pass": true,
+      "detail": "['phd'] len=609"
+    },
+    {
+      "test": "CV postdoc tenure is not a vacancy",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "test": "English CV postdoc is not a vacancy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "explicit postdoc opening still caught",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "digest has dedicated recruiting section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "recruiting section names the roles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "recruiting page not mixed into other signals",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "call page not listed as recruiting",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "auto-detects recruiting without explicit list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "unchanged recruiting page still listed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "empty recruiting section says not-detected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "nav-only page demoted out of the main list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "weak signals summarised as one line",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "probable page kept but flagged for human check",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "en digest renders English headings",
+      "pass": true,
+      "detail": "# Talent Radar Digest"
+    },
+    {
+      "test": "en digest keeps section order",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "en role labels are translated",
+      "pass": true,
+      "detail": "['PhD']"
+    },
+    {
+      "test": "role keys stay language-neutral in state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "unknown lang falls back to zh",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "ORCID work with url:null does not raise",
+      "pass": true,
+      "detail": "{'doi': '', 'orcid': '0000-0000-0000-0000', 'title': 'Null URL Work', 'year': '2026', 'url': '', 'source': 'orcid'}"
+    },
+    {
+      "test": "ORCID work with url object keeps the value",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "ORCID proceedings entry is filtered before it reaches the work list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "zh digest surfaces a failed source under monitoring health",
+      "pass": true,
+      "detail": "  - page｜https://example.edu/x｜RuntimeError: 404"
+    },
+    {
+      "test": "en digest surfaces a failed source too",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "no warning line when every source succeeded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "a truncated source is reported the same way a failed one is",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "paging follows next_cursor and stops when it empties",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "paging stops at the page cap and admits it was truncated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "fetch_openalex reports the cap to its caller",
+      "pass": true,
+      "detail": "['paged to the cap of 400 works']"
+    },
+    {
+      "test": "_digest takes no unused cfg argument",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "zh section 4 is called 首次收录, a term the rules actually define",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "fetch path classifies a page offline",
+      "pass": true,
+      "detail": "['phd']"
+    },
+    {
+      "test": "fetch path keeps a hash and a text excerpt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "radar CLI offline",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "radar CLI reports recruiting count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "radar CLI digest lists recruiting first",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "radar result splits recruiting vs other",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "state records recruiting flag and roles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "recruiting persists across unchanged rerun",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "works_file feeds the pipeline without network",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "claim_boundary": "Verified offline, no network and no API key: cross-source alias dedup (DOI / arXiv / source ids, transitive union-find), incremental matching on any alias, state semantics (first_seen separated from published), page-hash provenance, ORCID whole-proceedings entry filtering, opportunity classification (recruiting / call / deadline-only split, role extraction, three-level confidence, CV-postdoc regression, persistence across unchanged reruns), and the digest section order. NOT verified here: live API responses (OpenAlex / ORCID / arXiv are exercised by running the CLI against a real scholar), and semantic judgement of who is recruiting. Opportunity detection is keyword rules, not classification: it cannot tell a lab opening from a university-wide hiring portal, and 'not detected' does not mean 'not recruiting'."
+}

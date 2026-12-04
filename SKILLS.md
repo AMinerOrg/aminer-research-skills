@@ -2,7 +2,7 @@
 
 [← 返回 README](README.md) · [English](SKILLS.en.md)
 
-当前 `skills/` 下包含以下 28 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
+当前 `skills/` 下包含以下 29 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
 
 **目录**：
 
@@ -49,6 +49,7 @@
 | [`aminer-deep-search`](skills/aminer-deep-search/SKILL.zh.md) | 为综述收集数百篇候选论文：多轮检索、去重、沿参考文献雪球式扩展 | 「收集 200 篇综述候选论文」 | 必须配置 | Stable |
 | [`sota-finder`](skills/sota-finder/SKILL.zh.md) | 检索某任务当前或历史上的最优结果（SOTA），按可比口径拆分榜单，每条标注来源 | 「当前 XX 任务的 SOTA 是多少」 | 可选；仅 AMiner 增强时需要 | Stable |
 | [`aminer-panel-matcher`](skills/aminer-panel-matcher/SKILL.zh.md) | 评审人匹配：为稿件/申报书出评审人五件套（适合评审的具体部分/对应成果/潜在回避项/待本人申报/可替代人选），硬软回避分级，组专家组附两两回避矩阵 | 「帮这篇稿子找 5 个审稿人」「组一个回避到位的专家组」 | 需要模型 API Key（GLM_API_KEY）和 AMiner Token；AMiner 约 ¥0.4/次（20 人池） | Preview |
+| [`talent-radar`](skills/talent-radar/SKILL.zh.md) | 学者动态雷达：以某位学者/课题组为锚点做增量追踪（新增成果、跨源去重、首见与发表日区分），并识别课题组是否在招人（招人/征稿/仅截止日期三分，带岗位与置信度） | 「这位老师最近有什么新文章」「这个组现在招人吗」「和上次比有什么变化」 | 可选；不配 Token 也能跑（OpenAlex / ORCID / arXiv 直连） | Preview |
 
 **示例提示词**：
 
@@ -59,6 +60,7 @@
 - 为综述收集文献（`aminer-deep-search`）：收集 200 篇检索增强生成方向的候选论文，从高质量种子论文继续扩展，去重后导出文献清单。
 - 查找 SOTA 并建立榜单（`sota-finder`）：查找当前 DocVQA SOTA，拆分不可比的评测范围，并生成带来源的榜单和标准产物。
 - 找人并建档（`aminer-academic-search`）：帮我查一下做计算机视觉的李明，先把重名候选列出来再建人物卡；再把这个名单里的 10 个人都建档并导出表格。
+- 追踪某位学者（`talent-radar`）：盯一下这位老师，告诉我自上次之后有什么新文章，以及他的课题组现在是否在招博士生。
 - 给稿件找审稿人（`aminer-panel-matcher`）：为这篇钙钛矿太阳能电池的稿件找 5 位审稿人，列出每位适合审的方法点、对应成果和与作者的利益冲突，并给替补。
 
 ## 阅读与整理
@@ -143,6 +145,7 @@
 | 求学场景选导师、写套磁信并跟进回复 | `aminer-advisor-selection` | `aminer-contribution-dossier`（人才评审用的正式档案形态） |
 | 查某个人或一批人的资料并建档 | `aminer-academic-search` | `aminer-advisor-selection`（决定报考哪位导师、走申请流程时才用）、`aminer-contribution-dossier`（系统性调研、正式的五维证据档案） |
 | 给稿件找审稿人、查与作者的利益冲突 | `aminer-panel-matcher` | `aminer-academic-search`（它只建人物档案，不做回避核查） |
+| 持续追踪某位学者、判断课题组是否在招人 | `talent-radar` | `aminer-academic-search`（一次性检索，不做增量、不读招聘页）、`aminer-advisor-selection`（申请视角的一次性导师建档） |
 
 ## 设计原则
 

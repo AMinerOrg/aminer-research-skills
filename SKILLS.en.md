@@ -2,7 +2,7 @@
 
 [← Back to README](README.en.md) · [中文](SKILLS.md)
 
-`skills/` currently contains the following 28 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
+`skills/` currently contains the following 29 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
 
 **Contents**:
 
@@ -49,6 +49,7 @@
 | [`aminer-deep-search`](skills/aminer-deep-search/SKILL.md) | Collect hundreds of candidate papers for a survey: multi-round search, deduplication, citation snowballing | "collect 200 candidate papers for a survey" | Required | Stable |
 | [`sota-finder`](skills/sota-finder/SKILL.md) | Find the current or historical best result (SOTA) on a task, split incomparable scopes, build a sourced leaderboard | "what is the current SOTA on X" | Optional; only for AMiner enrichment | Stable |
 | [`aminer-panel-matcher`](skills/aminer-panel-matcher/SKILL.md) | Reviewer matching: five-piece set per candidate (fit by specific part / supporting works / potential recusals / self-disclosure items / alternates), two-tier conflicts, pairwise recusal matrix for panels | "find 5 reviewers for this paper", "assemble a conflict-free expert panel" | Requires a model API key (`GLM_API_KEY`) and an AMiner token; about ¥0.4 per AMiner run (20-candidate pool) | Preview |
+| [`talent-radar`](skills/talent-radar/SKILL.md) | Scholar activity radar: incremental tracking anchored on one person or group (new works, cross-source dedup, first-seen vs publication date), plus recruiting detection (recruiting / call / deadline-only, with role and confidence) | "what has this professor published lately", "is this lab recruiting right now", "what changed since last time" | Optional; runs without a token (OpenAlex / ORCID / arXiv direct) | Preview |
 
 **Example prompts**:
 
@@ -60,6 +61,7 @@
 - Find SOTA and build a leaderboard (`sota-finder`): Find the current DocVQA SOTA, separate incompatible evaluation scopes, and return a sourced leaderboard with the standard artifact bundle.
 - Look people up and build profiles (`aminer-academic-search`): Find Li Ming, who works on computer vision — list the same-name candidates first, then build a profile card; then profile these 10 people as well and export a table.
 - Find reviewers for a manuscript (`aminer-panel-matcher`): Find 5 reviewers for this perovskite solar cell paper, listing the method points each is fit to judge, a supporting paper, conflicts with the authors, and an alternate.
+- Track a scholar and their hiring (`talent-radar`): watch this professor and tell me what is new since I last looked, and whether the group is taking PhD students right now.
 
 ## Reading and organizing
 
@@ -143,6 +145,7 @@
 | Pick an advisor for graduate study, draft outreach emails, follow up replies | `aminer-advisor-selection` | `aminer-contribution-dossier` (the formal dossier artifact for talent review) |
 | Look up a person or a list of people and build profiles | `aminer-academic-search` | `aminer-advisor-selection` (only when choosing an advisor to apply to, or running the application process), `aminer-contribution-dossier` (systematic surveys and formal five-dimension dossiers) |
 | Find reviewers for a manuscript and check conflicts with its authors | `aminer-panel-matcher` | `aminer-academic-search` (it builds profiles and runs no recusal checks) |
+| Track one scholar over time, or judge whether a group is hiring | `talent-radar` | `aminer-academic-search` (one-shot lookup, no diff, does not read careers pages), `aminer-advisor-selection` (one-shot advisor profiles) |
 
 ## Design principles
 
