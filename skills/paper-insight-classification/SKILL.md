@@ -77,7 +77,7 @@ Ids inside `range` that are not listed are `context`; `range` declares which sen
 python3 scripts/fetch_evidence.py <work>/sentences.json --stage1 <work>/labels -o <work>/evidence.json
 ```
 
-Looks up only the references used by opinion sentences (arXiv id → OpenAlex → Semantic Scholar). A record is accepted only when its title matches (similarity ≥ 0.9; for a lookup by an explicit arXiv id, ≥ 0.8 or one title containing the other) and the year / first author do not contradict it; otherwise `matched=false`. The nearest other paper is never substituted. Without network access, or if you hold the cited papers' full text, write `evidence.json` yourself in the format of [references/output-schema.md](references/output-schema.md) (`passages` are supported). Skipping this step is allowed, but confidence will be lower and the report says so.
+Looks up only the references used by opinion sentences (arXiv id → OpenAlex → Semantic Scholar). A record is accepted only when its title matches (similarity ≥ 0.9; for a lookup by an explicit arXiv id, ≥ 0.8 or one title containing the other, the shorter having at least 3 words) and the year / first author do not contradict it; otherwise `matched=false`. The nearest other paper is never substituted. Without network access, or if you hold the cited papers' full text, write `evidence.json` yourself in the format of [references/output-schema.md](references/output-schema.md) (`passages` are supported). Skipping this step is allowed, but confidence will be lower and the report says so.
 
 ### 4. Build the scoring batches
 
@@ -85,7 +85,7 @@ Looks up only the references used by opinion sentences (arXiv id → OpenAlex �
 python3 scripts/prepare_scoring.py <work>/sentences.json --stage1 <work>/labels --evidence <work>/evidence.json
 ```
 
-Writes `<work>/stage2/batch_NNN.txt` (8 opinion sentences each, with the previous sentence and evidence excerpts), `stage2/plan.json` and `<work>/sections.txt`. For papers with many opinion sentences (> 60) add `--max-opinions 60` to sample evenly, and state in your final report that scoring was sampled.
+If you skipped step 3, leave out `--evidence` (a missing file only prints a warning and the batches carry titles only). Writes `<work>/stage2/batch_NNN.txt` (8 opinion sentences each, with the previous sentence and evidence excerpts), `stage2/plan.json` and `<work>/sections.txt`. For papers with many opinion sentences (> 60) add `--max-opinions 60` to sample evenly, and state in your final report that scoring was sampled.
 
 ### 5. Stage 2 — three-dimension scoring (you)
 

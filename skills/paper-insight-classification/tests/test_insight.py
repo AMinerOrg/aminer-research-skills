@@ -171,6 +171,12 @@ def test_end_to_end_on_text_paper(tmp_path):
     assert "[R1]" in batch and "title only" in batch and "evidence_scope=sentence" in batch
     assert "citing" in (tmp_path / "sections.txt").read_text(encoding="utf-8")
 
+    # step 3 skipped but the example command copied as is: a warning, not a traceback
+    r = run("prepare_scoring.py", sent, "--stage1", labels, "--evidence", tmp_path / "missing.json",
+            "--batch-dir", tmp_path / "stage2_noev", "--sections-out", tmp_path / "sections_noev.txt")
+    assert "not found" in r.stdout
+    assert "title only" in (tmp_path / "stage2_noev" / "batch_001.txt").read_text(encoding="utf-8")
+
     scores = tmp_path / "scores"
     scores.mkdir()
     rows = [{"id": i, "depth": 2 + (k % 3), "breadth": 3, "height": 4, "confidence": "medium", "rationale": f"r{i}"}
@@ -249,3 +255,21 @@ def test_bundled_pdfparse_matches_the_other_skill():
     assert names == sorted(p.name for p in other.glob("*.py"))
     for name in names:
         assert (mine / name).read_bytes() == (other / name).read_bytes(), f"pdfparse/{name} differs between the two skills"
+
+
+ATOM = """<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>{title}</title><summary>Abstract text.</summary>
+<published>2023-03-20T00:00:00Z</published><author><name>Noah Shinn</name></author></entry></feed>"""
+
+
+@pytest.mark.parametrize("ref_title, ok", [
+    ("Reflexion: Language Agents with Verbal Reinforcement Learning arXiv:2303.11366 [cs.AI]", True),  # ref has extra junk
+    ("Reflexion: Language Agents with Verbal Reinforcement Learning", True),
+    ("Language Agents with Verbal Reinforcement", True),        # the reference lost words: contained the other way
+    ("Reflexion", False),                                        # too short to count as containment
+    ("A completely different paper about protein folding", False),
+])
+def test_arxiv_lookup_title_check(monkeypatch, ref_title, ok):
+    title = "Reflexion: Language Agents with Verbal Reinforcement Learning"
+    monkeypatch.setattr(fe, "http_get", lambda *a, **k: ATOM.format(title=title))
+    cand = fe.from_arxiv({"arxiv": "2303.11366", "title": ref_title})
+    assert (cand is not None) == ok

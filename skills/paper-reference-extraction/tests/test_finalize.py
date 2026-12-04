@@ -370,3 +370,8 @@ def test_bundled_pdfparse_matches_the_other_skill():
     assert names == sorted(p.name for p in other.glob("*.py"))
     for name in names:
         assert (mine / name).read_bytes() == (other / name).read_bytes(), f"pdfparse/{name} differs between the two skills"
+
+
+def test_bibtex_omits_an_empty_title():
+    bib = fr.to_bibtex([{"id": 7, "title": "", "authors": ["Kim Lee"], "year": 2020, "kind": "other", "quality": "poor"}])
+    assert "title =" not in bib and "needs manual review" in bib

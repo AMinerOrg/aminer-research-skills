@@ -371,7 +371,8 @@ def to_bibtex(refs: list[dict]) -> str:
         fields: list[tuple[str, str]] = []
         if r.get("authors"):
             fields.append(("author", " and ".join(r["authors"]) + (" and others" if r.get("authors_truncated") else "")))
-        fields.append(("title", r.get("title", "")))
+        if r.get("title"):
+            fields.append(("title", r["title"]))
         venue = r.get("venue", "")
         if venue:
             fields.append({"article": ("journal", venue), "inproceedings": ("booktitle", venue)}.get(etype, ("howpublished", venue)))

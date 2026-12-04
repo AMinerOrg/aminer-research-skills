@@ -4,9 +4,9 @@
 For every reference used by an opinion sentence, find its abstract through free scholarly APIs
 (arXiv by id -> OpenAlex title search -> Semantic Scholar title match) and write evidence.json.
 No API key is needed. Only a candidate whose title matches the reference (similarity >= 0.9; for a lookup by an
-explicit arXiv id, >= 0.8 or one title containing the other) and whose year / first author do not contradict it is
-accepted; otherwise the reference is marked matched=false. The script never substitutes "the closest other paper"
-as evidence.
+explicit arXiv id, >= 0.8 or one title of >= 3 words containing the other) and whose year / first author do not
+contradict it is accepted; otherwise the reference is marked matched=false. The script never substitutes
+"the closest other paper" as evidence.
 
 You can also skip this script and write evidence.json yourself in the same format, e.g. when you have the full text
 of the cited papers:
@@ -116,9 +116,13 @@ def from_arxiv(ref: dict) -> dict | None:
             "year": int((entry.findtext(ns + "published") or "0")[:4] or 0) or None, "venue": "arXiv",
             "authors": [a.findtext(ns + "name") or "" for a in entry.findall(ns + "author")], "source": "arxiv"}
     # an explicit arXiv id is strong evidence: only a loose title check is needed (a guessed reference title may carry
-    # extra junk such as "arXiv:2408.06292 [cs.AI]", so containment also counts)
+    # extra junk such as "arXiv:2408.06292 [cs.AI]", or lose a subtitle, so containment either way also counts --
+    # as long as the shorter title has at least 3 words)
     ref_title = ref.get("title", "")
-    loose = not ref_title or title_sim(ref_title, title) >= 0.8 or norm(title) in norm(ref_title)
+    nt, nr = norm(title), norm(ref_title)
+    short, long_ = sorted((nt, nr), key=len)
+    contained = len(short.split()) >= 3 and short in long_
+    loose = not ref_title or title_sim(ref_title, title) >= 0.8 or contained
     return cand if loose else None
 
 

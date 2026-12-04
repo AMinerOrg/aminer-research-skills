@@ -184,7 +184,11 @@ def main() -> int:
     types = {s["id"]: labels.get(s["id"], s["rule"]["type"]) for s in data["sentences"]}
     opinion = [s for s in data["sentences"] if types[s["id"]] == "opinion"]
     chosen = pick_even(opinion, args.max_opinions)
-    evidence = load_json(args.evidence) if args.evidence else {}
+    evidence = {}
+    if args.evidence and args.evidence.is_file():
+        evidence = load_json(args.evidence)
+    elif args.evidence:
+        print(f"WARNING: {args.evidence} not found (step 3 skipped?); continuing without evidence -- titles only")
 
     out_dir = args.batch_dir or args.sentences.parent / "stage2"
     out_dir.mkdir(parents=True, exist_ok=True)

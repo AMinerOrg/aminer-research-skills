@@ -77,7 +77,7 @@ python3 scripts/prepare_sentences.py <paper.pdf> --references <work>/out/referen
 python3 scripts/fetch_evidence.py <work>/sentences.json --stage1 <work>/labels -o <work>/evidence.json
 ```
 
-只检索观点句用到的文献（arXiv 编号 → OpenAlex → Semantic Scholar）。只有标题相似度 ≥ 0.9（按明确的 arXiv 编号检索时放宽到 ≥ 0.8 或标题互相包含）且年份/第一作者不矛盾的记录才会被接受，否则标 `matched=false`，**不会拿相近的另一篇顶替**。没有网络、或手头有被引文献全文时，可按 [references/output-schema.md](references/output-schema.md) 的格式自己写 `evidence.json`（支持 `passages` 正文段落）。跳过这一步也能评分，但置信度会偏低，报告会据实提示。
+只检索观点句用到的文献（arXiv 编号 → OpenAlex → Semantic Scholar）。只有标题相似度 ≥ 0.9（按明确的 arXiv 编号检索时放宽到 ≥ 0.8 或标题互相包含，较短的标题至少 3 个词）且年份/第一作者不矛盾的记录才会被接受，否则标 `matched=false`，**不会拿相近的另一篇顶替**。没有网络、或手头有被引文献全文时，可按 [references/output-schema.md](references/output-schema.md) 的格式自己写 `evidence.json`（支持 `passages` 正文段落）。跳过这一步也能评分，但置信度会偏低，报告会据实提示。
 
 ### 4. 生成评分批次
 
@@ -85,7 +85,7 @@ python3 scripts/fetch_evidence.py <work>/sentences.json --stage1 <work>/labels -
 python3 scripts/prepare_scoring.py <work>/sentences.json --stage1 <work>/labels --evidence <work>/evidence.json
 ```
 
-输出 `<work>/stage2/batch_NNN.txt`（每批 8 个观点句，附上一句和证据摘录）、`stage2/plan.json`、`<work>/sections.txt`。观点句很多（> 60）时加 `--max-opinions 60` 均匀抽样，并在最终汇报里说明“抽样评分”。
+跳过了第 3 步时去掉 `--evidence`（文件不存在只会打印警告，批次里只有文献标题）。输出 `<work>/stage2/batch_NNN.txt`（每批 8 个观点句，附上一句和证据摘录）、`stage2/plan.json`、`<work>/sections.txt`。观点句很多（> 60）时加 `--max-opinions 60` 均匀抽样，并在最终汇报里说明“抽样评分”。
 
 ### 5. Stage 2 · 三维评分（你来做）
 
