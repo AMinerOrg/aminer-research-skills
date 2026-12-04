@@ -89,7 +89,21 @@ Add flags only for values the user explicitly provided:
 - `--timeout N` when `timeout` is set
 - `--output <path>` when `output` is set
 
-### 4. Present the Result
+### 4. Cross-index re-check
+
+AMiner under-covers Chinese-language journals, monographs, standards and very recent preprints, and reports them as `LIKELY_FAKE` / `FAKE`. When `details.records[]` exists and `--output` was used, re-check the suspect records before presenting anything:
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/crosscheck.py" \
+  --input "<result-json>" --output "<same-dir>/report.refined.json"
+```
+
+- The script only relaxes verdicts (`FAKE` / `LIKELY_FAKE` → `NEEDS_REVIEW`). It never escalates, and it leaves records alone when they carry a URL or point at a dataset / software / standard registration.
+- Present both ratios — `refined_summary.original.hallucination_ratio` and `refined_summary.hallucination_ratio` — plus every `downgraded` / `coverage_boundary` record with its evidence (index, matched title, DOI).
+- If `refined_summary.sources_failed > 0`, say those records were not re-checked this run and keep their original verdict. Never present them as confirmed fakes.
+- Skip this step when no `--output` file exists. Never re-implement the matching by hand.
+
+### 5. Present the Result
 
 Stdout is JSON (the unwrapped record from `data[0]`, plus an auto-inlined `details` field when `is_finish=true`). Show the user:
 
@@ -98,12 +112,13 @@ Stdout is JSON (the unwrapped record from `data[0]`, plus an auto-inlined `detai
 - A short table built from `counts_by_status` (or top-level `REAL` / `LIKELY_REAL` / `NEEDS_REVIEW` / `LIKELY_FAKE` / `FAKE` counts)
 - If `details.records[]` is present, list each FAKE / LIKELY_FAKE / NEEDS_REVIEW record's `title`, `first_author`, `year`, `key_reasons` — auto-fetched from `urls.result`, so the user does not have to follow the 5-minute OSS link
 - If the payload contains `website_records[]` (from the URL / Website Citation Re-verification pass in SKILL.md), also list each website-type entry with its reachable URL and original `status`, and show `website_summary` (`total_website_citations`, `adjusted_hallucination_ratio`)
+- If `refined_summary` is present, show the before/after hallucination ratio and every downgraded record with its evidence; a downgrade means "needs a human look", not "verified real"
 - `urls.report` / `urls.result` if present, noting they may expire after `url_expire_seconds`
 - The path written when `--output` was used
 
 If the gateway returned a non-200 `code`, the script exited with an error, or the payload contains `details_fetch_error`, surface the error verbatim. Do not invent verdicts.
 
-### 5. Render the HTML report card
+### 6. Render the HTML report card
 
 When a result JSON file exists (via `--output`), generate a visual report with the standard renderer — never hand-write ad hoc HTML:
 
@@ -112,7 +127,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_report.py" \
   --input "<result-json>" --output "<same-dir>/report.html" --lang en
 ```
 
-Prefer the `.filtered.json` when the local non-reference filter produced one. Tell the user the report path and offer to open it in the browser.
+Prefer the `.refined.json`, then `.filtered.json`, when either exists. Tell the user the report path and offer to open it in the browser.
 
 ## 中文命令流程
 
@@ -182,7 +197,21 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/verify_pdf.py" \
 - 给了 `timeout` → `--timeout N`
 - 给了 `output` → `--output <path>`
 
-### 4. 展示结果
+### 4. 跨库复核
+
+AMiner 对中文期刊、专著、标准与刚上线的预印本覆盖不足，这些会落成 `LIKELY_FAKE` / `FAKE`。只要 `details.records[]` 存在且用了 `--output`，就在展示之前先复核一遍：
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/crosscheck.py" \
+  --input "<result-json>" --output "<同目录>/report.refined.json"
+```
+
+- 脚本只降不升（`FAKE` / `LIKELY_FAKE` → `NEEDS_REVIEW`）；带 URL 的记录、以及指向数据集 / 软件 / 标准登记的记录，一律不动。
+- 两个比例都要展示——`refined_summary.original.hallucination_ratio` 与 `refined_summary.hallucination_ratio`——并把每条 `downgraded` / `coverage_boundary` 记录连证据（索引源、匹配标题、DOI）一起列出。
+- 若 `refined_summary.sources_failed > 0`，说明这些记录本次没有复核、维持原判，**不能**当成已确认伪造。
+- 没有 `--output` 文件时跳过这一步；不要自己手写匹配逻辑。
+
+### 5. 展示结果
 
 脚本的 stdout 是 JSON（已拆掉网关信封，即 `data[0]` 这个记录；`is_finish=true` 时还会自动注入 `details` 字段）。向用户展示：
 
@@ -191,12 +220,13 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/verify_pdf.py" \
 - 基于 `counts_by_status`（或顶层 `REAL` / `LIKELY_REAL` / `NEEDS_REVIEW` / `LIKELY_FAKE` / `FAKE` 计数）的状态小表
 - 如果 `details.records[]` 存在，逐条列出 FAKE / LIKELY_FAKE / NEEDS_REVIEW 的 `title`、`first_author`、`year`、`key_reasons`（来自自动拉取的 `urls.result`），用户就不必去点 5 分钟过期的 OSS 链接
 - 如果 payload 里有 `website_records[]`（来自 SKILL.md 中"URL / 网站型引用二次核验"步骤），逐条列出网站型引用及其可达 URL 与原始 `status`，并展示 `website_summary`（`total_website_citations`、`adjusted_hallucination_ratio`）
+- 如果存在 `refined_summary`，展示复核前后的假引用比例，以及每条降级记录及其证据；降级意味着「需要人工看一眼」，不是「已核实为真」
 - 响应里的 `urls.report` / `urls.result`，需要附注会在 `url_expire_seconds` 后过期
 - 如果用了 `--output`，告诉用户落盘路径
 
 如果网关 `code` 非 200、脚本以错误退出，或 payload 里出现 `details_fetch_error`，**原样汇报错误**，禁止伪造核验结论。
 
-### 5. 渲染 HTML 报告卡
+### 6. 渲染 HTML 报告卡
 
 只要存在结果 JSON 文件（用了 `--output`），就用标准渲染器生成可视化报告——**不要临场手写 HTML**：
 
@@ -205,4 +235,4 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_report.py" \
   --input "<result-json>" --output "<同目录>/report.html" --lang zh
 ```
 
-如果本地筛查生成了 `.filtered.json`，优先用它。告诉用户报告路径，并主动提出可以在浏览器里打开。
+如果本地筛查生成了 `.filtered.json`，优先用它。有 `.refined.json` 时则优先用 `.refined.json`。告诉用户报告路径，并主动提出可以在浏览器里打开。
