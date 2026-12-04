@@ -85,8 +85,9 @@ def quick_fields(ref: Reference) -> Reference:
         if m:
             ref.arxiv = m.group(1)
     if ref.year is None:
-        paren = re.search(r"[(（]\s*(19[5-9]\d|20[0-4]\d)[a-z]?\s*[)）]", raw)
-        years = YEAR_RE.findall(raw)
+        text = DOI_RE.sub(" ", URL_RE.sub(" ", raw))  # not the "2019" of ".../2019jan/p4.pdf" or "10.1145/2019.123"
+        paren = re.search(r"[(（]\s*(19[5-9]\d|20[0-4]\d)[a-z]?\s*[)）]", text)
+        years = YEAR_RE.findall(text)
         if paren:
             ref.year = int(paren.group(1))
         elif years:

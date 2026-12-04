@@ -77,7 +77,7 @@ Ids inside `range` that are not listed are `context`; `range` declares which sen
 python3 scripts/fetch_evidence.py <work>/sentences.json --stage1 <work>/labels -o <work>/evidence.json
 ```
 
-Looks up only the references used by opinion sentences (arXiv id → OpenAlex → Semantic Scholar). A record is accepted only when its title matches (similarity ≥ 0.9) and the year / first author do not contradict it; otherwise `matched=false`. The nearest other paper is never substituted. Without network access, or if you hold the cited papers' full text, write `evidence.json` yourself in the format of [references/output-schema.md](references/output-schema.md) (`passages` are supported). Skipping this step is allowed, but confidence will be lower and the report says so.
+Looks up only the references used by opinion sentences (arXiv id → OpenAlex → Semantic Scholar). A record is accepted only when its title matches (similarity ≥ 0.9; for a lookup by an explicit arXiv id, ≥ 0.8 or one title containing the other) and the year / first author do not contradict it; otherwise `matched=false`. The nearest other paper is never substituted. Without network access, or if you hold the cited papers' full text, write `evidence.json` yourself in the format of [references/output-schema.md](references/output-schema.md) (`passages` are supported). Skipping this step is allowed, but confidence will be lower and the report says so.
 
 ### 4. Build the scoring batches
 

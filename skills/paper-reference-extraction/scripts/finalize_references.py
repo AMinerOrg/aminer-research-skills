@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Step 2: merge the agent's structured fields back into the raw entries, check every field against the
+"""Step 3: merge the agent's structured fields back into the raw entries, check every field against the
 original text, and export JSON / BibTeX / Markdown.
 
 Core rule: every structured field must be grounded in the entry's own `raw` text. A DOI / year / author / venue that
@@ -25,6 +25,8 @@ KINDS = ("journal", "conference", "preprint", "book", "thesis", "report", "web",
 _CJK = re.compile(r"[一-鿿㐀-䶿]")
 _DOI = re.compile(r"^10\.\d{4,9}/\S+$")
 _ARXIV = re.compile(r"^(?:\d{4}\.\d{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/\d{7})(?:v\d+)?$")
+# URL / DOI / arXiv spans: digits inside them ("arXiv:2005.14165", "10.1145/3290605") are not years
+_ID_SPAN = re.compile(r"https?://\S+|\b10\.\d{4,9}/\S+|\barxiv\b[\s:/\-]*(?:preprint\s*)?(?:arxiv\s*)?[:/\-]?\s*\d{4}\.\d{4,5}(?:v\d+)?", re.I)
 
 
 # ----------------------------------------------------------------------------- normalization
@@ -74,6 +76,12 @@ def _author_ok(name: str, raw: str, raw_tokens: set[str]) -> bool:
     return key in raw_tokens or key in compact(raw)
 
 
+def _year_ok(year: int, raw: str) -> bool:
+    """The year appears in the raw text as a standalone year, not as digits of a URL, DOI or arXiv id."""
+    text = _ID_SPAN.sub(" ", raw)
+    return re.search(rf"(?<![\d.]){year}[a-z]?(?!\d|\.\d)", text) is not None
+
+
 def apply_grounded(base: dict, item: dict) -> tuple[dict, list[str]]:
     """Copy of `base` updated with the fields of `item` that are grounded in base['raw']; returns (entry, dropped field names)."""
     out = dict(base)
@@ -111,7 +119,7 @@ def apply_grounded(base: dict, item: dict) -> tuple[dict, list[str]]:
     if item.get("year") not in (None, "", "null"):
         try:
             y = int(item["year"])
-            if 1900 <= y <= 2100 and str(y) in raw:
+            if 1900 <= y <= 2100 and _year_ok(y, raw):
                 out["year"] = y
             else:
                 dropped.append("year")

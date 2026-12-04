@@ -3,9 +3,10 @@
 
 For every reference used by an opinion sentence, find its abstract through free scholarly APIs
 (arXiv by id -> OpenAlex title search -> Semantic Scholar title match) and write evidence.json.
-No API key is needed. Only a candidate whose title matches the reference (similarity >= 0.9, and year / first author
-not contradicting it) is accepted; otherwise the reference is marked matched=false. The script never substitutes
-"the closest other paper" as evidence.
+No API key is needed. Only a candidate whose title matches the reference (similarity >= 0.9; for a lookup by an
+explicit arXiv id, >= 0.8 or one title containing the other) and whose year / first author do not contradict it is
+accepted; otherwise the reference is marked matched=false. The script never substitutes "the closest other paper"
+as evidence.
 
 You can also skip this script and write evidence.json yourself in the same format, e.g. when you have the full text
 of the cited papers:

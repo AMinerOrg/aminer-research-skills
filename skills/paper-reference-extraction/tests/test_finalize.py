@@ -335,3 +335,38 @@ def test_wrapped_doi_and_url_are_glued_only_when_they_continue(raw, doi, url):
 def test_identifiers_inside_wrapped_links(raw, arxiv, doi):
     ref = quick_fields(Reference(id=1, raw=raw))
     assert (ref.arxiv, ref.doi) == (arxiv, doi)
+
+
+def test_year_inside_an_identifier_is_not_grounding():
+    raw = ("Tom Brown, Benjamin Mann, and Nick Ryder. Language models are few-shot learners. "
+           "arXiv preprint arXiv:2005.14165, 2020. doi:10.1145/2019.3290605")
+    base = raw_doc(raw)["references"][0]
+    out, dropped = fr.apply_grounded(base, {"year": 2005})  # only the digits of the arXiv id
+    assert out.get("year") != 2005 and "year" in dropped
+    out, dropped = fr.apply_grounded(base, {"year": 2019})  # only inside the DOI
+    assert out.get("year") != 2019 and "year" in dropped
+    out, dropped = fr.apply_grounded(base, {"year": 2020})
+    assert out["year"] == 2020 and dropped == []
+    assert fr._year_ok(2023, "Kaiya et al. Lyfe agents. arXiv preprint arXiv:2310.02172, 2023a.")
+
+
+def test_rule_year_ignores_urls_and_dois():
+    from pdfparse.models import Reference
+    from pdfparse.references import quick_fields
+    ref = quick_fields(Reference(id=1, raw="L. Z. and T. N., \u201cAn application of agent based simulation,\u201d 2024. "
+                                             "[Online]. Available: http://example.org/papers/2019jan/p4.pdf"))
+    assert ref.year == 2024
+    ref = quick_fields(Reference(id=2, raw="A. B. Some paper. Proc. CHI, 2021. doi:10.1145/2019.3290605"))
+    assert ref.year == 2021
+
+
+def test_bundled_pdfparse_matches_the_other_skill():
+    """pdfparse ships in both paper-reference-extraction and paper-insight-classification; the copies must not drift."""
+    other = SKILL.parent / "paper-insight-classification" / "scripts" / "pdfparse"
+    if not other.is_dir():
+        pytest.skip("paper-insight-classification is not installed next to this skill")
+    mine = SKILL / "scripts" / "pdfparse"
+    names = sorted(p.name for p in mine.glob("*.py"))
+    assert names == sorted(p.name for p in other.glob("*.py"))
+    for name in names:
+        assert (mine / name).read_bytes() == (other / name).read_bytes(), f"pdfparse/{name} differs between the two skills"

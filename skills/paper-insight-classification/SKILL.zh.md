@@ -77,7 +77,7 @@ python3 scripts/prepare_sentences.py <paper.pdf> --references <work>/out/referen
 python3 scripts/fetch_evidence.py <work>/sentences.json --stage1 <work>/labels -o <work>/evidence.json
 ```
 
-只检索观点句用到的文献（arXiv 编号 → OpenAlex → Semantic Scholar）。只有标题相似度 ≥ 0.9 且年份/第一作者不矛盾的记录才会被接受，否则标 `matched=false`，**不会拿相近的另一篇顶替**。没有网络、或手头有被引文献全文时，可按 [references/output-schema.md](references/output-schema.md) 的格式自己写 `evidence.json`（支持 `passages` 正文段落）。跳过这一步也能评分，但置信度会偏低，报告会据实提示。
+只检索观点句用到的文献（arXiv 编号 → OpenAlex → Semantic Scholar）。只有标题相似度 ≥ 0.9（按明确的 arXiv 编号检索时放宽到 ≥ 0.8 或标题互相包含）且年份/第一作者不矛盾的记录才会被接受，否则标 `matched=false`，**不会拿相近的另一篇顶替**。没有网络、或手头有被引文献全文时，可按 [references/output-schema.md](references/output-schema.md) 的格式自己写 `evidence.json`（支持 `passages` 正文段落）。跳过这一步也能评分，但置信度会偏低，报告会据实提示。
 
 ### 4. 生成评分批次
 

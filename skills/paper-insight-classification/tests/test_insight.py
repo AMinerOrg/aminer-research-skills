@@ -237,3 +237,15 @@ def test_profile_is_mixed_when_the_top_dimensions_tie():
               2: {"id": 2, "depth": 2, "breadth": 1, "height": 2, "confidence": "", "rationale": ""}}
     rep = ag.aggregate(data, labels, {1, 2}, scores, {}, None)
     assert rep["overall"]["profile"] == "mixed"
+
+
+def test_bundled_pdfparse_matches_the_other_skill():
+    """pdfparse ships in both paper-reference-extraction and paper-insight-classification; the copies must not drift."""
+    other = SKILL.parent / "paper-reference-extraction" / "scripts" / "pdfparse"
+    if not other.is_dir():
+        pytest.skip("paper-reference-extraction is not installed next to this skill")
+    mine = SKILL / "scripts" / "pdfparse"
+    names = sorted(p.name for p in mine.glob("*.py"))
+    assert names == sorted(p.name for p in other.glob("*.py"))
+    for name in names:
+        assert (mine / name).read_bytes() == (other / name).read_bytes(), f"pdfparse/{name} differs between the two skills"

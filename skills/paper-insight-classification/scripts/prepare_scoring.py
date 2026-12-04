@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Step 2: pick the opinion sentences from the stage-1 labels, attach evidence from the cited references, and write
+"""Step 4: pick the opinion sentences from the stage-1 labels, attach evidence from the cited references, and write
 the stage-2 (three-dimension scoring) batches plus a section digest for section typing.
 
 This prepares InsightEval's Stage 2/3 input: every opinion sentence o_i comes with a set of evidence E_i taken from

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Step 3: merge sentence types, three-dimension scores and section types into a paper-level insight report
+"""Step 7: merge sentence types, three-dimension scores and section types into a paper-level insight report
 (InsightEval Stage 4).
 
 Output:
