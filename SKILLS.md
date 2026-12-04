@@ -2,7 +2,7 @@
 
 [← 返回 README](README.md) · [English](SKILLS.en.md)
 
-当前 `skills/` 下包含以下 26 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
+当前 `skills/` 下包含以下 28 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
 
 **目录**：
 
@@ -69,6 +69,8 @@
 | [`aminer-exp-extraction`](skills/aminer-exp-extraction/SKILL.md) | 从论文 Markdown 抽取实验方法、数据集、指标和结果，输出 JSON | 「从论文 Markdown 抽取方法/数据集/指标」 | 需 BIGMODEL_API_KEY，不用 AMiner Token | Stable |
 | [`scientific-taxonomy`](skills/scientific-taxonomy/SKILL.md) | 将一批论文按标题和摘要整理为层次清晰的分类树（Markdown） | 「将这些论文组织成分类树」 | 可选；仅补全元数据时需要 | Stable |
 | [`paper-source-trace`](skills/paper-source-trace/SKILL.zh.md) | 将论文中的论点追踪到引用来源，解释引用意图，生成引用关系图 | 「将关键论点追踪到引用来源」 | 可选；仅 AMiner 增强时需要 | Stable |
+| [`paper-reference-extraction`](skills/paper-reference-extraction/SKILL.zh.md) | 将论文参考文献整理为有原文依据的结构化记录（标题、作者、年份、出处、DOI/arXiv），定位正文每处引用，标出列而未引与重复条目，导出 JSON / BibTeX / Markdown | 「提取这篇论文的参考文献」「把参考文献转成 BibTeX」 | 不需要；本地运行 | Beta |
+| [`paper-insight-classification`](skills/paper-insight-classification/SKILL.zh.md) | 按 InsightEval 方法评估论文相对被引文献的洞察增量：句子分为背景/引用/观点，观点句做深度/广度/高度三维评分，生成论文级 insight 报告 | 「评估这篇论文的 insight」「抽取观点句并分类」 | 不需要；证据检索走免费学术接口（可选，需联网） | Beta |
 
 **示例提示词**：
 
@@ -76,6 +78,8 @@
 - 从 Markdown 抽取实验（`aminer-exp-extraction`）：读取这篇论文的 Markdown 文件，抽取实验方法、数据集、指标和关键结果，输出为一个 JSON 文件。
 - 整理论文集合（`scientific-taxonomy`）：将这些论文的标题和摘要组织成层次清晰的 Taxonomy，并保存为 taxonomy.md。
 - 追踪论文来源（`paper-source-trace`）：分析这篇 PDF，将每个关键论点追踪到引用上下文和来源，解释引用意图，并生成 Markdown、JSON、SVG 和 HTML 产物。
+- 结构化参考文献（`paper-reference-extraction`）：提取这篇论文的全部参考文献，输出结构化记录，标出列而未引和重复的条目，并导出 BibTeX。
+- 评估论文洞察（`paper-insight-classification`）：给这篇综述的句子分类，把观点句对照它引用的文献从深度、广度、高度打分，并生成 insight 报告。
 
 ## 调研报告
 
@@ -130,6 +134,8 @@
 | 保守核验参考文献，未命中不等于伪造 | `structured-reference-audit` | `pdf-citation-verifier` |
 | 判断引用内容是否忠于被引原文 | `citation-faithfulness` | `pdf-citation-verifier` |
 | 追溯论点来源、引用意图，生成引用图 | `paper-source-trace` | `citation-faithfulness` |
+| 把参考文献列表整理成结构化数据或 BibTeX，不判断真伪 | `paper-reference-extraction` | `pdf-citation-verifier`（它判断参考文献是否存在） |
+| 评估论文相对被引文献多讲了什么（洞察增量） | `paper-insight-classification` | `citation-faithfulness`（它判断引用是否被原文支持） |
 | 核查论文是否可能遗漏直接实验基线 | `baseline-finder` | `aminer-deep-search`（它收集候选论文，不评估基线覆盖） |
 | 核查特定稿件可能遗漏的相关工作 | `related-work-audit` | `aminer-deep-search`（它收集候选论文，不核查稿件书目） |
 | 将 PDF 转换为全文 Markdown | `aminer-pdf-ocr` | `aminer-exp-extraction`（输入已是 Markdown 时才用） |

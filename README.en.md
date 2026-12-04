@@ -3,7 +3,7 @@
   <p>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
     <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.16.0-0969da"></a>
-    <a href="SKILLS.en.md"><img alt="Skills" src="https://img.shields.io/badge/skills-26-0ea5e9"></a>
+    <a href="SKILLS.en.md"><img alt="Skills" src="https://img.shields.io/badge/skills-28-0ea5e9"></a>
     <a href="INSTALL.en.md"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-111827"></a>
     <a href="README.md"><img alt="Language" src="https://img.shields.io/badge/language-English%20%7C%20中文-1f6feb"></a>
   </p>
@@ -61,7 +61,7 @@ The following 8 skills can be used directly in the AMiner web app: click the but
 
 ## Local skills
 
-The other 16 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
+The other 18 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
 
 **Search and discovery** · [Examples and details →](SKILLS.en.md#search-and-discovery)
 
@@ -76,6 +76,8 @@ The other 16 skills run in a local agent (Claude Code, Codex, OpenClaw, and othe
 - [`aminer-exp-extraction`](skills/aminer-exp-extraction/SKILL.md): Extract experiment details from paper Markdown as JSON
 - [`scientific-taxonomy`](skills/scientific-taxonomy/SKILL.md): Organize a set of papers into a hierarchical taxonomy
 - [`paper-source-trace`](skills/paper-source-trace/SKILL.md): Trace claims to cited sources and draw citation maps
+- [`paper-reference-extraction`](skills/paper-reference-extraction/SKILL.md): Turn a paper's references into text-grounded structured records; export JSON / BibTeX
+- [`paper-insight-classification`](skills/paper-insight-classification/SKILL.md): Evaluate how much a paper adds beyond its cited references (InsightEval)
 
 **Research reports** · [Examples and details →](SKILLS.en.md#research-reports)
 

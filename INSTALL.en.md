@@ -93,6 +93,7 @@ Skill scripts need `python3`. Most skills use only the standard library; the fol
 | `deep-research` | matplotlib (report figures) |
 | `sota-finder` | openpyxl (Excel export) |
 | `surveying-paper-benchmarks` | PyMuPDF (PDF parsing; system pdftotext is an alternative; text-only mode uses the standard library) |
+| `paper-reference-extraction` / `paper-insight-classification` | PyMuPDF (PDF layout parsing) |
 | `baseline-finder` | httpx, openai, pypdf |
 | `related-work-audit` | httpx, openai, pypdf |
 

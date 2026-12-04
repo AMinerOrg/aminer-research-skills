@@ -94,6 +94,18 @@
       "strict": false
     },
     {
+      "name": "paper-reference-extraction",
+      "description": "论文参考文献结构化提取：解析论文 PDF/Word/文本，切分参考文献并定位正文每处引用，由 Agent 结构化标题/作者/出处后逐字段做原文依据校验（原文没有的字段一律丢弃），导出 JSON / BibTeX / Markdown，本地运行免 key",
+      "source": "./skills/paper-reference-extraction",
+      "strict": false
+    },
+    {
+      "name": "paper-insight-classification",
+      "description": "论文洞察（Insight）分类（InsightEval 方法）：句子分为背景/引用/观点，观点句对照被引文献证据做 Depth/Breadth/Height 三维评分与洞察等级，章节分为描述/对比/分析，生成论文级 insight 报告（JSON/Markdown/CSV），免 key",
+      "source": "./skills/paper-insight-classification",
+      "strict": false
+    },
+    {
       "name": "aminer-pdf-ocr",
       "description": "PDF OCR 与结构化实验提取：将论文 PDF 提交至 AMiner 开放平台 PDF OCR 异步解析，产出全文 Markdown，并由 Agent 按内置提示词提取实验方法/数据集/指标等结构化信息",
       "source": "./skills/aminer-pdf-ocr",

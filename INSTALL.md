@@ -93,6 +93,7 @@ ln -s ~/ai-skills/aminer-research-skills/skills/aminer-free-academic ~/.codex/sk
 | `deep-research` | matplotlib（报告插图） |
 | `sota-finder` | openpyxl（导出 Excel） |
 | `surveying-paper-benchmarks` | PyMuPDF（PDF 解析，可用系统 pdftotext 替代；纯文本模式仅标准库） |
+| `paper-reference-extraction` / `paper-insight-classification` | PyMuPDF（PDF 版面解析） |
 | `baseline-finder` | httpx、openai、pypdf |
 | `related-work-audit` | httpx、openai、pypdf |
 
