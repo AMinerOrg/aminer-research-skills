@@ -110,7 +110,7 @@ See [references/schema.md](references/schema.md). Each record in `references.jso
 | --- | --- |
 | `scripts/extract_references.py` | Step 1: paper → `references.raw.json` + `entries.txt` (split entries, rule-extracted identifiers, citation statistics) |
 | `scripts/finalize_references.py` | Step 3: merge the agent's fields, check grounding, export JSON / BibTeX / Markdown |
-| `scripts/_common.py` | UTF-8 console output and JSON IO shared by the scripts |
+| `scripts/_common.py` | UTF-8 console output and JSON IO shared by the scripts; identical to the copy in `paper-insight-classification` (keep both in sync) |
 | `scripts/pdfparse/` | Bundled parser, identical to the copy in `paper-insight-classification` (keep both in sync): `parser.py` (layout → sections, paragraphs, reference region), `references.py` (splitting, identifiers, in-text citation linking), `text_utils.py`, `inputs.py` (PDF / DOCX / text), `models.py` |
 | `references/schema.md` | Field-by-field description of every output file |
 | `tests/` | Offline tests (`python3 -m pytest tests -q`) |
@@ -123,6 +123,8 @@ See [references/schema.md](references/schema.md). Each record in `references.jso
 - Nothing is looked up online: whether a record is a real publication is a job for the verification skills.
 
 ## Development
+
+The tests need pytest, which the skill itself does not use (`pip install pytest`).
 
 ```bash
 python3 -m pytest tests -q

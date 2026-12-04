@@ -143,7 +143,7 @@ Give: paper title, sentence-type distribution, number of scored opinion sentence
 | `scripts/prepare_scoring.py` | Step 4: stage-2 scoring batches with evidence, `plan.json`, section digest |
 | `scripts/aggregate_insight.py` | Step 7: paper-level report (JSON / Markdown / CSV) |
 | `scripts/insight_lib.py` | Label-file readers and scoring formulas shared by the scripts |
-| `scripts/_common.py` | UTF-8 console output and JSON IO |
+| `scripts/_common.py` | UTF-8 console output and JSON IO; identical to the copy in `paper-reference-extraction` (keep both in sync) |
 | `scripts/pdfparse/` | Bundled parser, identical to the copy in `paper-reference-extraction` (keep both in sync): sections, paragraphs, back matter, citation linking |
 | `references/rubric.md` | Definitions, edge cases, scoring anchors and worked examples |
 | `references/output-schema.md` | Formats of the label files and the generated files |
@@ -156,7 +156,7 @@ Give: paper title, sentence-type distribution, number of scored opinion sentence
 
 ## Development
 
-Scripts need only the standard library plus PyMuPDF (through the bundled parser in `scripts/pdfparse/`).
+Scripts need only the standard library plus PyMuPDF (through the bundled parser in `scripts/pdfparse/`). The tests also need pytest (`pip install pytest`).
 
 ```bash
 python3 -m pytest tests -q

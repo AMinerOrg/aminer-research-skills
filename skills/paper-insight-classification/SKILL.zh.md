@@ -143,7 +143,7 @@ python3 scripts/aggregate_insight.py <work>/sentences.json --stage1 <work>/label
 | `scripts/prepare_scoring.py` | 第 4 步：带证据的 Stage 2 评分批次、`plan.json`、章节摘要 |
 | `scripts/aggregate_insight.py` | 第 7 步：论文级报告（JSON / Markdown / CSV） |
 | `scripts/insight_lib.py` | 各脚本共用的标注文件读取与评分公式 |
-| `scripts/_common.py` | UTF-8 输出与 JSON 读写 |
+| `scripts/_common.py` | UTF-8 输出与 JSON 读写；与 `paper-reference-extraction` 中的拷贝完全相同（修改时两份需同步） |
 | `scripts/pdfparse/` | 内置解析器，与 `paper-reference-extraction` 中的拷贝完全相同（修改时两份需同步）：章节、段落、附录识别、引用定位 |
 | `references/rubric.md` | 定义、边界情形、评分锚点与示例 |
 | `references/output-schema.md` | 标注文件与生成文件的格式 |
@@ -156,7 +156,7 @@ python3 scripts/aggregate_insight.py <work>/sentences.json --stage1 <work>/label
 
 ## 开发
 
-脚本只依赖标准库和 PyMuPDF（通过内置解析器 `scripts/pdfparse/`）。
+脚本只依赖标准库和 PyMuPDF（通过内置解析器 `scripts/pdfparse/`）。测试另需 pytest（`pip install pytest`）。
 
 ```bash
 python3 -m pytest tests -q

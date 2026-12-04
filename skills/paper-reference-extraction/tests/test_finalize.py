@@ -360,16 +360,17 @@ def test_rule_year_ignores_urls_and_dois():
     assert ref.year == 2021
 
 
-def test_bundled_pdfparse_matches_the_other_skill():
-    """pdfparse ships in both paper-reference-extraction and paper-insight-classification; the copies must not drift."""
-    other = SKILL.parent / "paper-insight-classification" / "scripts" / "pdfparse"
+def test_bundled_code_matches_the_other_skill():
+    """pdfparse/ and _common.py ship in both paper-reference-extraction and paper-insight-classification;
+    the copies must not drift."""
+    other = SKILL.parent / "paper-insight-classification" / "scripts"
     if not other.is_dir():
         pytest.skip("paper-insight-classification is not installed next to this skill")
-    mine = SKILL / "scripts" / "pdfparse"
-    names = sorted(p.name for p in mine.glob("*.py"))
-    assert names == sorted(p.name for p in other.glob("*.py"))
-    for name in names:
-        assert (mine / name).read_bytes() == (other / name).read_bytes(), f"pdfparse/{name} differs between the two skills"
+    mine = SKILL / "scripts"
+    names = sorted(p.name for p in (mine / "pdfparse").glob("*.py"))
+    assert names == sorted(p.name for p in (other / "pdfparse").glob("*.py"))
+    for rel in [f"pdfparse/{n}" for n in names] + ["_common.py"]:
+        assert (mine / rel).read_bytes() == (other / rel).read_bytes(), f"{rel} differs between the two skills"
 
 
 def test_bibtex_omits_an_empty_title():

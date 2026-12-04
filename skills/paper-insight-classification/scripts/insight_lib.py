@@ -28,14 +28,23 @@ _SEC_ALIAS = {
 
 
 # ----------------------------------------------------------------------------- reading
-def read_json_files(paths: list[Path], pattern: str = "*.json") -> list[tuple[Path, object]]:
+def read_json_files(paths: list[Path], warns: list[str], pattern: str = "*.json") -> list[tuple[Path, object]]:
     """Files are read directly; directories are scanned recursively for `pattern`
-    (so stage-1 labels and sections.json can live in the same labels/ directory)."""
+    (so stage-1 labels and sections.json can live in the same labels/ directory).
+    A file that is missing or not valid JSON is skipped with a warning in `warns`."""
     files: list[Path] = []
     for p in paths:
         p = Path(p)
         files.extend(sorted(p.rglob(pattern)) if p.is_dir() else [p])
-    return [(f, json.loads(f.read_text(encoding="utf-8"))) for f in files]
+    out = []
+    for f in files:
+        try:
+            out.append((f, json.loads(f.read_text(encoding="utf-8"))))
+        except json.JSONDecodeError as exc:
+            warns.append(f"{f.name}: not valid JSON ({exc.msg}, line {exc.lineno}); file skipped -- fix and re-run")
+        except (OSError, UnicodeDecodeError) as exc:
+            warns.append(f"{f.name}: cannot be read ({exc}); file skipped")
+    return out
 
 
 def _norm(table: dict[str, str], v) -> str | None:
@@ -53,7 +62,7 @@ def load_stage1(paths: list[Path]) -> tuple[dict[int, str], set[int], list[str]]
     labels: dict[int, str] = {}
     covered: set[int] = set()
     warns: list[str] = []
-    for f, data in read_json_files(paths, "stage1*.json"):
+    for f, data in read_json_files(paths, warns, "stage1*.json"):
         if isinstance(data, list):
             for it in data:
                 t = _norm(_SENT_ALIAS, it.get("type") if isinstance(it, dict) else None)
@@ -113,7 +122,7 @@ def load_scores(paths: list[Path]) -> tuple[dict[int, dict], list[str]]:
     """Each item: {"id", "depth", "breadth", "height", "confidence"?, "rationale"?}; the last item per id wins."""
     scores: dict[int, dict] = {}
     warns: list[str] = []
-    for f, data in read_json_files(paths):
+    for f, data in read_json_files(paths, warns):
         for it in _score_items(data):
             try:
                 i = int(it["id"])
@@ -141,7 +150,7 @@ def load_section_types(paths: list[Path], sections: list[dict]) -> tuple[dict[in
     valid = {s["idx"] for s in sections}
     out: dict[int, str] = {}
     warns: list[str] = []
-    for f, data in read_json_files(paths):
+    for f, data in read_json_files(paths, warns):
         pairs = []
         if isinstance(data, list):
             pairs = [(it.get("idx", it.get("title")), it.get("type")) for it in data if isinstance(it, dict)]

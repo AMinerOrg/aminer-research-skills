@@ -245,16 +245,17 @@ def test_profile_is_mixed_when_the_top_dimensions_tie():
     assert rep["overall"]["profile"] == "mixed"
 
 
-def test_bundled_pdfparse_matches_the_other_skill():
-    """pdfparse ships in both paper-reference-extraction and paper-insight-classification; the copies must not drift."""
-    other = SKILL.parent / "paper-reference-extraction" / "scripts" / "pdfparse"
+def test_bundled_code_matches_the_other_skill():
+    """pdfparse/ and _common.py ship in both paper-reference-extraction and paper-insight-classification;
+    the copies must not drift."""
+    other = SKILL.parent / "paper-reference-extraction" / "scripts"
     if not other.is_dir():
         pytest.skip("paper-reference-extraction is not installed next to this skill")
-    mine = SKILL / "scripts" / "pdfparse"
-    names = sorted(p.name for p in mine.glob("*.py"))
-    assert names == sorted(p.name for p in other.glob("*.py"))
-    for name in names:
-        assert (mine / name).read_bytes() == (other / name).read_bytes(), f"pdfparse/{name} differs between the two skills"
+    mine = SKILL / "scripts"
+    names = sorted(p.name for p in (mine / "pdfparse").glob("*.py"))
+    assert names == sorted(p.name for p in (other / "pdfparse").glob("*.py"))
+    for rel in [f"pdfparse/{n}" for n in names] + ["_common.py"]:
+        assert (mine / rel).read_bytes() == (other / rel).read_bytes(), f"{rel} differs between the two skills"
 
 
 ATOM = """<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>{title}</title><summary>Abstract text.</summary>
@@ -273,3 +274,13 @@ def test_arxiv_lookup_title_check(monkeypatch, ref_title, ok):
     monkeypatch.setattr(fe, "http_get", lambda *a, **k: ATOM.format(title=title))
     cand = fe.from_arxiv({"arxiv": "2303.11366", "title": ref_title})
     assert (cand is not None) == ok
+
+
+def test_malformed_label_file_is_a_warning(tmp_path):
+    (tmp_path / "stage1_001.json").write_text('{"range": [1, 3], "opinion": [2]}', encoding="utf-8")
+    (tmp_path / "stage1_002.json").write_text('{"range": [4, 6], "opinion": [5,]', encoding="utf-8")  # broken JSON
+    labels, covered, warns = ag.load_stage1([tmp_path])
+    assert labels[2] == "opinion" and covered == {1, 2, 3}
+    assert any("stage1_002.json" in w and "not valid JSON" in w for w in warns)
+    scores, warns = ag.load_scores([tmp_path / "missing.json"])
+    assert scores == {} and any("cannot be read" in w for w in warns)
