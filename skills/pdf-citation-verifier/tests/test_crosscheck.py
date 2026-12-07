@@ -279,17 +279,53 @@ def test_refine_recomputes_the_hallucination_ratio(monkeypatch: pytest.MonkeyPat
     assert out["refined_summary"]["downgraded"] == 2
 
 
-def test_refine_updates_filtered_records_when_present(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_refine_never_overwrites_the_filtered_arrays(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The audited copy lives in `refined_records`; the input arrays stay intact."""
     monkeypatch.setitem(
         crosscheck.SOURCES, "crossref",
         _fake_source(_cand("Attention is all you need", ["vaswani"])),
     )
-    payload = _payload([])
+    payload = _payload([_rec(id=9)])
     payload["filtered_records"] = [_rec()]
     payload["filtered_summary"] = {"total": 1, "hallucination_ratio": 1.0}
     out = crosscheck.refine(payload, ["crossref"])
-    assert out["filtered_records"][0]["status"] == "NEEDS_REVIEW"
-    assert out["filtered_summary"]["hallucination_ratio"] == 0.0
+    assert out["refined_summary"]["audited_array"] == "filtered_records"
+    assert out["refined_records"][0]["status"] == "NEEDS_REVIEW"
+    assert out["refined_summary"]["hallucination_ratio"] == 0.0
+    # before side of the comparison
+    assert out["filtered_records"][0]["status"] == "FAKE"
+    assert out["filtered_summary"]["hallucination_ratio"] == 1.0
+    assert out["details"]["records"][0]["status"] == "FAKE"
+
+
+def test_refine_never_overwrites_details_records(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(
+        crosscheck.SOURCES, "crossref",
+        _fake_source(_cand("Attention is all you need", ["vaswani"])),
+    )
+    out = crosscheck.refine(_payload([_rec()]), ["crossref"])
+    assert out["refined_summary"]["audited_array"] == "details.records"
+    assert out["refined_records"][0]["status"] == "NEEDS_REVIEW"
+    assert out["details"]["records"][0]["status"] == "FAKE"
+    assert out["refined_records"][0]["cross_index"]["original_status"] == "FAKE"
+
+
+def test_reason_follows_the_language_flag(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(
+        crosscheck.SOURCES, "crossref",
+        _fake_source(_cand("Attention is all you need", ["vaswani"])),
+    )
+    zh = crosscheck.refine(_payload([_rec()]), ["crossref"], 0, "zh")
+    en = crosscheck.refine(_payload([_rec()]), ["crossref"], 0, "en")
+    zh_reason = zh["refined_records"][0]["cross_index"]["reason"]
+    en_reason = en["refined_records"][0]["cross_index"]["reason"]
+    assert "AMiner" in zh_reason and "收录" in zh_reason
+    assert en_reason.isascii() and "indexed by" in en_reason
+
+
+def test_record_list_labels_the_source_array() -> None:
+    records, key = crosscheck.record_list({"details": {"records": [_rec()]}})
+    assert key == "details.records" and len(records) == 1
 
 
 def test_record_list_prefers_filtered_records() -> None:

@@ -22,12 +22,17 @@ Design contract:
   disjoint author set is reported as `author_swap` and keeps its original
   verdict -- copying a real title while swapping authors is the one pattern that
   must stay flagged.
+- Never mutates the input payload. Audited records (with the relaxed `status`)
+  are written to `refined_records`, and every one of them keeps its pre-audit
+  verdict in `cross_index.original_status`, so the "before" side of the
+  comparison is always available.
 
 Usage::
 
     python3 scripts/crosscheck.py --input result.json
     python3 scripts/crosscheck.py --input result.json --output result.refined.json
     python3 scripts/crosscheck.py --input result.json --sources crossref
+    python3 scripts/crosscheck.py --input result.json --lang en
 
 No third-party dependencies: standard library only.
 """
@@ -57,6 +62,60 @@ USER_AGENT = (
 REQUEST_TIMEOUT = 20
 RETRY_BACKOFF = 2.0
 ROWS = 3
+
+# `reason` strings and the terminal summary end up in user-facing output, so they
+# follow the same language routing as `render_report.py --lang`.
+LANG = "zh"
+
+REASONS = {
+    "has_url": (
+        "carries a URL; left to the website-citation pass",
+        "有 URL，交给 website-citation pass",
+    ),
+    "coverage_boundary": (
+        "points to a non-paper resource (%s); missing from a paper index proves nothing",
+        "指向非论文型资源（%s）；索引未收录不代表不存在",
+    ),
+    "no_identifier": (
+        "no usable title, nothing to query",
+        "缺标题，无法检索",
+    ),
+    "sources_failed": (
+        "every index was unreachable; not re-checked in this run",
+        "数据源全部不可达，本次无法复核",
+    ),
+    "no_hit": (
+        "neither Crossref nor OpenAlex returned a hit",
+        "Crossref / OpenAlex 均未命中",
+    ),
+    "no_similar": (
+        "no candidate title is similar enough; verdict kept",
+        "候选记录与标题均不相似，维持原判",
+    ),
+    "below_threshold": (
+        "best title similarity %.2f < %.2f; verdict kept",
+        "最高标题相似度 %.2f < %.2f，维持原判",
+    ),
+    "no_authors": (
+        "title matches (%.2f) but the candidate has no author field, so an author "
+        "swap cannot be ruled out",
+        "标题高度一致（%.2f），但候选缺作者字段，无法排除作者调包",
+    ),
+    "author_swap": (
+        "title matches but the author sets are disjoint - author swap, verdict kept",
+        "标题一致但作者集合完全不重合——作者调包，维持判假",
+    ),
+    "downgraded": (
+        "indexed by %s (title %.2f, authors overlap); missing from AMiner does not "
+        "mean missing",
+        "已被 %s 收录（标题 %.2f、作者重合），AMiner 未收录不等于不存在",
+    ),
+}
+
+
+def _reason(key: str, lang: str, *args: object) -> str:
+    template = REASONS[key][0 if lang == "en" else 1]
+    return template % args if args else template
 
 # 标题相似度门槛。低于此值不算命中，宁可保留原判也不放宽。
 TITLE_MATCH = 0.85
@@ -391,11 +450,19 @@ SOURCES = {
 # Re-verification
 # --------------------------------------------------------------------------
 def record_list(payload: dict) -> tuple[list[dict], str]:
-    """Find the record array, preferring the post-filter one."""
+    """Find the record array, preferring the post-filter one.
+
+    Returns the array and a descriptive label used as `refined_summary.audited_array`,
+    so a reader can tell which array was audited without opening the file.
+    """
     details = payload.get("details") or {}
-    for key, container in (("filtered_records", payload), ("records", details), ("records", payload)):
-        if isinstance(container.get(key), list):
-            return container[key], key
+    for value, label in (
+        (payload.get("filtered_records"), "filtered_records"),
+        (details.get("records"), "details.records"),
+        (payload.get("records"), "records"),
+    ):
+        if isinstance(value, list):
+            return value, label
     return [], ""
 
 
@@ -420,14 +487,14 @@ def _query_text(rec: dict) -> str:
     return " ".join(bits)
 
 
-def crosscheck_record(rec: dict, sources: list[str]) -> dict:
+def crosscheck_record(rec: dict, sources: list[str], lang: str = LANG) -> dict:
     """Return the `cross_index` block for one record (never mutates `rec`)."""
     raw = rec.get("raw") or ""
     block: dict = {"checked": False, "original_status": rec.get("status")}
 
     urls = find_urls(raw)
     if urls:
-        block.update(skipped="has_url", reason="有 URL，交给 website-citation pass")
+        block.update(skipped="has_url", reason=_reason("has_url", lang))
         return block
     cov = coverage_kind(raw)
     if cov:
@@ -437,14 +504,14 @@ def crosscheck_record(rec: dict, sources: list[str]) -> dict:
             checked=False,
             outcome="coverage_boundary",
             refined_status="NEEDS_REVIEW",
-            reason="指向非论文型资源（%s）；索引未收录不代表不存在" % cov,
+            reason=_reason("coverage_boundary", lang, cov),
         )
         return block
 
     doi = extract_doi(raw)
     query = _query_text(rec)
     if not doi and not query:
-        block.update(skipped="no_identifier", reason="缺标题，无法检索")
+        block.update(skipped="no_identifier", reason=_reason("no_identifier", lang))
         return block
 
     candidates: list[Candidate] = []
@@ -471,11 +538,11 @@ def crosscheck_record(rec: dict, sources: list[str]) -> dict:
             block.update(
                 checked=False,
                 skipped="sources_failed",
-                reason="数据源全部不可达，本次无法复核",
+                reason=_reason("sources_failed", lang),
                 errors=errors,
             )
         else:
-            block.update(checked=True, outcome="no_match", reason="Crossref / OpenAlex 均未命中")
+            block.update(checked=True, outcome="no_match", reason=_reason("no_hit", lang))
         return block
 
     declared = _declared_authors(rec)
@@ -488,7 +555,7 @@ def crosscheck_record(rec: dict, sources: list[str]) -> dict:
     if best is None:
         block.update(checked=True, outcome="no_match",
                      refined_status=rec.get("status"),
-                     reason="候选记录与标题均不相似，维持原判")
+                     reason=_reason("no_similar", lang))
         return block
 
     block.update(
@@ -500,25 +567,25 @@ def crosscheck_record(rec: dict, sources: list[str]) -> dict:
 
     if best_score < TITLE_MATCH:
         block.update(outcome="no_match", refined_status=rec.get("status"),
-                     reason="最高标题相似度 %.2f < %.2f，维持原判" % (best_score, TITLE_MATCH))
+                     reason=_reason("below_threshold", lang, best_score, TITLE_MATCH))
         return block
 
     if not best.authors:
         block.update(outcome="downgraded", refined_status="NEEDS_REVIEW", author_overlap=None,
-                     reason="标题高度一致（%.2f），但候选缺作者字段，无法排除作者调包" % best_score)
+                     reason=_reason("no_authors", lang, best_score))
         return block
 
     overlap = author_overlap(declared, best.authors)
     block["author_overlap"] = round(overlap, 4)
     if overlap <= 0:
         block.update(outcome="author_swap", refined_status=rec.get("status"),
-                     reason="标题一致但作者集合完全不重合——作者调包，维持判假")
+                     reason=_reason("author_swap", lang))
         return block
 
     block.update(
         outcome="downgraded",
         refined_status="NEEDS_REVIEW",
-        reason="已被 %s 收录（标题 %.2f、作者重合），AMiner 未收录不等于不存在" % (best.source, best_score),
+        reason=_reason("downgraded", lang, best.source, best_score),
     )
     return block
 
@@ -538,7 +605,7 @@ def recount(records: list[dict]) -> dict:
     }
 
 
-def refine(payload: dict, sources: list[str], max_records: int = 0) -> dict:
+def refine(payload: dict, sources: list[str], max_records: int = 0, lang: str = LANG) -> dict:
     """Return a copy of `payload` with `cross_index` / `refined_records` added."""
     records, source_key = record_list(payload)
     refined: list[dict] = []
@@ -554,7 +621,7 @@ def refine(payload: dict, sources: list[str], max_records: int = 0) -> dict:
             refined.append(item)
             continue
         budget -= 1
-        block = crosscheck_record(rec, sources)
+        block = crosscheck_record(rec, sources, lang)
         item["cross_index"] = block
         outcome, skipped = block.get("outcome"), block.get("skipped")
         if block.get("checked"):
@@ -579,17 +646,18 @@ def refine(payload: dict, sources: list[str], max_records: int = 0) -> dict:
             source_errors[name] = err
         refined.append(item)
 
+    # The original payload stays comparable field by field: the audited records
+    # live in `refined_records` only, and each of them keeps its pre-audit verdict
+    # in `cross_index.original_status`. Overwriting `details.records` or
+    # `filtered_records` here would silently destroy the "before" side of the
+    # comparison the report builds on, so it is deliberately never done.
     out = json.loads(json.dumps(payload))
-    if source_key == "filtered_records":
-        out["filtered_records"] = refined
-        out["filtered_summary"] = recount(refined)
-    else:
-        out.setdefault("details", {})["records"] = refined
     out["refined_records"] = refined
     out["refined_summary"] = recount(refined)
     out["refined_summary"].update(
         {
             "original": recount(records),
+            "audited_array": source_key,
             "downgraded": stats["downgraded"],
             "coverage_boundary": stats["coverage_boundary"],
             "author_swap_flagged": stats["author_swap"],
@@ -604,13 +672,17 @@ def refine(payload: dict, sources: list[str], max_records: int = 0) -> dict:
     )
     if stats["sources_failed"]:
         out["refined_summary"]["note"] = (
+            "Some records could not be re-checked because every index was "
+            "unreachable. They keep their original verdict - do not read that as "
+            "confirmed fake."
+            if lang == "en" else
             "有记录因数据源不可达未能复核，保持原判；不要把这种情况当作「已确认为假」。"
         )
     return out
 
 
 def main() -> int:
-    global REQUEST_TIMEOUT
+    global REQUEST_TIMEOUT, LANG
     parser = argparse.ArgumentParser(
         description="Re-verify FAKE / LIKELY_FAKE references against Crossref and OpenAlex, "
                     "downgrading the ones that exist but are missing from AMiner."
@@ -623,10 +695,13 @@ def main() -> int:
                         help="Cap how many suspect records to re-check (0 = all).")
     parser.add_argument("--timeout", type=int, default=REQUEST_TIMEOUT,
                         help="Per-request timeout in seconds (default 20).")
+    parser.add_argument("--lang", choices=["zh", "en"], default="zh",
+                        help="Language for `reason` strings and the terminal summary (default zh).")
     parser.add_argument("--version", action="version", version="%(prog)s " + VERSION)
     args = parser.parse_args()
 
     REQUEST_TIMEOUT = max(1, args.timeout)
+    LANG = args.lang
 
     try:
         with open(args.input, "r", encoding="utf-8") as f:
@@ -645,7 +720,7 @@ def main() -> int:
               % (", ".join(unknown), ", ".join(SOURCES)), file=sys.stderr)
         return 2
 
-    out = refine(payload, sources, args.max_records)
+    out = refine(payload, sources, args.max_records, args.lang)
 
     out_path = args.output
     if not out_path:
@@ -658,19 +733,39 @@ def main() -> int:
     summary = out["refined_summary"]
     original = summary["original"]
     print("crosscheck v%s  %s" % (VERSION, os.path.basename(out_path)))
-    print("  可疑记录复核 %d 条：降级 %d（其中覆盖边界 %d），作者调包 %d，未命中 %d，跳过 %d，源失败 %d"
-          % (summary["checked"], summary["downgraded"], summary["coverage_boundary"],
-             summary["author_swap_flagged"], summary["no_match"], summary["skipped"],
-             summary["sources_failed"]))
-    print("  假引用比例 %.2f%% → %.2f%%（%d/%d → %d/%d）"
-          % (original["hallucination_ratio"] * 100,
-             summary["hallucination_ratio"] * 100,
-             original["counts_by_status"].get("FAKE", 0) + original["counts_by_status"].get("LIKELY_FAKE", 0),
-             original["total"],
-             summary["counts_by_status"].get("FAKE", 0) + summary["counts_by_status"].get("LIKELY_FAKE", 0),
-             summary["total"]))
-    if summary["source_errors"]:
-        print("  数据源异常：%s" % "; ".join(sorted(summary["source_errors"].values())))
+    if args.lang == "en":
+        print("  re-checked %d suspect record(s): %d downgraded (%d coverage boundary), "
+              "%d author swap, %d no match, %d skipped, %d source failure(s)"
+              % (summary["checked"], summary["downgraded"], summary["coverage_boundary"],
+                 summary["author_swap_flagged"], summary["no_match"], summary["skipped"],
+                 summary["sources_failed"]))
+        print("  fake ratio %.2f%% -> %.2f%% (%d/%d -> %d/%d)"
+              % (original["hallucination_ratio"] * 100,
+                 summary["hallucination_ratio"] * 100,
+                 original["counts_by_status"].get("FAKE", 0) + original["counts_by_status"].get("LIKELY_FAKE", 0),
+                 original["total"],
+                 summary["counts_by_status"].get("FAKE", 0) + summary["counts_by_status"].get("LIKELY_FAKE", 0),
+                 summary["total"]))
+        if summary["source_errors"]:
+            print("  source errors: %s" % "; ".join(sorted(summary["source_errors"].values())))
+        print("  records audited: %s -> refined_records (original payload untouched)"
+              % summary["audited_array"])
+    else:
+        print("  可疑记录复核 %d 条：降级 %d（其中覆盖边界 %d），作者调包 %d，未命中 %d，跳过 %d，源失败 %d"
+              % (summary["checked"], summary["downgraded"], summary["coverage_boundary"],
+                 summary["author_swap_flagged"], summary["no_match"], summary["skipped"],
+                 summary["sources_failed"]))
+        print("  假引用比例 %.2f%% → %.2f%%（%d/%d → %d/%d）"
+              % (original["hallucination_ratio"] * 100,
+                 summary["hallucination_ratio"] * 100,
+                 original["counts_by_status"].get("FAKE", 0) + original["counts_by_status"].get("LIKELY_FAKE", 0),
+                 original["total"],
+                 summary["counts_by_status"].get("FAKE", 0) + summary["counts_by_status"].get("LIKELY_FAKE", 0),
+                 summary["total"]))
+        if summary["source_errors"]:
+            print("  数据源异常：%s" % "; ".join(sorted(summary["source_errors"].values())))
+        print("  复核后的记录写在 refined_records（%s），原始 payload 未改动"
+              % summary["audited_array"])
     return 0
 
 

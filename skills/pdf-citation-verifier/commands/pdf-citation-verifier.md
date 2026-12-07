@@ -91,14 +91,22 @@ Add flags only for values the user explicitly provided:
 
 ### 4. Cross-index re-check
 
-AMiner under-covers Chinese-language journals, monographs, standards and very recent preprints, and reports them as `LIKELY_FAKE` / `FAKE`. When `details.records[]` exists and `--output` was used, re-check the suspect records before presenting anything:
+AMiner under-covers Chinese-language journals, monographs, standards and very recent preprints, and reports them as `LIKELY_FAKE` / `FAKE`. When `--output` was used, re-check the suspect records before presenting anything. Feed it the output of the previous pass, not the raw `result.json`:
+
+| Input | Use when |
+|---|---|
+| `<dir>/report.website_verified.json` | the URL pass ran (step 2/3) — preferred |
+| `<dir>/report.filtered.json` | the local non-reference filter ran but the URL pass did not |
+| `<dir>/result.json` | neither pass produced a file (no `--output`, or nothing to filter) |
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/crosscheck.py" \
-  --input "<result-json>" --output "<same-dir>/report.refined.json"
+  --input "<dir>/report.website_verified.json" \
+  --output "<dir>/report.refined.json" --lang en
 ```
 
 - The script only relaxes verdicts (`FAKE` / `LIKELY_FAKE` → `NEEDS_REVIEW`). It never escalates, and it leaves records alone when they carry a URL or point at a dataset / software / standard registration.
+- Audited records land in `refined_records`; the arrays you fed in keep their original values, so the "before" numbers are still there to compare against. Pass `--lang en` so `reason` strings and the terminal summary match the rest of this flow.
 - Present both ratios — `refined_summary.original.hallucination_ratio` and `refined_summary.hallucination_ratio` — plus every `downgraded` / `coverage_boundary` record with its evidence (index, matched title, DOI).
 - If `refined_summary.sources_failed > 0`, say those records were not re-checked this run and keep their original verdict. Never present them as confirmed fakes.
 - Skip this step when no `--output` file exists. Never re-implement the matching by hand.
@@ -199,14 +207,22 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/verify_pdf.py" \
 
 ### 4. 跨库复核
 
-AMiner 对中文期刊、专著、标准与刚上线的预印本覆盖不足，这些会落成 `LIKELY_FAKE` / `FAKE`。只要 `details.records[]` 存在且用了 `--output`，就在展示之前先复核一遍：
+AMiner 对中文期刊、专著、标准与刚上线的预印本覆盖不足，这些会落成 `LIKELY_FAKE` / `FAKE`。只要用了 `--output`，就在展示之前先复核一遍。输入要取**上一轮 pass 的产物**，不要直接把原始 `result.json` 喂进来：
+
+| 输入 | 使用时机 |
+|---|---|
+| `<目录>/report.website_verified.json` | URL pass 跑过（第 2/3 步）——优先 |
+| `<目录>/report.filtered.json` | 跑了本地非引用筛查、但没跑 URL pass |
+| `<目录>/result.json` | 前两轮都没落文件（没给 `--output`，或没有可筛的记录） |
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/crosscheck.py" \
-  --input "<result-json>" --output "<同目录>/report.refined.json"
+  --input "<目录>/report.website_verified.json" \
+  --output "<同目录>/report.refined.json"
 ```
 
 - 脚本只降不升（`FAKE` / `LIKELY_FAKE` → `NEEDS_REVIEW`）；带 URL 的记录、以及指向数据集 / 软件 / 标准登记的记录，一律不动。
+- 复核结果写在 `refined_records`，你传进去的数组保持原值，降级前的数字随时可比。中文流程用默认 `--lang zh`；英文流程加 `--lang en`，`reason` 与终端摘要会跟着切换。
 - 两个比例都要展示——`refined_summary.original.hallucination_ratio` 与 `refined_summary.hallucination_ratio`——并把每条 `downgraded` / `coverage_boundary` 记录连证据（索引源、匹配标题、DOI）一起列出。
 - 若 `refined_summary.sources_failed > 0`，说明这些记录本次没有复核、维持原判，**不能**当成已确认伪造。
 - 没有 `--output` 文件时跳过这一步；不要自己手写匹配逻辑。

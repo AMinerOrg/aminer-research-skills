@@ -1,0 +1,6 @@
+# Test-only dependencies. Runtime needs nothing beyond requirements.txt
+# (crosscheck.py is standard library only).
+#
+#   python3 -m pip install -r tests/requirements-dev.txt
+#   python3 -m pytest tests -q
+pytest>=7.0

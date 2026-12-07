@@ -52,7 +52,8 @@ Skill 返回这个记录加上 `job_id`，用户后续可凭 `job_id` 再次查�
 - `scripts/verify_pdf.py`——HTTP 客户端：上传 → 轮询 → 拆封信封后打印结果记录。
 - `scripts/crosscheck.py`——对 FAKE 记录回查 Crossref / OpenAlex，把确实存在的降级（仅标准库）。
 - `scripts/render_report.py`——把结果 JSON 渲染成自包含 HTML 报告卡（仅标准库）。
-- `tests/test_crosscheck.py`——跨库复核判定口径的离线单测。
+- `tests/`——离线单测：跨库复核判定口径（`test_crosscheck.py`）与报告契约（`test_render_report.py`）。
+- `tests/requirements-dev.txt`——仅测试用依赖（`pytest`）；运行时除 `requirements.txt` 外不需要额外安装。
 - `requirements.txt`——Python 依赖（`requests`，仅 `verify_pdf.py` 使用）。
 
 ## Pre-flight 检查
@@ -267,9 +268,11 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_report.py" \
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/crosscheck.py" \
-  --input "<result-json-path>" \
-  --output "<same-dir>/report.refined.json"
+  --input "<目录>/report.website_verified.json" \
+  --output "<同目录>/report.refined.json"
 ```
+
+输入取上一轮 pass 的产物：URL pass 跑过就用 `.website_verified.json`，否则用 `.filtered.json`，两者都没有才用原始 `result.json`。`--lang` 默认 `zh`，与本文一致；英文流程加 `--lang en`，`reason` 与终端摘要会一并切换。
 
 以下情况脚本会跳过该记录（`status` 保持不变）并说明原因：
 
@@ -282,11 +285,12 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/crosscheck.py" \
 | 情况 | `outcome` | 之后 `status` |
 |---|---|---|
 | 标题相似度 ≥ 0.85 且至少一个作者姓氏重合 | `downgraded` | `NEEDS_REVIEW` |
+| 标题相似度 ≥ 0.85，但候选记录完全没有作者字段 | `downgraded`（`author_overlap: null`） | `NEEDS_REVIEW` |
 | 标题相似度 ≥ 0.85 但作者集合完全不重合 | `author_swap` | 维持原判（`FAKE` 仍是 `FAKE`） |
 | 最高标题相似度 < 0.85 | `no_match` | 维持原判 |
 | 记录指向数据集 / 软件 / 标准 / 机构的 DOI | `coverage_boundary` | `NEEDS_REVIEW` |
 
-`author_swap` 这一行最关键：照抄真实标题、把作者换掉，是唯一必须继续标红的模式，所以作者不重合永远不放宽。
+`author_swap` 这一行最关键：照抄真实标题、把作者换掉，是唯一必须继续标红的模式，所以作者不重合永远不放宽。缺作者字段那一行是有意的例外：Crossref 与 OpenAlex 都会偶发整段缺作者，此时以标题为准——只降到 `NEEDS_REVIEW`，不是 `VERIFIED`，仍然需要人看一眼。
 
 匹配细节（信任一次结果之前值得知道）：
 
@@ -295,12 +299,12 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/crosscheck.py" \
 - **标识符优先**。`raw` 里有 DOI 就直接查，只有 DOI 落空才退回标题检索。
 - **覆盖边界**。Zenodo、figshare、Dryad、OSF 的 DOI 前缀离线识别，因为这些登记在 DataCite，永远不会出现在 Crossref。
 
-每条被复核的记录会多一个 `cross_index` 块（`outcome`、`score`、`author_overlap`、`evidence{source,title,doi,url,year}`、`reason`），payload 顶层新增：
+每条被复核的记录会多一个 `cross_index` 块（`original_status`、`outcome`、`score`、`author_overlap`、`evidence{source,title,doi,url,year}`、`reason`），payload 顶层新增：
 
-- `refined_records`——全部记录，必要时已放宽 `status`。
-- `refined_summary`——`total`、`counts_by_status`、`hallucination_ratio`，外加 `original`（服务端原始计数）、`downgraded`、`coverage_boundary`、`author_swap_flagged`、`no_match`、`skipped`、`sources_failed`、`sources`、`source_errors`。
+- `refined_records`——全部记录，必要时已放宽 `status`。这是唯一带复核后判定的数组。
+- `refined_summary`——`total`、`counts_by_status`、`hallucination_ratio`，外加 `original`（服务端原始计数）、`audited_array`（本次审的是哪个数组：`details.records` 或 `filtered_records`）、`downgraded`、`coverage_boundary`、`author_swap_flagged`、`no_match`、`skipped`、`sources_failed`、`sources`、`source_errors`。
 
-原始 payload 不做任何修改：`summary`、`details.records`、`filtered_summary`、`website_summary` 都保持原值，读的人随时能对比降级前后。
+输入的 payload 不会被改动：`summary`、`details.records`、`filtered_records`、`filtered_summary`、`website_summary` 都保持原值，读的人随时能对比降级前后；每条记录降级前的判定也留在 `cross_index.original_status` 里。`render_report.py` 优先读 `refined_records`，这样头部比例和逐条判定才不会互相矛盾。
 
 输出文件约定：`--output` 缺省为 `<input>.refined.json`。
 

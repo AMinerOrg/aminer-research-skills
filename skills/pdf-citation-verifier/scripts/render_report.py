@@ -183,7 +183,13 @@ def build_html(payload: dict[str, Any], lang: str) -> str:
         )
     refined_html = f'<div class="note">{_esc(refined_note)}</div>' if refined_note else ""
 
-    records = (payload.get("details") or {}).get("records") or []
+    # crosscheck.py 只写 refined_summary / refined_records，被复核的原始数组保持原值。
+    # 逐条表必须跟着复核后的记录走，否则头部数字（复核后）与表里状态（复核前）对不上。
+    records = (
+        payload.get("refined_records")
+        or (payload.get("details") or {}).get("records")
+        or []
+    )
     focus = [r for r in records if r.get("status") in ("FAKE", "LIKELY_FAKE", "NEEDS_REVIEW")]
     focus.sort(key=lambda r: STATUS_ORDER.index(r.get("status", "NEEDS_REVIEW")), reverse=True)
 

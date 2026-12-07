@@ -52,7 +52,8 @@ The skill returns that record plus the `job_id` so the user can re-poll later.
 - `scripts/verify_pdf.py` — HTTP client: upload → poll → print the unwrapped result record.
 - `scripts/crosscheck.py` — re-queries Crossref / OpenAlex for FAKE records and downgrades the ones that do exist (stdlib only).
 - `scripts/render_report.py` — renders the result JSON into a self-contained HTML report card (stdlib only).
-- `tests/test_crosscheck.py` — offline tests for the cross-index verdict policy.
+- `tests/` — offline tests: the cross-index verdict policy (`test_crosscheck.py`) and the report contract (`test_render_report.py`).
+- `tests/requirements-dev.txt` — test-only dependency (`pytest`); runtime needs nothing beyond `requirements.txt`.
 - `requirements.txt` — Python dependencies (`requests`, used only by `verify_pdf.py`).
 
 ## Pre-flight
@@ -267,9 +268,11 @@ Run it with the bundled script — do not hand-roll the matching:
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/crosscheck.py" \
-  --input "<result-json-path>" \
-  --output "<same-dir>/report.refined.json"
+  --input "<dir>/report.website_verified.json" \
+  --output "<same-dir>/report.refined.json" --lang en
 ```
+
+Pass `--lang en` in this flow so `reason` strings and the terminal summary match the rest of the English output (`--lang zh` is the default, and matches `SKILL.zh.md`). Feed it the output of the previous pass — `.website_verified.json` when the URL pass ran, otherwise `.filtered.json`, otherwise the raw `result.json`.
 
 The script leaves a record untouched (and reports why) when:
 
@@ -282,11 +285,12 @@ Policy in one line: **this pass only relaxes, it never escalates.**
 | Situation | `outcome` | `status` afterwards |
 |---|---|---|
 | Title similarity ≥ 0.85 and at least one author surname overlaps | `downgraded` | `NEEDS_REVIEW` |
+| Title similarity ≥ 0.85, candidate carries no author field at all | `downgraded` (`author_overlap: null`) | `NEEDS_REVIEW` |
 | Title similarity ≥ 0.85 but the author sets are disjoint | `author_swap` | unchanged (`FAKE` stays `FAKE`) |
 | Best title similarity < 0.85 | `no_match` | unchanged |
 | Record points at a dataset / software / standard / institutional DOI | `coverage_boundary` | `NEEDS_REVIEW` |
 
-The `author_swap` row is the one that matters: copying a real title while inventing the authors is the single pattern that must stay flagged, so an author mismatch never relaxes a verdict.
+The `author_swap` row is the one that matters: copying a real title while inventing the authors is the single pattern that must stay flagged, so an author mismatch never relaxes a verdict. The missing-author row is the deliberate exception: Crossref and OpenAlex both occasionally omit authors entirely, and in that case the title alone is taken as sufficient — it relaxes to `NEEDS_REVIEW`, not to `VERIFIED`, so a human still looks.
 
 Matching details worth knowing before you trust a run:
 
@@ -295,12 +299,12 @@ Matching details worth knowing before you trust a run:
 - **Identifier first.** A DOI in `raw` is looked up directly; title search only runs when the identifier misses.
 - **Coverage boundary.** Dataset and software DOI prefixes (Zenodo, figshare, Dryad, OSF) are recognised without a network call, because those registrations live in DataCite and can never appear in Crossref.
 
-Each re-checked record gains a `cross_index` block (`outcome`, `score`, `author_overlap`, `evidence{source,title,doi,url,year}`, `reason`), and the payload gains:
+Each re-checked record gains a `cross_index` block (`original_status`, `outcome`, `score`, `author_overlap`, `evidence{source,title,doi,url,year}`, `reason`), and the payload gains:
 
-- `refined_records` — every record, with `status` relaxed where applicable.
-- `refined_summary` — `total`, `counts_by_status`, `hallucination_ratio`, plus `original` (the untouched server counts), `downgraded`, `coverage_boundary`, `author_swap_flagged`, `no_match`, `skipped`, `sources_failed`, `sources`, `source_errors`.
+- `refined_records` — every record, with `status` relaxed where applicable. This is the only array that carries post-audit verdicts.
+- `refined_summary` — `total`, `counts_by_status`, `hallucination_ratio`, plus `original` (the untouched server counts), `audited_array` (which input array was audited: `details.records` or `filtered_records`), `downgraded`, `coverage_boundary`, `author_swap_flagged`, `no_match`, `skipped`, `sources_failed`, `sources`, `source_errors`.
 
-The original payload is never mutated: `summary`, `details.records`, `filtered_summary` and `website_summary` keep their values, so a reader can always compare before and after.
+The input payload is never mutated: `summary`, `details.records`, `filtered_records`, `filtered_summary` and `website_summary` all keep their values, so a reader can always compare before and after. The `status` each record had before the audit is also kept per record in `cross_index.original_status`. `render_report.py` prefers `refined_records`, which is what keeps the header ratio and the per-record table from disagreeing.
 
 Output file convention: `--output` defaults to `<input>.refined.json`.
 
