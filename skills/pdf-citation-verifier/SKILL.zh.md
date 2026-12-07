@@ -6,7 +6,7 @@ author: AMiner
 contact: report@aminer.cn
 description: >
   [激活条件] 当用户提供论文 PDF（文件路径或上传），并要求核验、审计、检查参考文献是否为真实存在的文献时使用——例如"检查这篇论文的参考文献有没有伪造"、"找出虚假引用"、"验证 bibliography"。
-  [适用场景] 把 PDF 上传到 AMiner pdf-citation-verifier 服务，轮询异步作业并返回每条参考文献的判定（REAL / LIKELY_REAL / NEEDS_REVIEW / LIKELY_FAKE / FAKE）以及整体是否存在 hallucination 的结论。
+  [适用场景] 把 PDF 上传到 AMiner pdf-citation-verifier 服务，轮询异步作业并返回每条参考文献的判定（REAL / LIKELY_REAL / NEEDS_REVIEW / LIKELY_FAKE / FAKE）以及整体是否存在 hallucination 的结论。随后对每条 FAKE / LIKELY_FAKE 记录再用 Crossref 与 OpenAlex 复核一遍，AMiner 未收录但确实存在的文献降级为 NEEDS_REVIEW，而不是直接报成伪造。
   [路由规则] 不要用于普通论文检索、学者查询、引用意图分析或引用图谱构建——这些场景应改用 aminer-academic-search、aminer-free-academic 或 paper-source-trace。本 Skill 只判断"引用是否真实存在"。
 homepage: https://github.com/AMinerOrg/aminer-research-skills/tree/main/skills/pdf-citation-verifier
 metadata:
@@ -50,8 +50,11 @@ Skill 返回这个记录加上 `job_id`，用户后续可凭 `job_id` 再次查�
 - `SKILL.md` / `SKILL.zh.md`——英文 / 中文 Skill 定义（本文件）。
 - `commands/pdf-citation-verifier.md`——slash command 入口。
 - `scripts/verify_pdf.py`——HTTP 客户端：上传 → 轮询 → 拆封信封后打印结果记录。
+- `scripts/crosscheck.py`——对 FAKE 记录回查 Crossref / OpenAlex，把确实存在的降级（仅标准库）。
 - `scripts/render_report.py`——把结果 JSON 渲染成自包含 HTML 报告卡（仅标准库）。
-- `requirements.txt`——Python 依赖（`requests`）。
+- `tests/`——离线单测：跨库复核判定口径（`test_crosscheck.py`）与报告契约（`test_render_report.py`）。
+- `tests/requirements-dev.txt`——仅测试用依赖（`pytest`）；运行时除 `requirements.txt` 外不需要额外安装。
+- `requirements.txt`——Python 依赖（`requests`，仅 `verify_pdf.py` 使用）。
 
 ## Pre-flight 检查
 
@@ -156,6 +159,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/verify_pdf.py" \
 - 如果 `details.records[]` 存在（自动从 `urls.result` 拉的），逐条列出 FAKE / LIKELY_FAKE / NEEDS_REVIEW 的 `title`、`first_author`、`year`、`key_reasons`，省得用户去点会过期的 OSS 链接
 - 响应里的 `urls.report` / `urls.result` 链接，需要附注会在 `url_expire_seconds` 后过期
 - 若存在 `website_records[]`，逐条列出 `raw` 前 80 字符、可达 URL 与原始 `status`；然后展示 `website_summary`（`total_website_citations`、`adjusted_hallucination_ratio`）。明确说明：`adjusted_hallucination_ratio` 排除了网站型引用，原始 `hallucination_ratio` 仍保留在 payload 顶层
+- 若存在 `refined_summary`，**两个比例都要报**——服务端 `original.hallucination_ratio` 与复核后的比例——并逐条列出 `outcome` 为 `downgraded` 或 `coverage_boundary` 的记录及其证据（索引源、匹配标题、DOI）。要讲清楚：降级意味着「需要人看一眼」，不等于「已核实为真」。若 `sources_failed > 0`，说明这些记录本次未复核、维持原判
 - 完整 JSON 要么 `--output` 落盘，要么直接回显给用户，不要静默丢弃。
 
 ## HTML 报告卡
@@ -253,3 +257,55 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_report.py" \
 - 没有 `--output` 时，不新建文件；只在最终回答中呈现。
 
 **不要**修改服务端返回的 `hallucination_ratio` 与 `counts_by_status`。所有网站感知的统计只放在 `website_summary` 里。
+
+## 跨库复核（Cross-Index Re-verification）
+
+第三个 pass，放在 URL pass 之后。AMiner SearchPro 是单一论文索引：中文期刊、专著、标准、地方出版物、最近几周才上线的预印本常常不在库里，而「不在库」会被判成 `LIKELY_FAKE` / `FAKE`。这个 pass 用 Crossref 与 OpenAlex（都公开、都免 key）回查这批记录，确认文献确实存在的就把判定**降下来**。
+
+与 URL pass 不同，这个 pass **会**改 `status`。URL 可达只证明那个页面存在，不证明引用真实；独立书目索引里标题与作者都对上，才证明这篇文献存在。这个不对称正是只有它能放宽判定的原因。
+
+用随附脚本跑，不要自己手搓匹配：
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/crosscheck.py" \
+  --input "<目录>/report.website_verified.json" \
+  --output "<同目录>/report.refined.json"
+```
+
+输入取上一轮 pass 的产物：URL pass 跑过就用 `.website_verified.json`，否则用 `.filtered.json`，两者都没有才用原始 `result.json`。`--lang` 默认 `zh`，与本文一致；英文流程加 `--lang en`，`reason` 与终端摘要会一并切换。
+
+以下情况脚本会跳过该记录（`status` 保持不变）并说明原因：
+
+- `raw` 里已有 URL（`skipped: "has_url"`）——归 URL pass 管；
+- 没有可用标题（`skipped: "no_identifier"`）；
+- 两个索引都不可达（`skipped: "sources_failed"`）——此时结果里 `sources_failed > 0`，必须说「本次无法复核」，**不能**说「已确认为假」。
+
+口径一句话：**只降不升。**
+
+| 情况 | `outcome` | 之后 `status` |
+|---|---|---|
+| 标题相似度 ≥ 0.85 且至少一个作者姓氏重合 | `downgraded` | `NEEDS_REVIEW` |
+| 标题相似度 ≥ 0.85，但候选记录完全没有作者字段 | `downgraded`（`author_overlap: null`） | `NEEDS_REVIEW` |
+| 标题相似度 ≥ 0.85 但作者集合完全不重合 | `author_swap` | 维持原判（`FAKE` 仍是 `FAKE`） |
+| 最高标题相似度 < 0.85 | `no_match` | 维持原判 |
+| 记录指向数据集 / 软件 / 标准 / 机构的 DOI | `coverage_boundary` | `NEEDS_REVIEW` |
+
+`author_swap` 这一行最关键：照抄真实标题、把作者换掉，是唯一必须继续标红的模式，所以作者不重合永远不放宽。缺作者字段那一行是有意的例外：Crossref 与 OpenAlex 都会偶发整段缺作者，此时以标题为准——只降到 `NEEDS_REVIEW`，不是 `VERIFIED`，仍然需要人看一眼。
+
+匹配细节（信任一次结果之前值得知道）：
+
+- **词序有守卫**。`Is Attention All You Need?` 与 `Attention Is All You Need` 词全同，却是两篇论文；命中要求存在一段连续相同词串，覆盖较短标题至少 75%。
+- **词级前缀算同一篇**。副标题被省略（`BERT: Pre-training of Deep Bidirectional Transformers` 对同一标题带 `for Language Understanding`）仍是同一篇，照样命中。
+- **标识符优先**。`raw` 里有 DOI 就直接查，只有 DOI 落空才退回标题检索。
+- **覆盖边界**。Zenodo、figshare、Dryad、OSF 的 DOI 前缀离线识别，因为这些登记在 DataCite，永远不会出现在 Crossref。
+
+每条被复核的记录会多一个 `cross_index` 块（`original_status`、`outcome`、`score`、`author_overlap`、`evidence{source,title,doi,url,year}`、`reason`），payload 顶层新增：
+
+- `refined_records`——全部记录，必要时已放宽 `status`。这是唯一带复核后判定的数组。
+- `refined_summary`——`total`、`counts_by_status`、`hallucination_ratio`，外加 `original`（服务端原始计数）、`audited_array`（本次审的是哪个数组：`details.records` 或 `filtered_records`）、`downgraded`、`coverage_boundary`、`author_swap_flagged`、`no_match`、`skipped`、`sources_failed`、`sources`、`source_errors`。
+
+输入的 payload 不会被改动：`summary`、`details.records`、`filtered_records`、`filtered_summary`、`website_summary` 都保持原值，读的人随时能对比降级前后；每条记录降级前的判定也留在 `cross_index.original_status` 里。`render_report.py` 优先读 `refined_records`，这样头部比例和逐条判定才不会互相矛盾。
+
+输出文件约定：`--output` 缺省为 `<input>.refined.json`。
+
+降级不是免责。它的意思是「需要人工核一下」，不是「已核实为真」，所以复核后的比例必须与服务端原始比例并排呈现，不能替换掉原始比例。

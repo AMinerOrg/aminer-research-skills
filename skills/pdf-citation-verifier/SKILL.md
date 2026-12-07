@@ -6,7 +6,7 @@ author: AMiner
 contact: report@aminer.cn
 description: >
   [Activation] Use this skill when the user provides a paper PDF (file path or upload) and asks to verify, audit, or fact-check its references / citations / bibliography — e.g. "check whether the references in this PDF are hallucinated", "find fake citations", "verify the bibliography".
-  [Capability] Uploads the PDF to the AMiner pdf-citation-verifier service, polls the asynchronous job, and returns a per-reference classification (REAL / LIKELY_REAL / NEEDS_REVIEW / LIKELY_FAKE / FAKE) plus an overall hallucination summary.
+  [Capability] Uploads the PDF to the AMiner pdf-citation-verifier service, polls the asynchronous job, and returns a per-reference classification (REAL / LIKELY_REAL / NEEDS_REVIEW / LIKELY_FAKE / FAKE) plus an overall hallucination summary. Every FAKE / LIKELY_FAKE record is then re-checked against Crossref and OpenAlex, so a reference that AMiner simply does not index is downgraded to NEEDS_REVIEW instead of being reported as fabricated.
   [Routing] Do NOT use for general paper search, scholar lookup, citation-intent analysis, or building a citation graph — use aminer-academic-search, aminer-free-academic, or paper-source-trace instead. This skill only verifies whether references actually exist.
 homepage: https://github.com/AMinerOrg/aminer-research-skills/tree/main/skills/pdf-citation-verifier
 metadata:
@@ -50,8 +50,11 @@ The skill returns that record plus the `job_id` so the user can re-poll later.
 - `SKILL.md` / `SKILL.zh.md` — English / Chinese skill definitions (this file).
 - `commands/pdf-citation-verifier.md` — slash command entry.
 - `scripts/verify_pdf.py` — HTTP client: upload → poll → print the unwrapped result record.
+- `scripts/crosscheck.py` — re-queries Crossref / OpenAlex for FAKE records and downgrades the ones that do exist (stdlib only).
 - `scripts/render_report.py` — renders the result JSON into a self-contained HTML report card (stdlib only).
-- `requirements.txt` — Python dependencies (`requests`).
+- `tests/` — offline tests: the cross-index verdict policy (`test_crosscheck.py`) and the report contract (`test_render_report.py`).
+- `tests/requirements-dev.txt` — test-only dependency (`pytest`); runtime needs nothing beyond `requirements.txt`.
+- `requirements.txt` — Python dependencies (`requests`, used only by `verify_pdf.py`).
 
 ## Pre-flight
 
@@ -156,6 +159,7 @@ After the script returns, summarize the result for the user with at minimum:
 - If `details.records[]` is present (auto-fetched from `urls.result`), list each FAKE / LIKELY_FAKE / NEEDS_REVIEW record's `title`, `first_author`, `year`, and `key_reasons` so the user does not have to follow the 5-minute OSS link
 - Any `urls.report` / `urls.result` links from the response, with a note that they may expire after `url_expire_seconds`
 - If `website_records[]` is present, list each entry's `raw` (first ~80 chars), the reachable URL(s), and its original `status`; then show `website_summary` (`total_website_citations`, `adjusted_hallucination_ratio`). Explicitly note that `adjusted_hallucination_ratio` excludes website-type citations and that the original `hallucination_ratio` is still in the payload.
+- If `refined_summary` is present, report **both** ratios — the server's `original.hallucination_ratio` and the refined one — and list every record whose `outcome` is `downgraded` or `coverage_boundary` together with its evidence (index, matched title, DOI). Say plainly that a downgrade means "needs a human look", not "verified real". If `sources_failed > 0`, state that those records were not re-checked this run and keep their original verdict.
 - The full JSON should be either saved (via `--output`) or echoed back to the user, never silently dropped.
 
 ## HTML Report Card
@@ -253,3 +257,55 @@ Output file conventions (mirror the Non-Reference filter):
 - If no `--output`, do not create new files; only surface the results in the reply.
 
 Do NOT change the server-side `hallucination_ratio` or `counts_by_status`. All website-aware numbers live in `website_summary` only.
+
+## Cross-Index Re-verification
+
+Third and last pass, run after the URL pass. AMiner SearchPro is a single paper index: Chinese-language journals, monographs, standards, regional publications, and preprints posted in the last few weeks are frequently absent, and absent records come back as `LIKELY_FAKE` / `FAKE`. This pass re-queries Crossref and OpenAlex — both public and key-free — for exactly those records, and lowers the verdict when the reference demonstrably exists somewhere else.
+
+Unlike the URL pass, this pass **does** change `status`. A reachable URL proves a page exists, not that the reference is real; a title-and-author match in an independent bibliographic index proves the work exists. That asymmetry is why only this pass may relax a verdict.
+
+Run it with the bundled script — do not hand-roll the matching:
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/crosscheck.py" \
+  --input "<dir>/report.website_verified.json" \
+  --output "<same-dir>/report.refined.json" --lang en
+```
+
+Pass `--lang en` in this flow so `reason` strings and the terminal summary match the rest of the English output (`--lang zh` is the default, and matches `SKILL.zh.md`). Feed it the output of the previous pass — `.website_verified.json` when the URL pass ran, otherwise `.filtered.json`, otherwise the raw `result.json`.
+
+The script leaves a record untouched (and reports why) when:
+
+- it already carries a URL in `raw` (`skipped: "has_url"`) — the URL pass owns those;
+- it has no usable title (`skipped: "no_identifier"`);
+- both indexes are unreachable (`skipped: "sources_failed"`) — the run then reports `sources_failed > 0` and you must say the result is **not verifiable this run**, never "confirmed fake".
+
+Policy in one line: **this pass only relaxes, it never escalates.**
+
+| Situation | `outcome` | `status` afterwards |
+|---|---|---|
+| Title similarity ≥ 0.85 and at least one author surname overlaps | `downgraded` | `NEEDS_REVIEW` |
+| Title similarity ≥ 0.85, candidate carries no author field at all | `downgraded` (`author_overlap: null`) | `NEEDS_REVIEW` |
+| Title similarity ≥ 0.85 but the author sets are disjoint | `author_swap` | unchanged (`FAKE` stays `FAKE`) |
+| Best title similarity < 0.85 | `no_match` | unchanged |
+| Record points at a dataset / software / standard / institutional DOI | `coverage_boundary` | `NEEDS_REVIEW` |
+
+The `author_swap` row is the one that matters: copying a real title while inventing the authors is the single pattern that must stay flagged, so an author mismatch never relaxes a verdict. The missing-author row is the deliberate exception: Crossref and OpenAlex both occasionally omit authors entirely, and in that case the title alone is taken as sufficient — it relaxes to `NEEDS_REVIEW`, not to `VERIFIED`, so a human still looks.
+
+Matching details worth knowing before you trust a run:
+
+- **Word order is guarded.** `Is Attention All You Need?` shares every token with `Attention Is All You Need` but is a different paper. A hit requires a contiguous run of identical tokens covering at least 75% of the shorter title.
+- **Word-level prefix counts.** A dropped subtitle (`BERT: Pre-training of Deep Bidirectional Transformers` vs the same title `for Language Understanding`) is the same work and still matches.
+- **Identifier first.** A DOI in `raw` is looked up directly; title search only runs when the identifier misses.
+- **Coverage boundary.** Dataset and software DOI prefixes (Zenodo, figshare, Dryad, OSF) are recognised without a network call, because those registrations live in DataCite and can never appear in Crossref.
+
+Each re-checked record gains a `cross_index` block (`original_status`, `outcome`, `score`, `author_overlap`, `evidence{source,title,doi,url,year}`, `reason`), and the payload gains:
+
+- `refined_records` — every record, with `status` relaxed where applicable. This is the only array that carries post-audit verdicts.
+- `refined_summary` — `total`, `counts_by_status`, `hallucination_ratio`, plus `original` (the untouched server counts), `audited_array` (which input array was audited: `details.records` or `filtered_records`), `downgraded`, `coverage_boundary`, `author_swap_flagged`, `no_match`, `skipped`, `sources_failed`, `sources`, `source_errors`.
+
+The input payload is never mutated: `summary`, `details.records`, `filtered_records`, `filtered_summary` and `website_summary` all keep their values, so a reader can always compare before and after. The `status` each record had before the audit is also kept per record in `cross_index.original_status`. `render_report.py` prefers `refined_records`, which is what keeps the header ratio and the per-record table from disagreeing.
+
+Output file convention: `--output` defaults to `<input>.refined.json`.
+
+A downgrade is not an acquittal. It means "this needs a human", not "this is real", and the refined ratio must always be presented next to the server's original one rather than replacing it.

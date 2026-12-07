@@ -45,6 +45,7 @@ LABELS = {
         "flagged_fmt": "其中 {n} 条 大概率是编造的，需要重点当心",
         "flagged_none": "没有发现大概率编造的引用",
         "ratio_label": "假引用占比",
+        "refined_note": "已用 Crossref / OpenAlex 复核：{n} 条降级为待复核，假引用占比 {before} → {after}",
         "focus": "重点看这几条（可疑 / 需人工确认的）",
         "col_verdict": "结论",
         "col_citation": "这条引用写的是",
@@ -73,6 +74,7 @@ LABELS = {
         "flagged_fmt": "{n} of them are probably fabricated — review carefully",
         "flagged_none": "No probably-fabricated citations found",
         "ratio_label": "fake ratio",
+        "refined_note": "Re-checked against Crossref / OpenAlex: {n} downgraded to needs-review, fake ratio {before} → {after}",
         "focus": "Review these (suspicious / needs human check)",
         "col_verdict": "Verdict",
         "col_citation": "The citation says",
@@ -156,16 +158,38 @@ def _confidence_word(confidence: Any, status: str, lang: str) -> str:
 def build_html(payload: dict[str, Any], lang: str) -> str:
     labels = LABELS[lang]
     summary = payload.get("summary") or {}
+    refined = payload.get("refined_summary") or {}
     overall = summary.get("overall") or {}
-    counts: dict[str, int] = overall.get("counts_by_status") or {}
-    total = summary.get("total") or sum(counts.values()) or 0
-    ratio = overall.get("hallucination_ratio")
-    if ratio is None and total:
-        ratio = (counts.get("FAKE", 0) + counts.get("LIKELY_FAKE", 0)) / total
+    # crosscheck.py 只写 refined_summary，服务端 summary 保持原样；
+    # 有复核结果时报告以后者为准，否则数字会和逐条判定对不上。
+    if refined.get("counts_by_status"):
+        counts: dict[str, int] = dict(refined["counts_by_status"])
+        total = refined.get("total") or sum(counts.values()) or 0
+        ratio = refined.get("hallucination_ratio")
+    else:
+        counts = overall.get("counts_by_status") or {}
+        total = summary.get("total") or sum(counts.values()) or 0
+        ratio = overall.get("hallucination_ratio")
+        if ratio is None and total:
+            ratio = (counts.get("FAKE", 0) + counts.get("LIKELY_FAKE", 0)) / total
     ratio_pct = f"{(ratio or 0) * 100:.1f}%"
     flagged_n = counts.get("FAKE", 0) + counts.get("LIKELY_FAKE", 0)
 
-    records = (payload.get("details") or {}).get("records") or []
+    refined_note = ""
+    if refined.get("downgraded"):
+        before = (refined.get("original") or {}).get("hallucination_ratio") or 0
+        refined_note = labels["refined_note"].format(
+            n=refined["downgraded"], before=f"{before * 100:.1f}%", after=ratio_pct
+        )
+    refined_html = f'<div class="note">{_esc(refined_note)}</div>' if refined_note else ""
+
+    # crosscheck.py 只写 refined_summary / refined_records，被复核的原始数组保持原值。
+    # 逐条表必须跟着复核后的记录走，否则头部数字（复核后）与表里状态（复核前）对不上。
+    records = (
+        payload.get("refined_records")
+        or (payload.get("details") or {}).get("records")
+        or []
+    )
     focus = [r for r in records if r.get("status") in ("FAKE", "LIKELY_FAKE", "NEEDS_REVIEW")]
     focus.sort(key=lambda r: STATUS_ORDER.index(r.get("status", "NEEDS_REVIEW")), reverse=True)
 
@@ -269,6 +293,7 @@ def build_html(payload: dict[str, Any], lang: str) -> str:
   .ov h2 {{ font-size: 24px; }}
   .ov .flag {{ margin-top: 6px; font-size: 15px; }}
   .ov .flag b {{ color: #dc2626; }}
+  .ov .note {{ margin-top: 8px; font-size: 12px; color: #667085; }}
   .ratio {{ text-align: right; }}
   .ratio .num {{ font-size: 46px; font-weight: 800; color: #dc2626; line-height: 1; }}
   .ratio .lbl {{ color: #98a2b3; font-size: 13px; margin-top: 4px; }}
@@ -308,6 +333,7 @@ def build_html(payload: dict[str, Any], lang: str) -> str:
       <div>
         <h2>{_esc(labels["checked_fmt"].format(total=total))}</h2>
         <div class="flag">{flagged_line.replace(str(flagged_n), f"<b>{flagged_n}</b>", 1) if flagged_n else _esc(flagged_line)}</div>
+        {refined_html}
       </div>
       <div class="ratio">
         <div class="num">{_esc(ratio_pct)}</div>
