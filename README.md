@@ -16,11 +16,11 @@
     <a href="https://www.weibo.com/u/1870858943"><img alt="微博" src="https://img.shields.io/badge/微博-AMiner学术头条-E6162D?logo=sinaweibo&logoColor=white"></a>
   </p>
   <p>
-    <a href="https://www.aminer.cn/">在线网站</a>
+    <a href="https://www.aminer.cn/open/docs">AMiner数据API</a>
+    · <a href="https://www.aminer.cn/">官方网站</a>
     · <a href="#在线使用科研工作流技能">在线使用</a>
     · <a href="SKILLS.md">技能目录</a>
     · <a href="INSTALL.md">安装指南</a>
-    · <a href="https://www.aminer.cn/open/docs">AMiner数据API</a>
     · <a href="README.en.md">English</a>
   </p>
   <p>

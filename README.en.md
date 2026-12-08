@@ -16,11 +16,11 @@
     <a href="https://www.weibo.com/u/1870858943"><img alt="Weibo" src="https://img.shields.io/badge/Weibo-AMiner学术头条-E6162D?logo=sinaweibo&logoColor=white"></a>
   </p>
   <p>
-    <a href="https://www.aminer.cn/">Website</a>
+    <a href="https://www.aminer.cn/open/docs">AMiner Data API</a>
+    · <a href="https://www.aminer.cn/">Official Website</a>
     · <a href="#use-online-research-workflow-skills">Use online</a>
     · <a href="SKILLS.en.md">Skill Catalog</a>
     · <a href="INSTALL.en.md">Installation</a>
-    · <a href="https://www.aminer.cn/open/docs">AMiner Data API</a>
     · <a href="README.md">中文</a>
   </p>
   <p>
