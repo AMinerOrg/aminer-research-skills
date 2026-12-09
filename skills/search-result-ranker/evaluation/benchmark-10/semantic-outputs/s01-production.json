@@ -1,0 +1,155 @@
+{
+  "schema_version": "semantic-1.0",
+  "request_id": "s01-production",
+  "mode": "semantic_postprocess",
+  "ranked_results": [
+    {
+      "rank": 1,
+      "id": "a",
+      "title": "Synthetic Atlas Reranker",
+      "url": "https://example.org/atlas?utm_source=fixture#readme",
+      "merged_candidate_ids": [
+        "a-mirror"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "b",
+      "title": "Synthetic Birch Reranker",
+      "url": "https://example.org/b",
+      "merged_candidate_ids": []
+    },
+    {
+      "rank": 3,
+      "id": "c",
+      "title": "Synthetic Cedar Reranker",
+      "url": "https://example.org/c",
+      "merged_candidate_ids": []
+    },
+    {
+      "rank": 4,
+      "id": "f",
+      "title": "Synthetic Thin Listing",
+      "url": "https://example.org/f",
+      "merged_candidate_ids": []
+    }
+  ],
+  "review_required": [
+    {
+      "id": "e",
+      "reason_codes": [
+        "constraint_unknown:0:review"
+      ]
+    }
+  ],
+  "excluded_results": [
+    {
+      "id": "d",
+      "reason_codes": [
+        "constraint_failed:0"
+      ]
+    }
+  ],
+  "recommendation_reason": "Atlas leads with deployment instructions, versioned releases, and test reports; its clean URL represents both Atlas entries. Birch's CPU scoring service and operating history make it a more direct deployment fit than Cedar's multilingual library, though Cedar offers resource measurements and integration tests. The thin listing ranks last because it provides no operational evidence. The missing license needs review, and GPL-3.0-only is outside the allowlist.",
+  "warnings": [],
+  "audit": {
+    "request_hash": "a796ef23671d038b219ad0f0438cf87203efbd19855618ccc2f6d16fbbe48ff7",
+    "agent_ranking_hash": "84ca84234233c31cadc0ffc2df678f9ae8e7bf5d2699574f00eb174696f927f9",
+    "filters": [
+      {
+        "id": "d",
+        "status": "exclude",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "license",
+            "state": "fail"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "status": "review",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "license",
+            "state": "unknown"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "status": "pass",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "license",
+            "state": "pass"
+          }
+        ]
+      },
+      {
+        "id": "a-mirror",
+        "status": "pass",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "license",
+            "state": "pass"
+          }
+        ]
+      },
+      {
+        "id": "f",
+        "status": "pass",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "license",
+            "state": "pass"
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "status": "pass",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "license",
+            "state": "pass"
+          }
+        ]
+      },
+      {
+        "id": "a",
+        "status": "pass",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "license",
+            "state": "pass"
+          }
+        ]
+      }
+    ],
+    "deduplication": [
+      {
+        "representative_id": "a",
+        "merged_id": "a-mirror",
+        "method": "canonical_url",
+        "similarity": 1.0,
+        "conflicting_fields": []
+      }
+    ],
+    "unranked_eligible_ids": [],
+    "agent_order_representatives": [
+      "a",
+      "b",
+      "c",
+      "f"
+    ],
+    "heuristic_reranking_applied": false
+  }
+}

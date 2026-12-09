@@ -1,0 +1,8 @@
+include SKILL.md README.md requirements.txt
+recursive-include schemas *.json
+recursive-include config *.json
+recursive-include references *.md
+recursive-include scripts *.py
+recursive-include examples *.json
+recursive-include evaluation *.json *.md *.csv *.tsv *.txt *.jsonl
+recursive-include tests *.py

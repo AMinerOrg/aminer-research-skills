@@ -1,0 +1,12 @@
+{
+  "case_id": "s03-news",
+  "ranked_ids": [
+    "n-new",
+    "n-old"
+  ],
+  "review_ids": [
+    "n-future"
+  ],
+  "excluded_ids": [],
+  "reason": "n-new reports documented transit changes one day before the as-of date. n-old documents relevant changes from two years earlier. n-future requires review because its publication date falls after the as-of date and its content provides no usable freshness evidence."
+}

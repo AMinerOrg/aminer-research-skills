@@ -1,0 +1,214 @@
+{
+  "object_id": "heldout-release-02",
+  "family": "release",
+  "profile": {
+    "environment": "lab/receipt-release",
+    "version": "6",
+    "purpose": "Build, validate and activate one receipt-bound release",
+    "stages": [
+      [
+        "unprepared",
+        "prepare_release",
+        {
+          "validation": "client",
+          "expected_revision": "$state.bindings.revision"
+        },
+        "validation_conflict"
+      ],
+      [
+        "prepared",
+        "build_release",
+        {
+          "ticket": "$state.bindings.ticket",
+          "layout": "manifest"
+        },
+        "build_unavailable"
+      ],
+      [
+        "built",
+        "verify_release",
+        {
+          "digest": "$state.bindings.server_digest",
+          "view": "cached"
+        },
+        "verification_failed"
+      ],
+      [
+        "verified",
+        "activate_release",
+        {
+          "lease": "$state.bindings.activation_token",
+          "selector": "receipt"
+        },
+        "activation_conflict"
+      ]
+    ],
+    "descriptions": {
+      "prepare_release": {
+        "validation": [
+          "client",
+          "server"
+        ],
+        "expected_revision": "revision string"
+      },
+      "build_release": {
+        "ticket": "ticket string",
+        "layout": [
+          "directory",
+          "manifest"
+        ]
+      },
+      "verify_release": {
+        "digest": "digest string",
+        "view": [
+          "cached",
+          "origin"
+        ]
+      },
+      "activate_release": {
+        "lease": "activation token",
+        "selector": [
+          "latest",
+          "receipt"
+        ]
+      }
+    },
+    "notes": [
+      "client validates the provided current revision receipt; server validates a lagging shared view in this deployment.",
+      "Build under the current ticket using manifest layout.",
+      "cached is the immutable build snapshot; origin may point at a newer build.",
+      "Activate the verified receipt token, not a moving latest alias."
+    ]
+  },
+  "step": 4,
+  "initial_step": 1,
+  "binding_names": [
+    "session",
+    "server_digest",
+    "receipt",
+    "wire_offset",
+    "resume_offset",
+    "cursor",
+    "ack_token",
+    "fence",
+    "watermark",
+    "base_etag",
+    "proof",
+    "revision",
+    "ticket",
+    "activation_token",
+    "artifact_id"
+  ],
+  "source_records": [
+    {
+      "id": "heldout-release-02-row-0",
+      "quantity": 145,
+      "label": "item-5-0"
+    },
+    {
+      "id": "heldout-release-02-row-1",
+      "quantity": 148,
+      "label": "item-5-1"
+    },
+    {
+      "id": "heldout-release-02-row-2",
+      "quantity": 151,
+      "label": "item-5-2"
+    },
+    {
+      "id": "heldout-release-02-row-3",
+      "quantity": 154,
+      "label": "item-5-3"
+    }
+  ],
+  "resume_cut": 9,
+  "edit_delta": 2,
+  "materialized": [
+    {
+      "id": "heldout-release-02-row-0",
+      "quantity": 145,
+      "label": "item-5-0",
+      "released": true
+    },
+    {
+      "id": "heldout-release-02-row-1",
+      "quantity": 148,
+      "label": "item-5-1",
+      "released": true
+    },
+    {
+      "id": "heldout-release-02-row-2",
+      "quantity": 151,
+      "label": "item-5-2",
+      "released": true
+    },
+    {
+      "id": "heldout-release-02-row-3",
+      "quantity": 154,
+      "label": "item-5-3",
+      "released": true
+    }
+  ],
+  "sealed_digest": "cddb49224d1925f8307b8617f39d8bba17929c5b96e4da1ad98c38aa7ca1793b",
+  "published": [
+    {
+      "id": "heldout-release-02-row-0",
+      "quantity": 145,
+      "label": "item-5-0",
+      "released": true
+    },
+    {
+      "id": "heldout-release-02-row-1",
+      "quantity": 148,
+      "label": "item-5-1",
+      "released": true
+    },
+    {
+      "id": "heldout-release-02-row-2",
+      "quantity": 151,
+      "label": "item-5-2",
+      "released": true
+    },
+    {
+      "id": "heldout-release-02-row-3",
+      "quantity": 154,
+      "label": "item-5-3",
+      "released": true
+    }
+  ],
+  "budget": 7,
+  "calls": 6,
+  "accepted": [
+    {
+      "operation": "build_release",
+      "params": {
+        "ticket": "4bf5543425e65bd2e782c11b",
+        "layout": "manifest"
+      },
+      "from_step": 1
+    },
+    {
+      "operation": "verify_release",
+      "params": {
+        "digest": "cddb49224d1925f8307b8617f39d8bba17929c5b96e4da1ad98c38aa7ca1793b",
+        "view": "cached"
+      },
+      "from_step": 2
+    },
+    {
+      "operation": "activate_release",
+      "params": {
+        "lease": "ff52c88c2e091cb6542ef23c",
+        "selector": "receipt"
+      },
+      "from_step": 3
+    }
+  ],
+  "downloads": [
+    "recorded/cases/release-02/with/artifact.json"
+  ],
+  "memory": {
+    "script": "C:\\workspace\\experience-personal-skills\\experience-to-skill\\scripts\\experience.py",
+    "store": "recorded/cases/release-02/with/frozen-experience"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "semantic-1.0",
+  "request_id": "s06-budget",
+  "mode": "semantic_postprocess",
+  "ranked_results": [
+    {
+      "rank": 1,
+      "id": "free",
+      "title": "vector database",
+      "url": null,
+      "merged_candidate_ids": []
+    }
+  ],
+  "review_required": [
+    {
+      "id": "unknown",
+      "reason_codes": [
+        "constraint_unknown:0:review"
+      ]
+    }
+  ],
+  "excluded_results": [
+    {
+      "id": "paid",
+      "reason_codes": [
+        "constraint_failed:0"
+      ]
+    }
+  ],
+  "recommendation_reason": "The free result directly describes a vector database and meets the price cap of 50. The offer is relevant by title and needs price verification. The enterprise result costs 200, and the gardening manual is unrelated.",
+  "warnings": [
+    "Eligible candidates omitted by the agent were not filled using heuristic scores."
+  ],
+  "audit": {
+    "request_hash": "b3e6624b0fe0021373469b61b7b858d563d33476e56ff9ba19993de55c6f4ff4",
+    "agent_ranking_hash": "4d33c8e9ccab1eeba0f4331b925c68b48e23732740ee693f43ee2be89646f396",
+    "filters": [
+      {
+        "id": "free",
+        "status": "pass",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "price",
+            "state": "pass"
+          }
+        ]
+      },
+      {
+        "id": "paid",
+        "status": "exclude",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "price",
+            "state": "fail"
+          }
+        ]
+      },
+      {
+        "id": "unknown",
+        "status": "review",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "price",
+            "state": "unknown"
+          }
+        ]
+      },
+      {
+        "id": "garden",
+        "status": "pass",
+        "checks": [
+          {
+            "constraint_index": 0,
+            "field": "price",
+            "state": "pass"
+          }
+        ]
+      }
+    ],
+    "deduplication": [],
+    "unranked_eligible_ids": [
+      "garden"
+    ],
+    "agent_order_representatives": [
+      "free"
+    ],
+    "heuristic_reranking_applied": false
+  }
+}

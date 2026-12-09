@@ -1,0 +1,14 @@
+{
+  "id": "example-timeout-001",
+  "scope": {"environment": "example-project/export-service", "version": "demo-v1", "permissions": ["export"]},
+  "goal": "Illustrative only: determine whether an export request created a task",
+  "steps": [{
+    "before": ["Illustrative only: no known task ID for the request"],
+    "action": "Submit an export request with a stable request identifier",
+    "after": ["The client reported a timeout"],
+    "unknowns": ["Whether the server created a task"]
+  }],
+  "outcome": "unknown",
+  "verification": {"passed": null, "observations": ["No server-side task query has been performed"]},
+  "source": "Fictional template; replace every example observation with actual accessible evidence"
+}

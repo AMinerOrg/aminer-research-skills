@@ -1,0 +1,57 @@
+{
+  "schema_version": "semantic-1.0",
+  "request_id": "s07-chinese",
+  "mode": "semantic_postprocess",
+  "ranked_results": [
+    {
+      "rank": 1,
+      "id": "zh-guide",
+      "title": "向量检索教程",
+      "url": null,
+      "merged_candidate_ids": []
+    },
+    {
+      "rank": 2,
+      "id": "zh-partial",
+      "title": "检索简介",
+      "url": null,
+      "merged_candidate_ids": []
+    }
+  ],
+  "review_required": [],
+  "excluded_results": [],
+  "recommendation_reason": "zh-guide 直接讲解向量检索的相似度、索引和评估，最符合教程需求。zh-partial 介绍基本的文本检索，可作为入门背景。zh-noise 讲解烹饪，与查询无关。",
+  "warnings": [
+    "Eligible candidates omitted by the agent were not filled using heuristic scores."
+  ],
+  "audit": {
+    "request_hash": "7ec565bf3fc09158579eefb8c76f8e7c884efc3420b898ae24d62affe59ef173",
+    "agent_ranking_hash": "9b429baa94fe0b56f11b2a7281d2a4daef31cfbfe96a0075a612f6750eaf1737",
+    "filters": [
+      {
+        "id": "zh-guide",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "id": "zh-partial",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "id": "zh-noise",
+        "status": "pass",
+        "checks": []
+      }
+    ],
+    "deduplication": [],
+    "unranked_eligible_ids": [
+      "zh-noise"
+    ],
+    "agent_order_representatives": [
+      "zh-guide",
+      "zh-partial"
+    ],
+    "heuristic_reranking_applied": false
+  }
+}

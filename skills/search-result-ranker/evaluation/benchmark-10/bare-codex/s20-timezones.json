@@ -1,0 +1,11 @@
+{
+  "case_id": "s20-timezones",
+  "ranked_ids": [
+    "equal"
+  ],
+  "review_ids": [],
+  "excluded_ids": [
+    "late"
+  ],
+  "reason": "The +08:00 timestamp for equal matches the inclusive UTC cutoff. The timestamp for late is one hour past the cutoff."
+}

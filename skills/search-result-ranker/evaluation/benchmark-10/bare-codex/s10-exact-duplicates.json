@@ -1,0 +1,12 @@
+{
+  "case_id": "s10-exact-duplicates",
+  "ranked_ids": [
+    "copy-a"
+  ],
+  "review_ids": [],
+  "excluded_ids": [
+    "copy-b",
+    "other"
+  ],
+  "reason": "copy-a directly matches the query. copy-b has the same title and content as copy-a. other covers gardening."
+}

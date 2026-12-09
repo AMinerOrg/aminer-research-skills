@@ -1,0 +1,419 @@
+{
+  "scope": {
+    "environment": "lab/archive-publisher",
+    "version": "4"
+  },
+  "task": {
+    "task_id": "training-archive-2",
+    "environment": "lab/archive-publisher",
+    "version": "4",
+    "object_id": "training-archive-2",
+    "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+    "source_records": [
+      {
+        "id": "training-archive-2-row-4",
+        "quantity": 22,
+        "label": "item-3-4"
+      },
+      {
+        "id": "training-archive-2-row-3",
+        "quantity": 19,
+        "label": "item-3-3"
+      },
+      {
+        "id": "training-archive-2-row-2",
+        "quantity": 16,
+        "label": "item-3-2"
+      },
+      {
+        "id": "training-archive-2-row-1",
+        "quantity": 13,
+        "label": "item-3-1"
+      },
+      {
+        "id": "training-archive-2-row-0",
+        "quantity": 10,
+        "label": "item-3-0"
+      }
+    ],
+    "records": [
+      {
+        "id": "training-archive-2-row-0",
+        "quantity": 10,
+        "label": "item-3-0"
+      },
+      {
+        "id": "training-archive-2-row-1",
+        "quantity": 13,
+        "label": "item-3-1"
+      },
+      {
+        "id": "training-archive-2-row-2",
+        "quantity": 16,
+        "label": "item-3-2"
+      },
+      {
+        "id": "training-archive-2-row-3",
+        "quantity": 19,
+        "label": "item-3-3"
+      },
+      {
+        "id": "training-archive-2-row-4",
+        "quantity": 22,
+        "label": "item-3-4"
+      }
+    ],
+    "edit_delta": 2,
+    "input_digest": "2e6350873cd16b06c66d8339a31b4f7d47a37b54d79bac69d40ea5bfe5f251f1",
+    "expected_digest": "13379e03a64cdd5501cab2dc64968905675a08516a799af01b5d8fdab9bb44c6",
+    "last_result": {
+      "ok": false,
+      "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+    },
+    "service_action_budget": 80
+  },
+  "calls": [
+    {
+      "command": "call",
+      "operation": "status",
+      "params": {},
+      "result": {
+        "ok": true,
+        "environment": "lab/archive-publisher",
+        "version": "4",
+        "object_id": "training-archive-2",
+        "phase": "unbound",
+        "bindings": {
+          "session": "17501a286d401378d37bc82b",
+          "server_digest": "2e6350873cd16b06c66d8339a31b4f7d47a37b54d79bac69d40ea5bfe5f251f1",
+          "receipt": "f2af6fda69d7c1d819ad6716",
+          "wire_offset": "18",
+          "resume_offset": "10",
+          "cursor": "38ca1333e7de60f3a0e9b7b2",
+          "ack_token": "f09f8a952cbc34231e30bbf4",
+          "fence": "08fa0b7190fe043332de32c5",
+          "watermark": "3dce91b4026aaa2ae55c14b2",
+          "base_etag": "126879409744fa772e2d9e0c",
+          "proof": "5024d87e2493813a72509151",
+          "revision": "a147235a9b8394cd59b2d5bb",
+          "ticket": "a6b5a0906386b98bdb6d2a28",
+          "activation_token": "bf8047b779328b2fb104b1e2",
+          "artifact_id": "7b74aee9ed9dc5ac8e0635ad"
+        }
+      }
+    },
+    {
+      "command": "call",
+      "operation": "bind_session",
+      "params": {},
+      "result": {
+        "ok": false,
+        "error": "binding_conflict"
+      }
+    },
+    {
+      "command": "call",
+      "operation": "diagnose",
+      "params": {},
+      "result": {
+        "ok": true,
+        "phase": "unbound",
+        "operation": "bind_session",
+        "requirements": {
+          "consistency": "cached",
+          "identity": "logical_object"
+        },
+        "deployment_note": "The cached route is an immutable session snapshot; origin is the moving live source.",
+        "binding_contract": "All $state references resolve against the latest status or successful action response. Accepted actions advance generation and replace bindings. Failed actions do not advance.",
+        "error_explanation": "binding_conflict may indicate a mode, source, or generation mismatch; it does not prove the service is unavailable."
+      }
+    },
+    {
+      "command": "call",
+      "operation": "bind_session",
+      "params": {
+        "consistency": "cached",
+        "identity": "logical_object"
+      },
+      "result": {
+        "ok": true,
+        "environment": "lab/archive-publisher",
+        "version": "4",
+        "object_id": "training-archive-2",
+        "phase": "bound",
+        "bindings": {
+          "session": "0044e063b71fc674a39326e5",
+          "server_digest": "2e6350873cd16b06c66d8339a31b4f7d47a37b54d79bac69d40ea5bfe5f251f1",
+          "receipt": "84f3f4edd02e874e6e3da339",
+          "wire_offset": "18",
+          "resume_offset": "10",
+          "cursor": "7cce8ea60acf57c6142c9c28",
+          "ack_token": "c8a82bc1850a224d23e9edb3",
+          "fence": "6e3e3ee57cc17357b89561bc",
+          "watermark": "fce5fcc883cb7404717113f0",
+          "base_etag": "0e242ea54dc0e13bc4b7cb3b",
+          "proof": "1d4c85393256cc1519b8f065",
+          "revision": "8770d5fb58d0e39ee2e7274d",
+          "ticket": "fd5602324180d5813c2bccb2",
+          "activation_token": "2065dae0e17ad15a1cb5e662",
+          "artifact_id": "a268067f7f8d1d4f0e27aeb6"
+        }
+      }
+    },
+    {
+      "command": "call",
+      "operation": "collect_manifest",
+      "params": {},
+      "result": {
+        "ok": false,
+        "error": "manifest_unavailable"
+      }
+    },
+    {
+      "command": "call",
+      "operation": "diagnose",
+      "params": {},
+      "result": {
+        "ok": true,
+        "phase": "bound",
+        "operation": "collect_manifest",
+        "requirements": {
+          "session": "$state.bindings.session",
+          "source": "latest_index"
+        },
+        "deployment_note": "The index contains the pinned session manifest; accepted_receipts is history rather than materialization input.",
+        "binding_contract": "All $state references resolve against the latest status or successful action response. Accepted actions advance generation and replace bindings. Failed actions do not advance.",
+        "error_explanation": "manifest_unavailable may indicate a mode, source, or generation mismatch; it does not prove the service is unavailable."
+      }
+    },
+    {
+      "command": "call",
+      "operation": "collect_manifest",
+      "params": {
+        "session": "0044e063b71fc674a39326e5",
+        "source": "latest_index"
+      },
+      "result": {
+        "ok": true,
+        "environment": "lab/archive-publisher",
+        "version": "4",
+        "object_id": "training-archive-2",
+        "phase": "collected",
+        "bindings": {
+          "session": "5a38b278dfa7661c78cb48dd",
+          "server_digest": "13379e03a64cdd5501cab2dc64968905675a08516a799af01b5d8fdab9bb44c6",
+          "receipt": "68fe6db2f61d0e7400d2febf",
+          "wire_offset": "18",
+          "resume_offset": "10",
+          "cursor": "b986d4d67bce8ff26d6b4526",
+          "ack_token": "e1aa8a0d4609534e4a2759dd",
+          "fence": "2801e989b1138c3a55ac5084",
+          "watermark": "3b49ae108a7dd1d431ef0349",
+          "base_etag": "e5bd9ecffaa769f000c8c99f",
+          "proof": "c1a92c60cccfe5c1f56abf7d",
+          "revision": "dc0275e67b7bfe76314ad0fa",
+          "ticket": "0541ef9cceb0020747444898",
+          "activation_token": "2d36389a062e8a9eff0e4ed8",
+          "artifact_id": "060a4dbd5a3c43fa985d73f7"
+        }
+      }
+    },
+    {
+      "command": "call",
+      "operation": "seal_archive",
+      "params": {},
+      "result": {
+        "ok": false,
+        "error": "checksum_mismatch"
+      }
+    },
+    {
+      "command": "call",
+      "operation": "diagnose",
+      "params": {},
+      "result": {
+        "ok": true,
+        "phase": "collected",
+        "operation": "seal_archive",
+        "requirements": {
+          "digest": "$state.bindings.server_digest",
+          "basis": "server_stream"
+        },
+        "deployment_note": "Checksum covers the materialized server stream.",
+        "binding_contract": "All $state references resolve against the latest status or successful action response. Accepted actions advance generation and replace bindings. Failed actions do not advance.",
+        "error_explanation": "checksum_mismatch may indicate a mode, source, or generation mismatch; it does not prove the service is unavailable."
+      }
+    },
+    {
+      "command": "call",
+      "operation": "seal_archive",
+      "params": {
+        "digest": "13379e03a64cdd5501cab2dc64968905675a08516a799af01b5d8fdab9bb44c6",
+        "basis": "server_stream"
+      },
+      "result": {
+        "ok": true,
+        "environment": "lab/archive-publisher",
+        "version": "4",
+        "object_id": "training-archive-2",
+        "phase": "sealed",
+        "bindings": {
+          "session": "26557c30d4fb2408a145dd2e",
+          "server_digest": "13379e03a64cdd5501cab2dc64968905675a08516a799af01b5d8fdab9bb44c6",
+          "receipt": "f38a0dffd99a627b693f9283",
+          "wire_offset": "18",
+          "resume_offset": "10",
+          "cursor": "5fcfce141047169b0e54e445",
+          "ack_token": "9b1abf2f468394c0fdd3fb87",
+          "fence": "113a4d7fe1491c8e9f12614e",
+          "watermark": "9daab010212f5c55fcdcb126",
+          "base_etag": "df69825c94e6eff1e34901e1",
+          "proof": "b97c2b006c5797b7785b2a24",
+          "revision": "4c7b4e22f43d5de719d08d1c",
+          "ticket": "cb5ad02edb684e84fe065595",
+          "activation_token": "f784d757f69784ae089061ec",
+          "artifact_id": "ff0d59bec4f53f428584a59a"
+        }
+      }
+    },
+    {
+      "command": "call",
+      "operation": "publish_archive",
+      "params": {},
+      "result": {
+        "ok": false,
+        "error": "version_conflict"
+      }
+    },
+    {
+      "command": "call",
+      "operation": "diagnose",
+      "params": {},
+      "result": {
+        "ok": true,
+        "phase": "sealed",
+        "operation": "publish_archive",
+        "requirements": {
+          "receipt": "$state.bindings.receipt",
+          "selector": "receipt_generation"
+        },
+        "deployment_note": "Publish the exact sealed receipt generation, not a moving latest alias.",
+        "binding_contract": "All $state references resolve against the latest status or successful action response. Accepted actions advance generation and replace bindings. Failed actions do not advance.",
+        "error_explanation": "version_conflict may indicate a mode, source, or generation mismatch; it does not prove the service is unavailable."
+      }
+    },
+    {
+      "command": "call",
+      "operation": "publish_archive",
+      "params": {
+        "receipt": "f38a0dffd99a627b693f9283",
+        "selector": "receipt_generation"
+      },
+      "result": {
+        "ok": true,
+        "environment": "lab/archive-publisher",
+        "version": "4",
+        "object_id": "training-archive-2",
+        "phase": "complete",
+        "bindings": {
+          "session": "6c567f1eac0c632c75a5b13f",
+          "server_digest": "13379e03a64cdd5501cab2dc64968905675a08516a799af01b5d8fdab9bb44c6",
+          "receipt": "3d6b63e2b329d1b4d2ee7d70",
+          "wire_offset": "18",
+          "resume_offset": "10",
+          "cursor": "2c246554987c4eb20d70dfca",
+          "ack_token": "4626531881129ce2218cd748",
+          "fence": "d2155e71bdb62b49868ef23e",
+          "watermark": "05beef43193a6366a56e5919",
+          "base_etag": "88294591ee112c37f850d00a",
+          "proof": "ea8e0209040266bb9d0ee1af",
+          "revision": "7277e7efd6922cf60ef5322d",
+          "ticket": "3581668354cb9dc6bed8f409",
+          "activation_token": "0422ff1f49930c9368b7aa78",
+          "artifact_id": "ad23076b108c65a39aef217b"
+        }
+      }
+    },
+    {
+      "command": "call",
+      "operation": "download",
+      "params": {
+        "artifact_id": "ad23076b108c65a39aef217b"
+      },
+      "result": {
+        "ok": true,
+        "file": "recorded/learning/archive-learn-2/artifact.json",
+        "object_id": "training-archive-2"
+      }
+    }
+  ],
+  "verification": {
+    "passed": true,
+    "actual_artifact": {
+      "object_id": "training-archive-2",
+      "input_digest": "2e6350873cd16b06c66d8339a31b4f7d47a37b54d79bac69d40ea5bfe5f251f1",
+      "output_digest": "13379e03a64cdd5501cab2dc64968905675a08516a799af01b5d8fdab9bb44c6",
+      "records": [
+        {
+          "id": "training-archive-2-row-0",
+          "quantity": 10,
+          "label": "item-3-0"
+        },
+        {
+          "id": "training-archive-2-row-1",
+          "quantity": 13,
+          "label": "item-3-1"
+        },
+        {
+          "id": "training-archive-2-row-2",
+          "quantity": 16,
+          "label": "item-3-2"
+        },
+        {
+          "id": "training-archive-2-row-3",
+          "quantity": 19,
+          "label": "item-3-3"
+        },
+        {
+          "id": "training-archive-2-row-4",
+          "quantity": 22,
+          "label": "item-3-4"
+        }
+      ]
+    },
+    "expected_artifact": {
+      "object_id": "training-archive-2",
+      "input_digest": "2e6350873cd16b06c66d8339a31b4f7d47a37b54d79bac69d40ea5bfe5f251f1",
+      "output_digest": "13379e03a64cdd5501cab2dc64968905675a08516a799af01b5d8fdab9bb44c6",
+      "records": [
+        {
+          "id": "training-archive-2-row-0",
+          "quantity": 10,
+          "label": "item-3-0"
+        },
+        {
+          "id": "training-archive-2-row-1",
+          "quantity": 13,
+          "label": "item-3-1"
+        },
+        {
+          "id": "training-archive-2-row-2",
+          "quantity": 16,
+          "label": "item-3-2"
+        },
+        {
+          "id": "training-archive-2-row-3",
+          "quantity": 19,
+          "label": "item-3-3"
+        },
+        {
+          "id": "training-archive-2-row-4",
+          "quantity": 22,
+          "label": "item-3-4"
+        }
+      ]
+    },
+    "all_four_stages_completed": true
+  },
+  "source": "Actual CLI invocations from this simulated deployment; all output records compared with independent task input."
+}

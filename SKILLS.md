@@ -2,7 +2,7 @@
 
 [← 返回 README](README.md) · [English](SKILLS.en.md)
 
-当前 `skills/` 下包含以下 28 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
+当前 `skills/` 下包含以下 30 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
 
 **目录**：
 
@@ -12,6 +12,7 @@
 - [调研报告](#调研报告)
 - [稿件覆盖核查](#稿件覆盖核查)
 - [引用核查](#引用核查)
+- [工作流辅助](#工作流辅助)
 - [易混技能如何选择](#易混技能如何选择)
 - [设计原则](#设计原则)
 
@@ -49,6 +50,7 @@
 | [`aminer-deep-search`](skills/aminer-deep-search/SKILL.zh.md) | 为综述收集数百篇候选论文：多轮检索、去重、沿参考文献雪球式扩展 | 「收集 200 篇综述候选论文」 | 必须配置 | Stable |
 | [`sota-finder`](skills/sota-finder/SKILL.zh.md) | 检索某任务当前或历史上的最优结果（SOTA），按可比口径拆分榜单，每条标注来源 | 「当前 XX 任务的 SOTA 是多少」 | 可选；仅 AMiner 增强时需要 | Stable |
 | [`aminer-panel-matcher`](skills/aminer-panel-matcher/SKILL.zh.md) | 评审人匹配：为稿件/申报书出评审人五件套（适合评审的具体部分/对应成果/潜在回避项/待本人申报/可替代人选），硬软回避分级，组专家组附两两回避矩阵 | 「帮这篇稿子找 5 个审稿人」「组一个回避到位的专家组」 | 需要模型 API Key（GLM_API_KEY）和 AMiner Token；AMiner 约 ¥0.4/次（20 人池） | Preview |
+| [`search-result-ranker`](skills/search-result-ranker/SKILL.zh.md) | 对已有候选进行相关性排序、条件筛选和去重，输出前 K 项推荐 | 「把这些检索结果筛成前 5 项」「按许可证和预算筛选候选」 | 无需 API Key | Beta |
 
 **示例提示词**：
 
@@ -60,6 +62,7 @@
 - 查找 SOTA 并建立榜单（`sota-finder`）：查找当前 DocVQA SOTA，拆分不可比的评测范围，并生成带来源的榜单和标准产物。
 - 找人并建档（`aminer-academic-search`）：帮我查一下做计算机视觉的李明，先把重名候选列出来再建人物卡；再把这个名单里的 10 个人都建档并导出表格。
 - 给稿件找审稿人（`aminer-panel-matcher`）：为这篇钙钛矿太阳能电池的稿件找 5 位审稿人，列出每位适合审的方法点、对应成果和与作者的利益冲突，并给替补。
+- 检索结果排序（`search-result-ranker`）：对这批论文候选按与研究问题的相关程度排序，去重后推荐前 5 项，并说明推荐理由。
 
 ## 阅读与整理
 
@@ -121,6 +124,16 @@
 - 保守核验结构化参考文献（`structured-reference-audit`）：将这篇 PDF 拆成参考文献台账，再逐条通过 AMiner 解析；未命中不能直接判定为伪造。
 - 核查引用忠实性（`citation-faithfulness`）：逐条检查这篇论文的正文引用，获取被引来源，并判断上下文中的论断是否得到原文支持。
 
+## 工作流辅助
+
+| 技能 | 用途 | 触发词 | Token | 状态 |
+| --- | --- | --- | --- | --- |
+| [`experience-to-skill`](skills/experience-to-skill/SKILL.zh.md) | 将执行证据提炼为带适用条件的工作流、状态变化和恢复规则，并在后续任务中复用和修订 | 「沉淀这次执行经验」「使用已有经验继续任务」 | 无需 API Key | Beta |
+
+**示例提示词**：
+
+- 经验提炼与复用（`experience-to-skill`）：把这次数据上传的成功操作和恢复过程整理成规则，保存到当前项目的经验库，下次上传时复用。
+
 ## 易混技能如何选择
 
 | 你的需求 | 选用 | 而非 |
@@ -138,6 +151,8 @@
 | 评估论文相对被引文献多讲了什么（洞察增量） | `paper-insight-classification` | `citation-faithfulness`（它判断引用是否被原文支持） |
 | 核查论文是否可能遗漏直接实验基线 | `baseline-finder` | `aminer-deep-search`（它收集候选论文，不评估基线覆盖） |
 | 核查特定稿件可能遗漏的相关工作 | `related-work-audit` | `aminer-deep-search`（它收集候选论文，不核查稿件书目） |
+| 对已经取得的候选排序、筛选和去重 | `search-result-ranker` | `aminer-deep-search`（用于先收集候选论文） |
+| 保存和复用项目中的执行经验 | `experience-to-skill` | `search-result-ranker`（用于整理检索结果） |
 | 将 PDF 转换为全文 Markdown | `aminer-pdf-ocr` | `aminer-exp-extraction`（输入已是 Markdown 时才用） |
 | 系统性调研或正式评价一位学者（学者调研、五维证据档案、尽调/背书材料） | `aminer-contribution-dossier` | `aminer-advisor-selection`（求学选导师的应用场景）、`aminer-academic-search`（通用画像查询，无证据分级与合规剔除） |
 | 求学场景选导师、写套磁信并跟进回复 | `aminer-advisor-selection` | `aminer-contribution-dossier`（人才评审用的正式档案形态） |

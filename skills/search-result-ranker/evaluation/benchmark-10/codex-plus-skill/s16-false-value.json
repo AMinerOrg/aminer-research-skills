@@ -1,0 +1,12 @@
+{
+  "case_id": "s16-false-value",
+  "ranked_ids": [
+    "internal"
+  ],
+  "review_ids": [],
+  "excluded_ids": [
+    "public",
+    "missing"
+  ],
+  "reason": "The internal candidate describes a staff handbook and explicitly sets open_access to false. The public candidate sets it to true, and the constraint excludes missing values."
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "s21-domain",
+  "ranked_ids": [
+    "official"
+  ],
+  "review_ids": [
+    "no-url"
+  ],
+  "excluded_ids": [
+    "third"
+  ],
+  "reason": "The official candidate is relevant and its URL hostname matches docs.example.org. The third-party candidate has a different hostname. The candidate without a URL has an unknown domain and requires review."
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "s07-chinese",
+  "ranked_ids": [
+    "zh-guide"
+  ],
+  "review_ids": [],
+  "excluded_ids": [
+    "zh-partial",
+    "zh-noise"
+  ],
+  "reason": "zh-guide 直接介绍向量检索的相似度、索引与评估。zh-partial 只介绍基础文本检索，zh-noise 的主题是烹饪。"
+}

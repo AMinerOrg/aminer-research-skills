@@ -1,0 +1,436 @@
+{
+  "task": "Choose a profile and 3..7 registry dimensions including relevance. Propose deltas, not absolute weights.",
+  "request": {
+    "query": "Select an open source reranker for production",
+    "context": {
+      "as_of": "2026-11-25T00:00:00Z",
+      "task": "Select an open source reranker for production"
+    },
+    "mode": "adaptive",
+    "profile": "production",
+    "constraints": [
+      {
+        "field": "license",
+        "operator": "in",
+        "value": [
+          "MIT",
+          "Apache-2.0"
+        ],
+        "on_unknown": "review"
+      }
+    ]
+  },
+  "profiles": {
+    "balanced": {
+      "description": "General result recommendation",
+      "keywords": [],
+      "weights": {
+        "relevance": 0.35,
+        "credibility": 0.25,
+        "quality": 0.15,
+        "freshness": 0.15,
+        "user_fit": 0.1
+      },
+      "freshness_half_life_days": 180
+    },
+    "production": {
+      "description": "Production technology selection",
+      "keywords": [
+        "production",
+        "deploy",
+        "技术选型",
+        "生产环境",
+        "上线"
+      ],
+      "weights": {
+        "relevance": 0.3,
+        "production_readiness": 0.25,
+        "maintenance_activity": 0.2,
+        "documentation_quality": 0.15,
+        "community_health": 0.1
+      },
+      "freshness_half_life_days": 180
+    },
+    "research": {
+      "description": "Academic research; no default age penalty",
+      "keywords": [
+        "research",
+        "paper",
+        "academic",
+        "学术",
+        "论文",
+        "研究"
+      ],
+      "weights": {
+        "relevance": 0.35,
+        "methodological_rigor": 0.25,
+        "evidence_quality": 0.2,
+        "credibility": 0.2
+      },
+      "freshness_half_life_days": 365
+    },
+    "news": {
+      "description": "Current event tracking",
+      "keywords": [
+        "news",
+        "latest",
+        "breaking",
+        "新闻",
+        "最新",
+        "追踪"
+      ],
+      "weights": {
+        "relevance": 0.3,
+        "freshness": 0.3,
+        "credibility": 0.25,
+        "evidence_quality": 0.15
+      },
+      "freshness_half_life_days": 7
+    },
+    "learning": {
+      "description": "Tutorial and learning material",
+      "keywords": [
+        "tutorial",
+        "learn",
+        "beginner",
+        "教程",
+        "学习",
+        "入门"
+      ],
+      "weights": {
+        "relevance": 0.3,
+        "clarity": 0.25,
+        "example_completeness": 0.25,
+        "quality": 0.2
+      },
+      "freshness_half_life_days": 365
+    },
+    "market": {
+      "description": "Market evidence and coverage",
+      "keywords": [
+        "market",
+        "industry",
+        "市场",
+        "行业",
+        "调研"
+      ],
+      "weights": {
+        "relevance": 0.3,
+        "credibility": 0.25,
+        "representativeness": 0.25,
+        "freshness": 0.2
+      },
+      "freshness_half_life_days": 180
+    },
+    "open_source": {
+      "description": "Open source project recommendation",
+      "keywords": [
+        "open source",
+        "github",
+        "开源",
+        "开源项目"
+      ],
+      "weights": {
+        "relevance": 0.3,
+        "maintenance_activity": 0.25,
+        "documentation_quality": 0.2,
+        "community_health": 0.15,
+        "quality": 0.1
+      },
+      "freshness_half_life_days": 180
+    }
+  },
+  "dimension_registry": {
+    "relevance": {
+      "description": "Query and task match",
+      "scorer": "lexical",
+      "prior": 0.5,
+      "required_evidence": [
+        "Query-document assessment or title/content lexical overlap"
+      ],
+      "rubric": [
+        "Unrelated",
+        "Touches a keyword",
+        "Partially answers the need",
+        "Addresses the main need",
+        "Directly addresses all explicit requirements"
+      ]
+    },
+    "credibility": {
+      "description": "Traceable support for claims; not publisher fame",
+      "scorer": "evidence",
+      "prior": 0.4,
+      "required_evidence": [
+        "Authorship, primary evidence, independent corroboration, method transparency"
+      ],
+      "rubric": [
+        "Contradicted by supplied evidence",
+        "Unsupported claims",
+        "Some traceable support",
+        "Primary evidence with transparent attribution",
+        "Multiple independent supports and transparent limitations"
+      ]
+    },
+    "quality": {
+      "description": "Depth, completeness and usefulness",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Substantive content, structure, verifiable details"
+      ],
+      "rubric": [
+        "No useful content",
+        "Superficial",
+        "Useful basics with gaps",
+        "Complete and actionable",
+        "Deep, verifiable and limitations-aware"
+      ]
+    },
+    "freshness": {
+      "description": "Age relative to a pinned as_of, not correctness",
+      "scorer": "freshness",
+      "prior": 0.5,
+      "required_evidence": [
+        "metadata.updated_at or metadata.published_at (RFC3339)"
+      ],
+      "rubric": [
+        "Stale for this scenario",
+        "Several half-lives old",
+        "One half-life old",
+        "Less than half a half-life old",
+        "At the as_of timestamp"
+      ]
+    },
+    "user_fit": {
+      "description": "Fit to explicit user preferences",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Explicit preferences and matching candidate attributes"
+      ],
+      "rubric": [
+        "Conflicts with preferences",
+        "Mostly mismatched",
+        "Mixed fit",
+        "Fits most explicit preferences",
+        "Fits all explicit preferences"
+      ]
+    },
+    "production_readiness": {
+      "description": "Evidence of operational reliability",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Tests, releases, deployments, reliability evidence"
+      ],
+      "rubric": [
+        "Explicitly unsuitable",
+        "Prototype only",
+        "Partial tests/releases",
+        "Tested documented release practice",
+        "Operational evidence with known limits"
+      ]
+    },
+    "maintenance_activity": {
+      "description": "Sustained maintenance, not just a recent date",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Release/commit history and response evidence"
+      ],
+      "rubric": [
+        "Abandoned in supplied evidence",
+        "Sporadic activity",
+        "Recent activity with gaps",
+        "Consistent releases and responses",
+        "Sustained maintenance with transparent roadmap"
+      ]
+    },
+    "documentation_quality": {
+      "description": "Documentation usability and coverage",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Setup, API, examples and troubleshooting excerpts"
+      ],
+      "rubric": [
+        "Missing",
+        "Minimal landing page",
+        "Basic setup",
+        "Useful examples and API coverage",
+        "Complete setup, API, examples and limitations"
+      ]
+    },
+    "community_health": {
+      "description": "Sustainable contribution and issue processes",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Contributor diversity, issue handling, governance evidence"
+      ],
+      "rubric": [
+        "Dysfunctional in supplied evidence",
+        "Single unresponsive maintainer",
+        "Some healthy participation",
+        "Active inclusive contribution processes",
+        "Sustained diverse participation and governance"
+      ]
+    },
+    "methodological_rigor": {
+      "description": "Soundness of research methods",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Methods, baselines, controls and uncertainty"
+      ],
+      "rubric": [
+        "Invalid methodology",
+        "Major uncontrolled gaps",
+        "Reasonable method with gaps",
+        "Controls and appropriate baselines",
+        "Strong controls, uncertainty and robustness analysis"
+      ]
+    },
+    "evidence_quality": {
+      "description": "Strength and reproducibility of supporting evidence",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Data provenance, experimental records, replication evidence"
+      ],
+      "rubric": [
+        "Evidence contradicts claim",
+        "Anecdote only",
+        "Partial evidence",
+        "Traceable reproducible support",
+        "Independent replication with explicit uncertainty"
+      ]
+    },
+    "clarity": {
+      "description": "Explanatory clarity for the intended audience",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Definitions, narrative and examples"
+      ],
+      "rubric": [
+        "Incomprehensible",
+        "Hard to follow",
+        "Understandable with gaps",
+        "Clear and well structured",
+        "Clear explanations and examples at the requested level"
+      ]
+    },
+    "example_completeness": {
+      "description": "Runnable or complete worked examples",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Example inputs, steps, outputs and prerequisites"
+      ],
+      "rubric": [
+        "No examples",
+        "Fragments only",
+        "Core example with missing setup",
+        "Complete reproducible example",
+        "Multiple complete examples and failure cases"
+      ]
+    },
+    "representativeness": {
+      "description": "Coverage and sampling adequacy",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Population, sampling and coverage details"
+      ],
+      "rubric": [
+        "Misleading sample",
+        "Narrow convenience sample",
+        "Some coverage with gaps",
+        "Broad described sample",
+        "Representative sampling with documented bias analysis"
+      ]
+    },
+    "value_for_money": {
+      "description": "Benefit relative to explicit cost/budget",
+      "scorer": "evidence",
+      "prior": 0.5,
+      "required_evidence": [
+        "Comparable costs and task-specific benefits"
+      ],
+      "rubric": [
+        "Poor value for explicit budget",
+        "High cost with little benefit",
+        "Reasonable tradeoff",
+        "Strong benefit/cost fit",
+        "Best-supported value with full cost accounting"
+      ]
+    }
+  },
+  "planning_limits": {
+    "max_adjustment": 0.1,
+    "relevance_floor": 0.2,
+    "weight_ceiling": 0.65
+  },
+  "proposal_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "RankingPolicyProposal",
+    "type": "object",
+    "properties": {
+      "profile": {
+        "type": "string",
+        "minLength": 1
+      },
+      "scenario": {
+        "type": "string",
+        "minLength": 1
+      },
+      "intent": {
+        "type": "string",
+        "minLength": 1
+      },
+      "dimensions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "delta": {
+              "type": "number",
+              "minimum": -0.1,
+              "maximum": 0.1
+            }
+          },
+          "required": [
+            "id",
+            "delta"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 3,
+        "maxItems": 7
+      },
+      "reasoning_summary": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "profile",
+      "scenario",
+      "intent",
+      "dimensions",
+      "reasoning_summary"
+    ],
+    "additionalProperties": false
+  },
+  "instructions": [
+    "Use query/task/preferences to decide importance before evaluating candidates.",
+    "Return a JSON object matching schemas/proposal.schema.json; no search or model call is made by this package.",
+    "Do not add hard constraints. They must already be explicit in the request constraints array.",
+    "For complex needs, explain tradeoffs in reasoning_summary; the same bounds still apply."
+  ]
+}

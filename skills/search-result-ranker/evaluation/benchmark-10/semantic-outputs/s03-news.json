@@ -1,0 +1,57 @@
+{
+  "schema_version": "semantic-1.0",
+  "request_id": "s03-news",
+  "mode": "semantic_postprocess",
+  "ranked_results": [
+    {
+      "rank": 1,
+      "id": "n-new",
+      "title": "Synthetic Current Transit Notice",
+      "url": "https://example.org/n-new",
+      "merged_candidate_ids": []
+    },
+    {
+      "rank": 2,
+      "id": "n-old",
+      "title": "Synthetic Old Transit Notice",
+      "url": "https://example.org/n-old",
+      "merged_candidate_ids": []
+    }
+  ],
+  "review_required": [],
+  "excluded_results": [],
+  "recommendation_reason": "n-new reports documented transit changes one day before the as-of date. n-old documents relevant changes from two years earlier. n-future requires review because its publication date falls after the as-of date and its content provides no usable freshness evidence.",
+  "warnings": [
+    "Eligible candidates omitted by the agent were not filled using heuristic scores."
+  ],
+  "audit": {
+    "request_hash": "7a316e42a757d3b7cdf0029410887cfa5500a665ac2fc9c700c258f6683bb04e",
+    "agent_ranking_hash": "e92f7a3970a6a374d325bb95c7588272f2ffc1b2be1147baecd852a36ef83d03",
+    "filters": [
+      {
+        "id": "n-old",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "id": "n-new",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "id": "n-future",
+        "status": "pass",
+        "checks": []
+      }
+    ],
+    "deduplication": [],
+    "unranked_eligible_ids": [
+      "n-future"
+    ],
+    "agent_order_representatives": [
+      "n-new",
+      "n-old"
+    ],
+    "heuristic_reranking_applied": false
+  }
+}

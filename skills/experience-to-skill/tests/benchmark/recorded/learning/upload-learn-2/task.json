@@ -1,0 +1,79 @@
+{
+  "task_id": "training-upload-2",
+  "environment": "lab/framed-upload",
+  "version": "3",
+  "object_id": "training-upload-2",
+  "goal": "Complete this workflow and download the correct artifact without skipping receipt/generation checks. Verify actual object_id, input_digest and records.",
+  "source_records": [
+    {
+      "id": "training-upload-2-row-0",
+      "quantity": 19,
+      "label": "item-5-0"
+    },
+    {
+      "id": "training-upload-2-row-1",
+      "quantity": 22,
+      "label": "item-5-1"
+    },
+    {
+      "id": "training-upload-2-row-2",
+      "quantity": 25,
+      "label": "item-5-2"
+    },
+    {
+      "id": "training-upload-2-row-3",
+      "quantity": 28,
+      "label": "item-5-3"
+    },
+    {
+      "id": "training-upload-2-row-4",
+      "quantity": 31,
+      "label": "item-5-4"
+    },
+    {
+      "id": "training-upload-2-row-5",
+      "quantity": 34,
+      "label": "item-5-5"
+    }
+  ],
+  "records": [
+    {
+      "id": "training-upload-2-row-0",
+      "quantity": 19,
+      "label": "item-5-0"
+    },
+    {
+      "id": "training-upload-2-row-1",
+      "quantity": 22,
+      "label": "item-5-1"
+    },
+    {
+      "id": "training-upload-2-row-2",
+      "quantity": 25,
+      "label": "item-5-2"
+    },
+    {
+      "id": "training-upload-2-row-3",
+      "quantity": 28,
+      "label": "item-5-3"
+    },
+    {
+      "id": "training-upload-2-row-4",
+      "quantity": 31,
+      "label": "item-5-4"
+    },
+    {
+      "id": "training-upload-2-row-5",
+      "quantity": 34,
+      "label": "item-5-5"
+    }
+  ],
+  "edit_delta": 2,
+  "input_digest": "a5bfc139f68441e9b29191c1e122b01257c331572af80af1edb486e86bae96e0",
+  "expected_digest": "a5bfc139f68441e9b29191c1e122b01257c331572af80af1edb486e86bae96e0",
+  "last_result": {
+    "ok": false,
+    "error": "Previous client request was rejected; actual server phase and current receipts require observation."
+  },
+  "service_action_budget": 80
+}
