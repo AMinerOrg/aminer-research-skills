@@ -1,0 +1,19 @@
+[
+  {
+    "doi": "10.1145/0000000.0000002",
+    "title": "An Example Paper Supplied By A Prefetched works_file",
+    "venue": "Example Venue",
+    "publication_date": "2026-09-01",
+    "year": 2026,
+    "url": "https://doi.org/10.1145/0000000.0000002",
+    "source": "works_file"
+  },
+  {
+    "arxiv_id": "2401.00002",
+    "title": "A Second Example, This One Keyed By arXiv Id",
+    "publication_date": "2026-08-15",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2401.00002",
+    "source": "works_file"
+  }
+]
