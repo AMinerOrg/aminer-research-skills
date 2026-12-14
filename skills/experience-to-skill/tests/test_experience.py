@@ -172,35 +172,5 @@ class ExperienceTests(unittest.TestCase):
         self.assertNotIn('observations',compact['matches'][0]['rule'])
 
 
-class ABTests(unittest.TestCase):
-    def run_summary(self, rows, ok=True):
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / 'results.jsonl'
-            path.write_text('\n'.join(json.dumps(row) for row in rows), encoding='utf-8')
-            result = subprocess.run([sys.executable, str(SKILL / 'scripts' / 'ab_compare.py'), '--file', str(path)], capture_output=True, encoding='utf-8')
-            self.assertEqual(result.returncode, 0 if ok else 2, result.stdout + result.stderr)
-            return json.loads(result.stdout if ok else result.stderr)
-
-    def test_pairs_and_invalid_metrics(self):
-        rows = [
-            {'task_id': 'one', 'arm': 'without', 'success': False, 'tool_calls': 8},
-            {'task_id': 'one', 'arm': 'with', 'success': True, 'tool_calls': 3},
-            {'task_id': 'two', 'arm': 'without', 'success': True, 'tool_calls': 6},
-            {'task_id': 'two', 'arm': 'with', 'success': True, 'tool_calls': 5},
-        ]
-        result = self.run_summary(rows)
-        self.assertEqual(result['completed_difference_with_minus_without'], 1)
-        self.assertEqual(result['arms']['without']['mean_tool_calls'], 7)
-        self.assertEqual(result['paired_outcomes']['only_with_succeeded'], 1)
-        self.run_summary(rows[:-1], ok=False)
-        self.run_summary(rows + [rows[0]], ok=False)
-        wrong = copy.deepcopy(rows)
-        wrong[0]['tool_calls'] = True
-        self.run_summary(wrong, ok=False)
-        wrong = copy.deepcopy(rows)
-        wrong[0]['elapsed_seconds'] = 1
-        self.run_summary(wrong, ok=False)
-
-
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -152,17 +152,22 @@ class ValidationTests(unittest.TestCase):
 
     def test_examples_conform_to_schemas(self):
         for name in ('minimal', 'production'):
-            validate_schema(read_json(ROOT / f'examples/{name}-input.json'), 'input')
-            validate_schema(read_json(ROOT / f'examples/{name}-output.json'), 'output')
+            request = read_json(ROOT / f'examples/{name}-input.json')
+            validate_schema(request, 'input')
+            validate_schema(rank_request(request), 'output')
 
-    def test_saved_examples_match_current_engine(self):
-        for name in ('minimal', 'production'):
-            self.assertEqual(rank_request(read_json(ROOT / f'examples/{name}-input.json')),
-                             read_json(ROOT / f'examples/{name}-output.json'))
-
-    def test_bundled_registry_snapshot_matches_active_default(self):
-        snapshot = read_json(ROOT / 'config/dimension-registry.json')
-        self.assertEqual(snapshot['dimensions'], load_config()['dimensions'])
+    def test_example_rankings_match_recorded_regressions(self):
+        expected = {
+            'minimal': [('guide', 0.5525), ('other', 0.4475)],
+            'production': [('a', 0.869143548387097), ('b', 0.8140635483870969),
+                           ('c', 0.7665226984126985)],
+        }
+        for name, ranking in expected.items():
+            result = rank_request(read_json(ROOT / f'examples/{name}-input.json'))
+            self.assertEqual([item['id'] for item in result['ranked_results']],
+                             [identity for identity, _ in ranking])
+            for item, (_, score) in zip(result['ranked_results'], ranking):
+                self.assertAlmostEqual(item['final_score'], score)
 
     def test_duplicate_ids_fail(self):
         request = minimal()

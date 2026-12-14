@@ -6,7 +6,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .evaluation import evaluate
 from .pipeline import rank_request
 from .policy import plan_policy, planning_context
 from .util import ValidationError
@@ -38,32 +37,26 @@ def main(argv=None):
             stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Offline search-result post-processing. See README.md.")
     subparsers = parser.add_subparsers(dest="command", required=True)
-    for name in ("rank", "plan", "planning-context", "validate", "evaluate"):
+    for name in ("rank", "plan", "planning-context", "validate"):
         child = subparsers.add_parser(name)
-        child.add_argument("--input", required=True, help="Request JSON (evaluation dataset for evaluate)")
+        child.add_argument("--input", required=True, help="Request JSON")
         child.add_argument("--output", default="-", help="Output JSON path, or - for stdout")
         child.add_argument("--config", help="Full custom configuration JSON; default config/default.json")
-        if name == "evaluate":
-            child.add_argument("--k", type=int, default=5)
-            child.add_argument("--repeats", type=int, default=2)
     args = parser.parse_args(argv)
     try:
         if args.output != "-" and Path(args.output).resolve() in {Path(args.input).resolve(), Path(args.config).resolve() if args.config else None}:
             raise ValidationError("Output must not overwrite input or configuration")
         config, request = load_config(args.config), read_json(args.input)
-        if args.command == "evaluate":
-            output = evaluate(request, config, args.k, args.repeats)
+        request = validate_request(request, config)
+        if args.command == "rank":
+            output = rank_request(request, config)
+        elif args.command == "plan":
+            output = plan_policy(request, config)
+        elif args.command == "planning-context":
+            output = planning_context(request, config)
         else:
-            request = validate_request(request, config)
-            if args.command == "rank":
-                output = rank_request(request, config)
-            elif args.command == "plan":
-                output = plan_policy(request, config)
-            elif args.command == "planning-context":
-                output = planning_context(request, config)
-            else:
-                plan_policy(request, config)
-                output = {"valid": True, "request_id": request["request_id"]}
+            plan_policy(request, config)
+            output = {"valid": True, "request_id": request["request_id"]}
         write_json(output, args.output)
         return 0
     except (ValidationError, OSError, json.JSONDecodeError, UnicodeError) as exc:

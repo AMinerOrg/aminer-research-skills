@@ -1,6 +1,6 @@
 __pycache__/
 *.py[cod]
-*.egg-info/
-build/
-dist/
 .venv/
+ranked.json
+planning-packet.json
+policy.json
