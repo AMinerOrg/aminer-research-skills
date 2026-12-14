@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experience-to-Skill"
+  short_description: "Learn workflows, state dynamics, and failure recovery"
+  default_prompt: "使用 $experience-to-skill 从当前任务中提炼可验证的工作流、状态变化和失败恢复经验，并在后续任务中复用。"

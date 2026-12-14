@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RankerConfiguration",
+  "type": "object",
+  "properties": {
+    "config_version": {
+      "const": "1.1.0"
+    },
+    "planning": {
+      "type": "object",
+      "properties": {
+        "max_adjustment": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "relevance_floor": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 0.4
+        },
+        "weight_ceiling": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 0.7
+        }
+      },
+      "required": [
+        "max_adjustment",
+        "relevance_floor",
+        "weight_ceiling"
+      ],
+      "additionalProperties": false
+    },
+    "ranking": {
+      "type": "object",
+      "properties": {
+        "rrf_k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rrf_blend": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mmr_lambda": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "near_duplicate_threshold": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1
+        },
+        "near_duplicate_min_tokens": {
+          "type": "integer",
+          "minimum": 8
+        },
+        "near_duplicate_enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rrf_k",
+        "rrf_blend",
+        "mmr_lambda",
+        "near_duplicate_threshold",
+        "near_duplicate_min_tokens",
+        "near_duplicate_enabled"
+      ],
+      "additionalProperties": false
+    },
+    "dimensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scorer": {
+            "enum": [
+              "lexical",
+              "freshness",
+              "evidence"
+            ]
+          },
+          "prior": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "required_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "rubric": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 5,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "description",
+          "scorer",
+          "prior",
+          "required_evidence",
+          "rubric"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "weights": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minProperties": 3,
+            "maxProperties": 7
+          },
+          "freshness_half_life_days": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "description",
+          "keywords",
+          "weights",
+          "freshness_half_life_days"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 1
+    }
+  },
+  "required": [
+    "config_version",
+    "planning",
+    "ranking",
+    "dimensions",
+    "profiles"
+  ],
+  "additionalProperties": false
+}

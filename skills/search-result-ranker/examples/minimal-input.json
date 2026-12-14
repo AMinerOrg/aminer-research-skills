@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.1.0",
+  "request_id": "minimal",
+  "query": "vector search tutorial",
+  "context": {
+    "as_of": "2026-11-25T00:00:00Z"
+  },
+  "candidates": [
+    {
+      "id": "guide",
+      "title": "Vector search tutorial",
+      "source_type": "document",
+      "snippet": "A beginner guide to vector search, indexes, similarity and evaluation."
+    },
+    {
+      "id": "other",
+      "title": "A gardening guide",
+      "source_type": "document",
+      "snippet": "How to grow basil and tomatoes."
+    }
+  ]
+}

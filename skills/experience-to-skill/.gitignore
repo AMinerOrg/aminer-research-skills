@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.experience-to-skill/
+.runs/
+reports/
+**/.write.lock

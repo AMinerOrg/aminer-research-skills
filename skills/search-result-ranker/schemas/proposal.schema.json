@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RankingPolicyProposal",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "delta": {
+            "type": "number",
+            "minimum": -0.1,
+            "maximum": 0.1
+          }
+        },
+        "required": [
+          "id",
+          "delta"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 7
+    },
+    "reasoning_summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "profile",
+    "scenario",
+    "intent",
+    "dimensions",
+    "reasoning_summary"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+{
+  "mailto": "you@example.edu",
+  "lookback_days": 400,
+  "lang": "zh",
+  "persons": [
+    {
+      "id": "p1",
+      "name": "Example Scholar",
+      "orcid": "0000-0002-1825-0097",
+      "openalex": "A5063167499",
+      "arxiv_author": "Example Scholar",
+      "positions_urls": []
+    }
+  ]
+}

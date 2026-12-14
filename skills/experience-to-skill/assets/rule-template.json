@@ -1,0 +1,80 @@
+{
+  "id": "recover-export-timeout",
+  "title": "Illustrative candidate: recover an export timeout / 导出超时恢复",
+  "kind": "failure-recovery",
+  "status": "candidate",
+  "scope": {
+    "environment": "example-project/export-service",
+    "version": "demo-v1",
+    "permissions": [
+      "export"
+    ]
+  },
+  "trigger": [
+    "export request timeout",
+    "创建导出请求超时"
+  ],
+  "parameters": {
+    "request_id": "Stable identifier for this logical export request"
+  },
+  "preconditions": [
+    "Confirm task lookup by request identifier is available"
+  ],
+  "observations": [
+    "The client timed out; the server outcome has not been established"
+  ],
+  "unknowns": [
+    "Whether a task already exists"
+  ],
+  "procedure": [
+    {
+      "action": "Look up the request identifier before resubmitting",
+      "expected": "Distinguish an existing task, confirmed absence, and unknown result",
+      "branches": [
+        {
+          "when": "An existing task is found",
+          "action": "Reuse its ID and query progress"
+        },
+        {
+          "when": "Absence is confirmed and idempotent retry is supported",
+          "action": "Retry using the same idempotency key"
+        },
+        {
+          "when": "Existence remains unknown",
+          "action": "Continue diagnosis without submitting a duplicate"
+        }
+      ]
+    }
+  ],
+  "expected_effects": [
+    "Identify one logical export task without duplicate submission"
+  ],
+  "failure_modes": [
+    {
+      "symptom": "Client timeout after export submission",
+      "hypothesis": "The server might have accepted the request before the timeout",
+      "probe": "Query tasks using the request identifier",
+      "recovery": "Resume an existing task or retry only after checking absence and idempotency",
+      "verification": "Check task identity, final state, and exported content"
+    }
+  ],
+  "verification": [
+    "Check task identity, final state, and exported content"
+  ],
+  "evidence_refs": {
+    "supporting": [
+      "example-timeout-001"
+    ],
+    "contradicting": []
+  },
+  "resolution": [],
+  "coverage": {
+    "covered_conditions": [
+      "Client timeout was observed; candidate recovery still needs actual successful validation"
+    ],
+    "uncovered_conditions": [
+      "No existing task, multiple matches, changed API behavior"
+    ],
+    "fallback": "general-solving"
+  }
+}

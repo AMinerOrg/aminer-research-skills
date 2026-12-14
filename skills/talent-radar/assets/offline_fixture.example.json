@@ -1,0 +1,38 @@
+{
+  "works": [
+    {
+      "doi": "10.1145/0000000.0000001",
+      "title": "An Example Paper Already In The Digest",
+      "venue": "ACM MM",
+      "publication_date": "2026-10-12",
+      "year": 2026,
+      "url": "https://doi.org/10.1145/0000000.0000001",
+      "source": "openalex"
+    }
+  ],
+  "opportunities": [
+    {
+      "url": "https://example.edu/lab/join-us",
+      "hash": "0123456789abcdef",
+      "text": "We are recruiting PhD students and one postdoc for Fall 2026. Join our group.",
+      "text_len": 78,
+      "signal": {
+        "is_opportunity": true,
+        "category": "recruiting",
+        "priority": "high",
+        "recruiting": true,
+        "confidence": "confirmed",
+        "roles": ["phd", "postdoc"],
+        "hits": [],
+        "snippets": [
+          {
+            "keyword": "recruiting",
+            "priority": "high",
+            "category": "recruiting",
+            "context": "we are recruiting phd students and one postdoc for fall 2026 join our group"
+          }
+        ]
+      }
+    }
+  ]
+}

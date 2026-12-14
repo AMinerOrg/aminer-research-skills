@@ -3,13 +3,14 @@
   <p>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
     <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.16.0-0969da"></a>
-    <a href="SKILLS.en.md"><img alt="Skills" src="https://img.shields.io/badge/skills-28-0ea5e9"></a>
+    <a href="SKILLS.en.md"><img alt="Skills" src="https://img.shields.io/badge/skills-31-0ea5e9"></a>
     <a href="INSTALL.en.md"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-111827"></a>
     <a href="README.md"><img alt="Language" src="https://img.shields.io/badge/language-English%20%7C%20中文-1f6feb"></a>
   </p>
   <p>
     <a href="https://x.com/AMiner_Research"><img alt="X" src="https://img.shields.io/badge/X-%40AMiner__Research-000000?logo=x&logoColor=white"></a>
     <a href="https://bsky.app/profile/aminerzp.bsky.social"><img alt="Bluesky" src="https://img.shields.io/badge/Bluesky-%40aminerzp.bsky.social-0285FF?logo=bluesky&logoColor=white"></a>
+    <a href="https://huggingface.co/AMinerOrg"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-AMinerOrg-FFD21E?logo=huggingface&amp;logoColor=FFD21E"></a>
     <a href="assets/wechat-official-account-qrcode.png"><img alt="WeChat Official Account" src="https://img.shields.io/badge/WeChat-Official%20Account-07C160?logo=wechat&logoColor=white"></a>
     <a href="assets/wechat-service-account-qrcode.png"><img alt="WeChat Service Account" src="https://img.shields.io/badge/WeChat-Service%20Account-07C160?logo=wechat&logoColor=white"></a>
     <a href="https://www.xiaohongshu.com/user/profile/62947ab80000000021029ebf"><img alt="Xiaohongshu" src="https://img.shields.io/badge/Xiaohongshu-AMiner--科研搭子-FF2442?logo=xiaohongshu&logoColor=white"></a>
@@ -61,7 +62,7 @@ The following 8 skills can be used directly in the AMiner web app: click the but
 
 ## Local skills
 
-The other 18 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
+The other 21 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
 
 **Search and discovery** · [Examples and details →](SKILLS.en.md#search-and-discovery)
 
@@ -69,6 +70,8 @@ The other 18 skills run in a local agent (Claude Code, Codex, OpenClaw, and othe
 - [`aminer-deep-search`](skills/aminer-deep-search/SKILL.md): Collect hundreds of candidate papers for a survey
 - [`sota-finder`](skills/sota-finder/SKILL.md): Find SOTA results and build sourced leaderboards
 - [`aminer-panel-matcher`](skills/aminer-panel-matcher/SKILL.md): Find reviewers for a manuscript with fit, supporting works, and conflicts
+- [`search-result-ranker`](skills/search-result-ranker/SKILL.md): Rank, filter, and deduplicate supplied search results into a recommendation list
+- [`talent-radar`](skills/talent-radar/SKILL.md): Track a scholar's new work over time, and tell whether the group is recruiting
 
 **Reading and organizing** · [Examples and details →](SKILLS.en.md#reading-and-organizing)
 
@@ -95,6 +98,12 @@ The other 18 skills run in a local agent (Claude Code, Codex, OpenClaw, and othe
 - [`pdf-citation-verifier`](skills/pdf-citation-verifier/SKILL.md): Verify that the references in a paper PDF actually exist
 - [`structured-reference-audit`](skills/structured-reference-audit/SKILL.md): Conservative reference audit: unresolved does not mean fabricated
 - [`citation-faithfulness`](skills/citation-faithfulness/SKILL.md): Check whether citations faithfully represent their sources
+
+**Workflow support** · [Examples and details →](SKILLS.en.md#workflow-support)
+
+- [`experience-to-skill`](skills/experience-to-skill/SKILL.md): Extract, reuse, and maintain workflow rules from execution evidence
+
+Both local support skills work without an API key. Install the Python dependency for `search-result-ranker` as described in the [Installation Guide](INSTALL.en.md#4-python-dependencies).
 
 ## Quick install
 

@@ -1,0 +1,4 @@
+{
+  "ranked_ids": ["guide"],
+  "reason": "The vector search tutorial directly answers the request; the gardening guide is unrelated."
+}
