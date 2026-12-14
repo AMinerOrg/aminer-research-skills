@@ -72,7 +72,7 @@ metadata:
 ```bash
 cd skills/talent-radar/scripts
 
-# 1) 先自证（离线，82 条断言）
+# 1) 先自证（离线，93 条断言）
 python3 selfcheck.py --out /tmp/selfcheck_report.json
 
 # 2) 首跑——建立基线
@@ -122,7 +122,7 @@ skills/talent-radar/
 ├── scripts/
 │   ├── core.py                 身份键、别名并查集去重、机会规则、礼貌 HTTP
 │   ├── radar.py                抓取、状态 diff、双语简报
-│   └── selfcheck.py            离线套件，82 条断言，输出 assets/selfcheck_report.json
+│   └── selfcheck.py            离线套件，93 条断言，输出 assets/selfcheck_report.json
 ├── references/
 │   ├── data_sources.md         各数据源真实覆盖、限制，以及为什么需要 works_file
 │   ├── opportunity_rules.md    招人规则、规则背后的失败案例、以及它的边界

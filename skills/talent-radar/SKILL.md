@@ -121,7 +121,7 @@ category, roles and `last_seen`. Never hand-edit; never commit.
 ```bash
 cd skills/talent-radar/scripts
 
-# 1) verify the skill itself (offline, 82 assertions)
+# 1) verify the skill itself (offline, 93 assertions)
 python3 selfcheck.py --out /tmp/selfcheck_report.json
 
 # 2) first run — establishes the baseline
@@ -183,7 +183,7 @@ skills/talent-radar/
 ├── scripts/
 │   ├── core.py                 identity keys, alias union-find dedup, opportunity rules, polite HTTP
 │   ├── radar.py                fetchers, state diff, bilingual digest
-│   └── selfcheck.py            offline suite, 82 assertions, writes assets/selfcheck_report.json
+│   └── selfcheck.py            offline suite, 93 assertions, writes assets/selfcheck_report.json
 ├── references/
 │   ├── data_sources.md         each source's real coverage, limits, and why works_file exists
 │   ├── opportunity_rules.md    the recruiting rules, the failures behind them, and their limits

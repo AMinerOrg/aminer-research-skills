@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-07T04:33:41.657443+00:00",
+  "generated": "2026-12-13T15:54:33.457997+00:00",
   "summary": {
-    "total": 82,
-    "passed": 82,
+    "total": 93,
+    "passed": 93,
     "failed": 0
   },
   "results": [
@@ -235,6 +235,61 @@
       "test": "explicit postdoc opening still caught",
       "pass": true,
       "detail": ""
+    },
+    {
+      "test": "student roster is not a vacancy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "CV internship is not a vacancy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "CV visiting scholar is not a vacancy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "CV research assistant line is not a vacancy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "recruitment agency link is not a vacancy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "CV line ending 'before joining industry' is not a vacancy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "zh CV line ending '毕业后加入腾讯' is not a vacancy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "plural Postdoctoral Positions is a vacancy",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "test": "'Associate Dean (Recruits)' is a title, not a vacancy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "'enrolled' statistics do not rescue a CV's internships",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "role noun with action context survives the gate",
+      "pass": true,
+      "detail": "probable"
     },
     {
       "test": "digest has dedicated recruiting section",

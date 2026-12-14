@@ -18,15 +18,51 @@ a page can advertise both, and the recruiting half is the half that matters.
 
 ## Recruiting needs an action verb
 
-A bare degree or role word is not a vacancy. The failure that forced this rule:
+A bare degree or role word is not a vacancy. Two failures forced this rule:
 
 > 2007-02 – 2008-05 美国卡内基梅隆大学 博士后
 
-That is a CV line, and it was read as "recruiting a postdoc". So recruiting now
-requires an action verb — 招收 / 招生 / 招聘 / 招募 / 推免 / 报考 / 诚聘 / 加入我们 /
-有意者 on the Chinese side, `hiring` / `recruiting` / `opening` / `position` /
-`vacancy` on the English side. Role words then only *label* what is being
-recruited, inside a ±160-character window around the match.
+That is a CV line, and it was read as "recruiting a postdoc". And later, four
+more pages of everyday homepage text all read as "recruiting, confirmed":
+
+> `PhD Students: Alice, Bob` — a lab roster
+> `2015 年在微软亚洲研究院实习` — one CV line
+> `was a visiting scholar at MIT` — another CV line
+> `Research Assistant, HKUST, 2014-2016` — a third
+> `was a research assistant ... before joining industry` — a CV line whose own
+> last word ("joining") used to rescue it; a bare `join` now needs `us/our/my`
+> (中文：`加入` 需接 我们/课题组/实验室/团队)， so "毕业后加入腾讯" no longer counts
+> `Associate Dean (Recruits)` — RUC-speak for the admissions dean; a bare
+> `recruits` right after `dean` is a title, while "the group recruits PhD
+> students" still matches
+> `750 students enrolled` — a course statistic; `enroll*` is gone from the
+> action context, so it can no longer rescue a CV's `internships`
+> `open Postdoctoral Positions` — the plural was NOT a vacancy noun before;
+> "PhD position" matched but "Postdoctoral Positions" fell to probable with no
+> role, so all position/opening nouns now accept a plural
+> a faculty-directory template whose nav menu contains `人才招聘` and
+> `博士研究生` links — still reads as recruiting today: keyword rules cannot
+> attribute a page-level nav menu to the professor whose profile shares it.
+> The digest prints the matched text for exactly this reason: a human glance
+> tells template nav from the professor's own statement.
+
+So the patterns split into three tiers:
+
+1. **Trigger patterns** (action verbs, vacancy nouns) carry the recruiting
+   claim on their own — 招收 / 招生 / 招聘 / 招募 / 推免 / 报考 / 诚聘 / 加入我们 /
+   有意者 on the Chinese side; `hiring` / `recruiting` (but not `recruitment
+   agency`) / `openings` / `position` / `vacancy` on the English side. Degree
+   words appear here only as vacancy nouns: `PhD position` triggers, `PhD
+   student` and `PhD program` do not — they live in the next tier.
+2. **Gated role nouns** (student / program / intern / visiting scholar /
+   实习 / 夏令营 / 博士研究生…) never trigger alone. They count only when an
+   action or vacancy term sits within 120 characters of the hit, so
+   "We welcome applications for internships" is still caught while a bare
+   roster line is not.
+3. **Soft phrases** (`Join us`) stand alone but land in the `weak` tier.
+
+Role words then only *label* what is being recruited, inside a ±160-character
+window around the match.
 
 ## Why the English and Chinese patterns are different objects
 
@@ -44,8 +80,8 @@ does not read as hiring.
 
 | Level | Condition | How the digest treats it |
 |---|---|---|
-| `confirmed` | A specific role or degree was named | Main list, first |
-| `probable` | A strong hiring verb, no role nearby | Main list, flagged 「未标明具体岗位」 |
+| `confirmed` | An action/vacancy term AND a specific role named near it | Main list, first |
+| `probable` | An action/vacancy term with no role nearby, or a rescued role noun (gate passed, no vacancy word) | Main list, flagged 「未标明具体岗位」 |
 | `weak` | Only a soft phrase such as a nav item "Join Us" | Demoted to one summary line, not counted as recruiting |
 
 `weak` exists because almost every lab homepage has a "Join Us" link in its

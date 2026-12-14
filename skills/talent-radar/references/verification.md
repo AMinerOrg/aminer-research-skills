@@ -7,7 +7,7 @@ cd skills/talent-radar/scripts && python3 selfcheck.py --out /tmp/selfcheck_repo
 ```
 
 Offline. No network, no API key, no third-party package — standard library only.
-Exits non-zero on any failure. Current state: **82 / 82 pass**.
+Exits non-zero on any failure. Current state: **93 / 93 pass**.
 
 Drop `--out` to write the report back to `../assets/selfcheck_report.json` instead. That
 path is versioned as an evidence snapshot, so a normal verification run should keep it
@@ -20,7 +20,7 @@ out of the diff; only refresh it when the snapshot is meant to move with the com
 | Identity / dedup | 16 | DOI and arXiv normalization; `arXiv:2401.001v2` and `2401.001` are the same work; three sources with overlapping aliases collapse to one record that keeps both alias families; an arXiv-form DOI (`10.48550/arxiv.X`) bridges to a bare arXiv id; two different DOIs with the same title stay separate; a whole-proceedings ORCID entry is filtered out while a real paper with "Proceedings" in the title is kept |
 | Incremental state | 6 | A record is "new" only when none of its aliases is in the baseline; baseline keys include previously stored alias lists; the old bare-hash page format still loads |
 | Digest contract | 7 | Recent and historical backfill are separated; `first_seen` is stated to differ from `published`; section order is stable; section 4 is titled 首次收录, the term the rules actually define, with no 中优先级 left over; `_digest` carries no unused `cfg` parameter |
-| Opportunity classifier | 26 | Recruiting / call / deadline-only are separate; a co-occurring deadline does not override recruiting; `openings` plural; inline Chinese 「实验室招生简章」; `openings?` does not fire on "opening remarks"; "open source" is negative; role words are scoped to the match window, not the whole page |
+| Opportunity classifier | 37 | Recruiting / call / deadline-only are separate; a co-occurring deadline does not override recruiting; `openings` plural; inline Chinese 「实验室招生简章」; `openings?` does not fire on "opening remarks"; "open source" is negative; role words are scoped to the match window, not the whole page; bare role nouns (a `PhD Students:` roster, a CV 实习/visiting-scholar/research-assistant line, a `recruitment agency` link, CV lines ending in "joining industry" or 中文「毕业后加入腾讯」) are gated off; a role noun with an action context nearby still counts |
 | Regression guards | 4 | The CV line 「2007-2008 美国卡内基梅隆大学 博士后」 is not a vacancy; "was a postdoc at CMU" is not a vacancy; "Postdoc position available" still is one |
 | Bilingual | 5 | English digest headings and order; role keys are language-neutral in state; labels translate at render time; an unknown language falls back to zh |
 | CLI / pipeline | 8 | Offline-fixture run; recruiting count in stdout; recruiting section first; `radar_result.json` splits recruiting from other signals; state records the recruiting flag and role keys; a second run over an unchanged page still lists it as recruiting; `works_file` feeds the pipeline with no network |

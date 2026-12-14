@@ -143,6 +143,43 @@ def main():
           classify_opportunity("He was a postdoc at CMU from 2007 to 2008")["category"] == "none")
     check("explicit postdoc opening still caught",
           classify_opportunity("Postdoc position available in my lab")["category"] == "recruiting")
+    # regression (maintainer report): bare role nouns used to read as
+    # "recruiting, confirmed" -- a lab roster, a CV line, a job-board link.
+    check("student roster is not a vacancy",
+          classify_opportunity("PhD Students: Alice, Bob")["category"] == "none")
+    check("CV internship is not a vacancy",
+          classify_opportunity("2015 年在微软亚洲研究院实习")["category"] == "none")
+    check("CV visiting scholar is not a vacancy",
+          classify_opportunity("was a visiting scholar at MIT")["category"] == "none")
+    check("CV research assistant line is not a vacancy",
+          classify_opportunity("Research Assistant, HKUST, 2014-2016")["category"] == "none")
+    check("recruitment agency link is not a vacancy",
+          classify_opportunity("Recruitment agency partner link")["category"] == "none")
+    # "joining industry" / "毕业后加入公司" are career moves, not hiring actions:
+    # a bare "join" in the action context must carry us/our/my or the CJK
+    # narrowing, or every CV's last line rescues its own role nouns.
+    check("CV line ending 'before joining industry' is not a vacancy",
+          classify_opportunity("He was a research assistant at the lab from 2018 to 2021 before joining industry.")["category"] == "none")
+    check("zh CV line ending '毕业后加入腾讯' is not a vacancy",
+          classify_opportunity("2018 年至 2020 年在清华大学读博士研究生，毕业后加入腾讯")["category"] == "none")
+    # more real-page regressions (14-scholar live batch, 2026-12-13):
+    # plural "Postdoctoral Positions" was not a strong hit, so a page that
+    # advertises them fell back to probable with no role.
+    r_pl = classify_opportunity("Hiring: I am looking for highly-motivated students. I also have open Postdoctoral Positions in my group.")
+    check("plural Postdoctoral Positions is a vacancy",
+          r_pl["category"] == "recruiting" and r_pl["confidence"] == "confirmed" and "postdoc" in r_pl["roles"],
+          r_pl["confidence"])
+    # RUC-speak: "Associate Dean (Recruits)" is the admissions dean's title.
+    check("'Associate Dean (Recruits)' is a title, not a vacancy",
+          classify_opportunity("Wen Jirong, Professor, Associate Dean (Recruits) Email: jrwen@ruc.edu.cn")["category"] == "none")
+    # "750 students enrolled" is a course statistic, not a hiring action.
+    check("'enrolled' statistics do not rescue a CV's internships",
+          classify_opportunity("The course grew from 150 enrolled in 2015 to 750 students in 2017; along the way he squeezed in 3 internships at Google Brain.")["category"] == "none")
+    # but a role noun with an action context nearby still counts
+    r_int = classify_opportunity("We welcome applications for internships")
+    check("role noun with action context survives the gate",
+          r_int["category"] == "recruiting" and r_int["roles"] == ["intern"]
+          and r_int["confidence"] == "probable", r_int["confidence"])
 
     rec_page = {"url": "http://lab/join", "text": rj["snippets"][0]["context"], "signal": rj,
                 "_changed": True}

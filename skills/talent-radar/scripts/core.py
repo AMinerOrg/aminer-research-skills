@@ -186,16 +186,25 @@ _ENG_HIGH = re.compile(
     # A bare "postdoc" also appears in CVs ("was a postdoc at CMU"), so it must be
     # followed by a vacancy noun. "We are hiring postdocs" is still caught by
     # "hiring", and the role label is extracted separately.
-    r"post\s?doc(?:toral)?\s(?:position|opening|fellow|opportunit\w*|applicat\w*|vacanc\w*|researchers?)"
+    r"post\s?doc(?:toral)?\s(?:positions?|openings?|fellows?|opportunit\w*|applicat\w*|vacanc\w*|researchers?)"
     r"|research\sassistantships?"
     r"|faculty\sposition|tenure\strack|lecturer\sposition"
-    r"|ph\s?d\s(?:position|student|opening|program|scholarship)s?"
-    r"|doctoral\s(?:position|student|opening|program)s?"
-    r"|graduate\s(?:position|opening|program|student|admission|school)s?"
-    r"|masters?\s?(?:position|program|opening|student)s?"
-    r"|m\ssc\s(?:position|program|student)s?"
+    # Only vacancy nouns follow the degree word. "ph d student" / "graduate
+    # program" are roster or program text, not offers; they moved to _ENG_ROLE
+    # where they need an action context nearby to count.
+    r"|ph\s?d\s(?:position|opening|scholarship)s?"
+    r"|doctoral\s(?:position|opening)s?"
+    r"|graduate\s(?:position|opening|admission)s?"
+    r"|masters?\s?(?:position|opening)s?"
+    r"|m\ssc\s(?:position)s?"
     r"|openings?(?!\s(?:remarks?|ceremony|address|speech|session|talk|keynote|hours?))"
-    r"|hiring|recruit\w*|vacanc(?:y|ies)"
+    r"|hiring|vacanc(?:y|ies)"
+    # "recruitment agency" is a job board, not a lab vacancy: the old recruit\w*
+    # matched it whole despite the comment above claiming \b prevented it.
+    # "Associate Dean (Recruits)" is RUC-speak for the admissions dean -- a
+    # title, not a vacancy; a bare noun "recruits" right after "dean" is that
+    # title, while "the group recruits PhD students" still matches.
+    r"|recruit(?:ing|ed|ment(?!\s+agenc\w*))|(?<!dean\s)recruits"
     r"|seeking\s(?:a\s)?(?:postdocs?|ph\s?d\sstudents?|phd\sstudents?|graduate\sstudents?|research\sassistants?)"
     r")\b", re.I)
 
@@ -210,12 +219,39 @@ _DEADLINE = re.compile(
     r"\b(?:application\sdeadline|closing\sdate|deadline|apply\sby)\b"
     r"|(截止日期|申请截止|报名截止)", re.I)
 
-_ENG_MEDIUM = re.compile(
-    r"\b(?:visit(?:ing)?\sscholar|internship|summer\s(?:research|school)"
-    r"|research\s(?:fellow|assistant)"  # medium, not high: CVs list these too
-    r"|join\s(?:us|our\s(?:group|lab|team)))\b", re.I)
+# Bare role / roster nouns. "PhD Students: Alice, Bob" (a lab roster) and
+# "Research Assistant, HKUST, 2014-2016" (a CV line) are everyday homepage
+# text, so on their own they prove nothing. They only count as recruiting when
+# an action context sits within ROLE_NEEDS_ACTION chars of the hit -- checked
+# in classify_opportunity(), because a regex alone cannot express "nearby".
+_ENG_ROLE = re.compile(
+    r"\b(?:visit(?:ing)?\sscholar|internships?|summer\s(?:research|school)"
+    r"|research\s(?:fellow|assistant)"
+    r"|ph\s?d\s(?:students?|programs?)"
+    r"|doctoral\s(?:students?|programs?)"
+    r"|graduate\s(?:students?|programs?|school)"
+    r"|masters?\s(?:students?|programs?)"
+    r"|m\ssc\s(?:students?|programs?)"
+    r")\b", re.I)
 
-_CJK_MEDIUM = re.compile(r"(访问学者|实习|夏令营|暑期研究)")
+_CJK_ROLE = re.compile(r"(访问学者|实习|夏令营|暑期研究|博士研究生|硕士研究生)")
+
+# The only soft phrase allowed to stand alone: a nav-level "Join us" is a real,
+# if thin, recruiting pointer and lands in the weak tier.
+_ENG_JOIN = re.compile(r"\bjoin\s(?:us|our\s(?:group|lab|team))\b", re.I)
+
+# Action context that rescues a bare role noun: "We welcome applications for
+# internships" has no vacancy noun, so the internship hit only counts because
+# "welcome applications" is nearby. None of these fire on a roster or a CV line.
+_ENG_ACTION_CTX = re.compile(
+    r"\b(?:hir(?:e|ing)|recruit\w+|seek(?:s|ing)?|welcom\w+|invit\w+|funded|available"
+    r"|offer(?:s|ing)?|join(?:s|ing)?\s(?:us|our|my)|vacanc\w+|position\w*|opportunit\w+|openings?"
+    r"|appl(?:y|ies|ications?|icants?)|admissions?|admits?\s(?:new|ph\s?d|graduate|students))\b", re.I)
+
+_CJK_ACTION_CTX = re.compile(
+    r"(招收|招生|招聘|招募|招新|招录|推免|人才引进|报考|诚聘|诚招|虚位以待|加盟|加入(?:我们|课题组|实验室|团队|项目组)|欢迎|申请|录用|聘用|录取|名额|空缺)")
+
+ROLE_NEEDS_ACTION = 120
 
 _CALL = re.compile(
     r"\b(?:call\sfor\spapers|submission\sopens)\b|(征稿|项目申报|招标)", re.I)
@@ -231,11 +267,15 @@ _CALL = re.compile(
 OPPORTUNITY_PATTERNS = [
     (_ENG_HIGH, "high", "recruiting"),
     (_CJK_HIGH, "high", "recruiting"),
-    (_ENG_MEDIUM, "medium", "recruiting"),
-    (_CJK_MEDIUM, "medium", "recruiting"),
+    (_ENG_JOIN, "medium", "recruiting"),
     (_CALL, "medium", "call"),
     (_DEADLINE, "high", "deadline"),
 ]
+
+# Gated role nouns: deliberately NOT in OPPORTUNITY_PATTERNS. Listed there, a
+# student roster read as "recruiting, confirmed"; they only enter the signal
+# through classify_opportunity()'s action-context gate.
+ROLE_TRIGGER_PATTERNS = (_ENG_ROLE, _CJK_ROLE)
 
 # Role / degree words -> display label. Answers "recruiting *for what*" instead of
 # just "there might be hiring". Matching happens after norm_text() (lowercased,
@@ -269,6 +309,17 @@ def classify_opportunity(text: str) -> dict:
     t = norm_text(text)
     hits = [{"pattern": p.pattern, "priority": pr, "category": cat}
             for p, pr, cat in OPPORTUNITY_PATTERNS if p.search(t)]
+    strong_spans = [(m.start(), m.end())
+                    for p, pr, cat in OPPORTUNITY_PATTERNS
+                    if cat == "recruiting" and pr == "high" for m in p.finditer(t)]
+    # Gate: a bare role noun only counts when an action / vacancy term sits
+    # within ROLE_NEEDS_ACTION chars. "PhD Students: Alice, Bob" and "was a
+    # visiting scholar at MIT" have none nearby, so they stop here.
+    kept = [(p, m) for p in ROLE_TRIGGER_PATTERNS for m in p.finditer(t)
+            if _action_near(t, (m.start(), m.end()))]
+    kept_spans = [m.span() for _p, m in kept]
+    hits += [{"pattern": p.pattern, "priority": "medium", "category": "recruiting"}
+             for p, _m in kept]
     cats = {h["category"] for h in hits}
     # Recruiting wins over a co-occurring call-for-papers / deadline: a page can
     # advertise both, and only the recruiting half is actionable for a reader.
@@ -281,31 +332,32 @@ def classify_opportunity(text: str) -> dict:
     else:
         category = "none"
     priority = "high" if any(h["priority"] == "high" for h in hits) else ("medium" if hits else "low")
-    spans = _recruiting_spans(t)
+    spans = strong_spans + kept_spans
     roles = _roles(t, spans)
-    # confirmed = a concrete role/degree was named; probable = strong hiring word
-    # with no role nearby; weak = only a soft phrase such as a "Join us" nav item,
-    # which is not enough to call the page a vacancy. n/a when not recruiting.
+    # confirmed = an action/vacancy term AND a named role; probable = a strong
+    # word with no role nearby, or a rescued role noun with no vacancy word;
+    # weak = only a soft phrase such as a nav "Join us". n/a when not recruiting.
     if category != "recruiting":
         confidence = "n/a"
-    elif roles:
+    elif strong_spans and roles:
         confidence = "confirmed"
-    elif priority == "high":
+    elif strong_spans or kept:
         confidence = "probable"
     else:
         confidence = "weak"
+    snippets = _snippets(t)
+    for p, m in kept[:2]:
+        snippets.append({"keyword": m.group(0), "priority": "medium", "category": "recruiting",
+                         "context": t[max(0, m.start() - 38):m.end() + 38].strip()})
     return {"is_opportunity": bool(hits), "category": category, "priority": priority,
             "recruiting": category == "recruiting", "confidence": confidence,
-            "roles": roles, "hits": hits[:5], "snippets": _snippets(t)}
+            "roles": roles, "hits": hits[:5], "snippets": snippets[:3]}
 
 
-def _recruiting_spans(t: str) -> list[tuple[int, int]]:
-    spans = []
-    for p, _pr, cat in OPPORTUNITY_PATTERNS:
-        if cat != "recruiting":
-            continue
-        spans += [(m.start(), m.end()) for m in p.finditer(t)]
-    return spans
+def _action_near(t: str, span: tuple[int, int], window: int = ROLE_NEEDS_ACTION) -> bool:
+    s, e = span
+    seg = t[max(0, s - window):e + window]
+    return bool(_ENG_ACTION_CTX.search(seg) or _CJK_ACTION_CTX.search(seg))
 
 
 ROLE_WINDOW = 160
