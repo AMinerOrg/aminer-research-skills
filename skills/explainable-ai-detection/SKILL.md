@@ -1,11 +1,12 @@
 ---
 name: explainable-ai-detection
 name_zh: AI 率可解释性检测
-version: 2.0.0
+version: 1.0.0
 description: >
   [Activation] Checks English passages submitted in chat for AI writing signals (AI 率可解释性检测), or checks and installs DetectorScope locally.
   [Scope] Scores on CPU in an isolated venv. The main agent reviews the evidence in context and returns a read-only report comparing the original and adjusted scores.
   [Routing] For scanned PDFs, extract text with OCR first. This skill does not train models or verify authorship.
+homepage: https://github.com/AMinerOrg/aminer-research-skills/tree/main/skills/explainable-ai-detection
 compatibility: "64-bit Python 3.10–3.12 on Apple Silicon, Linux x86-64 or Windows x64. Initial setup needs internet, about 17 GiB free disk and preferably 24 GiB RAM. Keep the full skill folder including assets/zh.json.gz."
 metadata:
   openclaw:
@@ -52,7 +53,7 @@ python3 -I -u scripts/deploy.py analyze --input passage.txt --job review-01 --la
 python3 -I scripts/review.py review-01
 ```
 
-Each job covers one English passage up to 1,024 model tokens. For longer documents agree on sections and the number of jobs first. Do not truncate, silently restart the budget or average passage scores. Chinese explanations do not validate detection on Chinese input.
+Each job accepts up to 1,023 English passage tokens. The tokenizer adds one `<bos>` token, bringing the model input limit to 1,024 tokens. For longer documents agree on sections and the number of jobs first. Do not truncate, silently restart the budget or average passage scores. Chinese explanations do not validate detection on Chinese input.
 
 ## Review in the main conversation
 

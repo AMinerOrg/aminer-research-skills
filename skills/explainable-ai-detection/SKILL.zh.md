@@ -1,11 +1,12 @@
 ---
 name: explainable-ai-detection
 name_zh: AI 率可解释性检测
-version: 2.0.0
+version: 1.0.0
 description: >
   [激活条件] 用户在会话中提交英文稿件，要求检测 AI 率并解释原因，或检查本机兼容性、安装 DetectorScope。
   [适用场景] 在隔离的 venv 中用 CPU 推理，主模型结合原文复核证据，返回对比原始分数和修正后参考分数的只读报告。
   [路由规则] 扫描版 PDF 先用 OCR 提取文字。本技能不训练模型，也不鉴定作者身份。
+homepage: https://github.com/AMinerOrg/aminer-research-skills/tree/main/skills/explainable-ai-detection
 compatibility: "Apple Silicon、Linux x86-64 或 Windows x64，64 位 Python 3.10 至 3.12。首次安装需联网，预留约 17 GiB 磁盘空间，建议 24 GiB 内存。保留完整目录，包括 assets/zh.json.gz。"
 metadata:
   openclaw:
@@ -52,7 +53,7 @@ python3 -I -u scripts/deploy.py analyze --input passage.txt --job review-01 --la
 python3 -I scripts/review.py review-01
 ```
 
-每个任务处理一段不超过 1,024 个模型词元的英文。长文先约定分段范围和任务数，不截断、不擅自重置预算、不平均各段分数。中文解释不代表模型在中文输入上经过验证。
+每个任务的英文正文最多 1,023 个词元。分词器自动添加 1 个起始词元 `<bos>`，模型输入上限合计 1,024 个词元。长文先约定分段范围和任务数，不截断、不擅自重置预算、不平均各段分数。中文解释不代表模型在中文输入上经过验证。
 
 ## 主会话复核
 

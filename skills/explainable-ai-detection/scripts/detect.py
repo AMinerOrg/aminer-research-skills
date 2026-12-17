@@ -24,7 +24,8 @@ def extract(model, text, lang):
   encoding = detector.extractor.tokenizer(text, truncation=False, return_offsets_mapping=True)
   offsets = encoding['offset_mapping']
   if len(offsets) > 1024:
-    sys.exit(f'{len(offsets)} tokens exceed the 1,024 limit. Agree on sections before splitting.')
+    sys.exit(f'{len(offsets)} tokens including <bos> exceed the 1,024 limit. '
+             'Agree on sections of at most 1,023 passage tokens before splitting.')
   with gzip.open(ASSETS / 'zh.json.gz', 'rt', encoding='utf-8') as stream:
     translations = json.load(stream)
   if set(translations) != set(map(str, detector.feature_table)):
@@ -70,7 +71,7 @@ if __name__ == '__main__':
   except UnicodeDecodeError:
     sys.exit('Extract plain UTF-8 text before running detection.')
   if not passage.strip() or len(passage) > 100000:
-    sys.exit('Provide one non-empty English passage of at most 1,024 tokens.')
+    sys.exit('Provide a non-empty English passage of at most 1,023 tokens.')
   state = extract(model, passage, language)
   job = Path(directory)
   job.mkdir(mode=0o700, parents=True)

@@ -8,7 +8,13 @@ allowed-tools: Read, Write, Bash
 
 ### 1. Pre-flight
 
-Read `${CLAUDE_PLUGIN_ROOT}/SKILL.zh.md` for Chinese requests or `${CLAUDE_PLUGIN_ROOT}/SKILL.md` otherwise. Follow its environment and privacy checks. No additional API key is required.
+Read `${CLAUDE_PLUGIN_ROOT}/SKILL.zh.md` for Chinese requests or `${CLAUDE_PLUGIN_ROOT}/SKILL.md` otherwise. Follow its privacy and environment checks. No additional API key is required. Run the dependency check once:
+
+```bash
+python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/deploy.py" check
+```
+
+If the command fails or reports `INCOMPLETE`, stop and explain the issue. For `NEW` or `READY`, follow the skill's installation or reuse instructions for the requested action.
 
 ### 2. Parse `$ARGUMENTS`
 
@@ -20,13 +26,7 @@ $ARGUMENTS
 
 ### 3. Run
 
-Run the check first:
-
-```bash
-python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/deploy.py" check
-```
-
-For `setup` or `analyze`, use the matching workflow in the skill with absolute paths under `${CLAUDE_PLUGIN_ROOT}/scripts/`. For `analyze`, review every batch from `review.py` yourself until `complete` or `fallback`. Resume an interrupted review from its job directory.
+For `check`, report the pre-flight result without installing. For `setup` or `analyze`, use absolute paths under `${CLAUDE_PLUGIN_ROOT}/scripts/`. For `analyze`, review every batch from `review.py` yourself until `complete` or `fallback`. Resume an interrupted review from its job directory.
 
 ### 4. Present the result
 

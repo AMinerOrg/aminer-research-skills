@@ -96,12 +96,14 @@ ln -s ~/ai-skills/aminer-research-skills/skills/aminer-free-academic ~/.codex/sk
 | `paper-reference-extraction` / `paper-insight-classification` | PyMuPDF（PDF 版面解析） |
 | `baseline-finder` | httpx、openai、pypdf |
 | `related-work-audit` | httpx、openai、pypdf |
-| `explainable-ai-detection` | 脚本在独立 venv 自动安装 CPU 版 PyTorch、Transformers、Hugging Face Hub 和 DetectorScope，无需额外 API Key |
+| `explainable-ai-detection` | 脚本在独立 venv 自动安装 CPU 版 PyTorch、Transformers、Hugging Face Hub、packaging 和 DetectorScope，无需额外 API Key |
 | `search-result-ranker` | jsonschema>=4.18,<5 |
 
 8 个科研工作流技能（`aminer-topic-selection` / `aminer-advisor-selection` / `aminer-paper-deep-reading` / `aminer-paper-writing` / `aminer-experiment-to-paper` / `aminer-thesis-writing` / `aminer-grant-application` / `aminer-patent-tech-intelligence`）只依赖标准库，无需额外安装。
 
 **AI 率可解释性检测（DetectorScope）**：请跳过通用 pip 命令。使用 64 位 Python 3.10 至 3.12，建议 24 GiB 内存，预留 17 GiB 磁盘空间。首次启动需联网下载依赖和约 11.76 GB 模型文件，适用 [Gemma 使用条款](https://ai.google.dev/gemma/terms)。保留完整技能目录，包括 `assets/zh.json.gz`。
+
+`setup` 安装经过测试的 PyTorch、Transformers 和 Hugging Face Hub 版本。复用已有环境时，`check` 按 [requirements.txt](skills/explainable-ai-detection/requirements.txt) 中的版本范围检查。构建 DetectorScope 前，pip 先校验 [Google DeepMind 指定提交](https://github.com/google-deepmind/detectorscope/commit/52ecc87775154b35d4550911de22faad4fc68f40)的源码压缩包 SHA-256。`check` 要求安装后的包版本为 `0.0.1`。
 
 在主会话粘贴英文或附上文件，说「请检测这段英文并复核特征」。也可使用 `/explainable-ai-detection:detectorscope analyze` 并附上稿件。首次检测自动安装；仅检查环境或安装时将 `analyze` 换成 `check` 或 `setup`。检测器在本机运行，主会话模型会读取原文片段。报告含原文，只能阅读；检测新稿请回到会话。详见[中文技能说明](skills/explainable-ai-detection/SKILL.zh.md)。
 

@@ -96,12 +96,14 @@ Skill scripts need `python3`. Most skills use only the standard library; the fol
 | `paper-reference-extraction` / `paper-insight-classification` | PyMuPDF (PDF layout parsing) |
 | `baseline-finder` | httpx, openai, pypdf |
 | `related-work-audit` | httpx, openai, pypdf |
-| `explainable-ai-detection` | The launcher installs CPU PyTorch, Transformers, Hugging Face Hub and DetectorScope in an isolated venv. No additional API key required. |
+| `explainable-ai-detection` | The launcher installs CPU PyTorch, Transformers, Hugging Face Hub, packaging and DetectorScope in an isolated venv. No additional API key required. |
 | `search-result-ranker` | jsonschema>=4.18,<5 |
 
 The eight research-workflow skills (`aminer-topic-selection` / `aminer-advisor-selection` / `aminer-paper-deep-reading` / `aminer-paper-writing` / `aminer-experiment-to-paper` / `aminer-thesis-writing` / `aminer-grant-application` / `aminer-patent-tech-intelligence`) depend on the standard library only — no extra installation needed.
 
 **Explainable AI Text Detection (DetectorScope)**: Skip the generic pip command. Use 64-bit Python 3.10 to 3.12, preferably 24 GiB RAM and 17 GiB of free disk space. First launch requires internet to download dependencies and about 11.76 GB of model files under the [Gemma terms](https://ai.google.dev/gemma/terms). Keep the entire skill directory, including `assets/zh.json.gz`.
+
+`setup` installs tested builds of PyTorch, Transformers and Hugging Face Hub. For existing installations, `check` accepts the ranges in [requirements.txt](skills/explainable-ai-detection/requirements.txt). Pip verifies the SHA-256 of the [Google DeepMind source archive](https://github.com/google-deepmind/detectorscope/commit/52ecc87775154b35d4550911de22faad4fc68f40) before building DetectorScope. `check` expects its installed package version to be `0.0.1`.
 
 Paste English text or attach a file in chat and ask “Check this passage and review its AI writing features,” or use `/explainable-ai-detection:detectorscope analyze` with your passage. The first analysis includes setup. Replace `analyze` with `check` or `setup` for compatibility or installation alone. The detector runs locally and the main model reads excerpts in chat. The read-only report contains the passage. Submit new work in chat. See the [skill instructions](skills/explainable-ai-detection/SKILL.md).
 

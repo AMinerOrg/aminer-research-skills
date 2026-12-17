@@ -16,7 +16,8 @@ SKILL = Path(__file__).resolve().parents[1]
 ASSETS = SKILL / 'assets'
 MANIFEST = json.loads((ASSETS / 'manifest.json').read_text(encoding='utf-8'))
 RECORD = Path.home() / '.detectorscope-cpu.json'
-DEPS = ['torch==2.8.0', 'transformers==4.57.6', 'huggingface-hub==0.36.2']
+REQUIREMENTS = SKILL / 'requirements.txt'
+INSTALL_DEFAULTS = ['torch==2.8.0', 'transformers==4.57.6', 'huggingface-hub==0.36.2']
 GIB = 1024**3
 
 
@@ -78,10 +79,20 @@ def check_dependencies():
   if sys.prefix == sys.base_prefix or not (3, 10) <= sys.version_info[:2] <= (3, 12):
     sys.exit('Expected an isolated Python 3.10 to 3.12 environment.')
   print('venv Python:', platform.python_version())
-  for spec in DEPS + ['detectorscope==0.0.1']:
-    name, expected = spec.split('==')
+  try:
+    from packaging.requirements import Requirement
+  except ImportError:
+    print('Missing dependency: packaging')
+    sys.exit(2)
+  for line in REQUIREMENTS.read_text(encoding='utf-8').splitlines():
+    if not line.strip() or line.lstrip().startswith('#'):
+      continue
+    spec = Requirement(line)
+    # The pinned source archive has no version specifier in its URL requirement.
+    if spec.name == 'detectorscope':
+      spec = Requirement('detectorscope==0.0.1')
     try:
-      if version(name).split('+')[0] == expected:
+      if version(spec.name) in spec.specifier:
         continue
     except PackageNotFoundError:
       pass
@@ -175,9 +186,9 @@ def install(root, python, env):
   pip = run + ['-m', 'pip', '--isolated', '--disable-pip-version-check', '--no-cache-dir',
                'install', '--no-input']
   if sys.platform != 'darwin':
-    subprocess.run(pip + ['--index-url', 'https://download.pytorch.org/whl/cpu', DEPS[0]],
+    subprocess.run(pip + ['--index-url', 'https://download.pytorch.org/whl/cpu', INSTALL_DEFAULTS[0]],
                    check=True, env=env)
-  subprocess.run(pip + DEPS + ['-r', str(SKILL / 'requirements.txt')], check=True, env=env)
+  subprocess.run(pip + INSTALL_DEFAULTS + ['-r', str(REQUIREMENTS)], check=True, env=env)
   subprocess.run(run + ['-m', 'pip', 'check'], check=True, env=env)
 
 
