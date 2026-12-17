@@ -95,7 +95,7 @@ The other 22 skills run in a local agent (Claude Code, Codex, OpenClaw, and othe
 
 **Explainable AI Text Detection** · [Examples and details →](SKILLS.en.md#explainable-ai-text-detection)
 
-- [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.md): Start a bilingual editor on the local CPU. Paste English text to see which features affect the AI score and where they activate. No API key required.
+- [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.md): Submit English text in chat. After local CPU inference, the main agent reviews the evidence and returns a read-only report comparing the original and adjusted scores. No additional API key required.
 
 **Citation checking** · [Examples and details →](SKILLS.en.md#citation-checking)
 

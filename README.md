@@ -95,7 +95,7 @@
 
 **AI 率可解释性检测** · [示例与详情 →](SKILLS.md#ai-率可解释性检测)
 
-- [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.zh.md)：在本机用 CPU 启动双语检测页，粘贴英文即可查看影响 AI 检测分数的特征及其在原文中的位置，无需 API Key
+- [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.zh.md)：在主会话提交英文稿件。本机 CPU 检测后，主模型逐条复核特征，返回对照原始分数与修正参考分的只读报告，无需额外 API Key
 
 **引用核查** · [示例与详情 →](SKILLS.md#引用核查)
 

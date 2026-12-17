@@ -96,14 +96,16 @@ ln -s ~/ai-skills/aminer-research-skills/skills/aminer-free-academic ~/.codex/sk
 | `paper-reference-extraction` / `paper-insight-classification` | PyMuPDF（PDF 版面解析） |
 | `baseline-finder` | httpx、openai、pypdf |
 | `related-work-audit` | httpx、openai、pypdf |
-| `explainable-ai-detection` | 启动脚本在独立 venv 自动安装 CPU 版 PyTorch、Transformers、Hugging Face Hub、FastAPI、Uvicorn 和 DetectorScope，无需 API Key |
+| `explainable-ai-detection` | 脚本在独立 venv 自动安装 CPU 版 PyTorch、Transformers、Hugging Face Hub 和 DetectorScope，无需额外 API Key |
 | `search-result-ranker` | jsonschema>=4.18,<5 |
 
 8 个科研工作流技能（`aminer-topic-selection` / `aminer-advisor-selection` / `aminer-paper-deep-reading` / `aminer-paper-writing` / `aminer-experiment-to-paper` / `aminer-thesis-writing` / `aminer-grant-application` / `aminer-patent-tech-intelligence`）只依赖标准库，无需额外安装。
 
 **AI 率可解释性检测（DetectorScope）**：请跳过通用 pip 命令。使用 64 位 Python 3.10 至 3.12，建议 24 GiB 内存，预留 17 GiB 磁盘空间。首次启动需联网下载依赖和约 11.76 GB 模型文件，适用 [Gemma 使用条款](https://ai.google.dev/gemma/terms)。保留完整技能目录，包括 `assets/zh.json.gz`。
 
-在本机对 Agent 说「用 CPU 部署 DetectorScope 并启动检测页」，或安装插件后执行 `/explainable-ai-detection:detectorscope start`。在部署电脑的浏览器打开返回的地址，粘贴英文并点击「开始检测」。将 `start` 换成 `check` 可仅检查环境，换成 `stop` 可停止服务并保留模型。终端命令见[中文技能说明](skills/explainable-ai-detection/SKILL.zh.md)。
+在主会话粘贴英文或附上文件，说「请检测这段英文并复核特征」。也可使用 `/explainable-ai-detection:detectorscope analyze` 并附上稿件。首次检测自动安装；仅检查环境或安装时将 `analyze` 换成 `check` 或 `setup`。检测器在本机运行，主会话模型会读取原文片段。报告含原文，只能阅读；检测新稿请回到会话。详见[中文技能说明](skills/explainable-ai-detection/SKILL.zh.md)。
+
+同一台电脑、同一系统账户下，新会话会复用已有 venv 和模型，包括自定义安装目录。`~/.detectorscope-cpu.json` 仅保存安装路径和模型文件指纹。若旧版自定义安装未被识别，告知 Agent 一次原路径即可。检测本身不会下载缺失文件。彻底卸载时，先备份报告，再一并删除该记录和专用安装目录。
 
 其他需要手动安装依赖的技能可使用：
 

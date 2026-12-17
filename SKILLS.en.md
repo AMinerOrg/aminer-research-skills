@@ -117,13 +117,13 @@
 
 | Skill | Purpose | Triggers | Token | Status |
 | --- | --- | --- | --- | --- |
-| [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.md) | Score English text on the local CPU and see which features affect the score and where they activate in a bilingual editor | "explain the AI score for my abstract", "set up DetectorScope locally" | No API key; internet required for initial setup | Beta |
+| [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.md) | Submit English text in chat for local CPU scoring and contextual review by the main agent. Get a read-only report comparing both scores | "explain the AI score for my abstract", "set up DetectorScope locally" | No additional API key; internet required for initial setup | Beta |
 
 **Example prompts**:
 
-- Explainable AI Text Detection (`explainable-ai-detection`): Start the local editor so I can paste an English abstract and see which features raise or lower the AI score.
+- Explainable AI Text Detection (`explainable-ai-detection`): Check the attached English abstract, review the evidence and compare the original and adjusted scores.
 
-The score applies to the whole passage. It does not measure the percentage of words written by AI or establish authorship.
+The adjusted score simulates removing clear mismatches and is uncalibrated. Neither score measures the percentage of words written by AI or establishes authorship.
 
 ## Citation checking
 

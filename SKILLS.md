@@ -117,13 +117,13 @@
 
 | 技能 | 用途 | 触发词 | Token | 状态 |
 | --- | --- | --- | --- | --- |
-| [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.zh.md) | 在本机用 CPU 检测英文稿件的 AI 率，在双语页面查看哪些特征影响了分数及其在原文中的位置 | 「检测英文摘要的 AI 率并解释原因」「本机部署 DetectorScope」 | 无需 API Key；首次安装需联网 | Beta |
+| [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.zh.md) | 在主会话提交英文稿件，本机 CPU 检测，主模型结合原文复核特征，生成双分对照的只读报告 | 「检测英文摘要的 AI 率并解释原因」「本机部署 DetectorScope」 | 无需额外 API Key；首次安装需联网 | Beta |
 
 **示例提示词**：
 
-- AI 率可解释性检测（`explainable-ai-detection`）：帮我在本机启动检测页，我想粘贴一段英文摘要，看看哪些特征提高或降低了 AI 率。
+- AI 率可解释性检测（`explainable-ai-detection`）：请检测附件中的英文摘要，逐条复核特征并对比修正前后的分数。
 
-「AI 率」是模型对整段文本的检测分数，不代表 AI 撰写的字数占比，也不能证明作者身份。
+修正参考分模拟移除明显错配特征后的变化，未经校准。两项分数均不代表 AI 撰写的字数占比，也不能证明作者身份。
 
 ## 引用核查
 
