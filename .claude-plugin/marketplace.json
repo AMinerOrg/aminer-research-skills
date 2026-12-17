@@ -194,6 +194,12 @@
       "description": "学者动态雷达：以人为锚点做增量追踪（新增成果、跨源去重、首见与发表日区分），并识别课题组是否在招人（招人/征稿/仅截止日期三分，带岗位与置信度）",
       "source": "./skills/talent-radar",
       "strict": false
+    },
+    {
+      "name": "explainable-ai-detection",
+      "description": "AI 率可解释性检测：在本机用 CPU 运行 DetectorScope，查看哪些特征提高或降低了检测分数，并在英文原文中定位这些特征",
+      "source": "./skills/explainable-ai-detection",
+      "strict": false
     }
   ]
 }

@@ -96,9 +96,16 @@ Skill scripts need `python3`. Most skills use only the standard library; the fol
 | `paper-reference-extraction` / `paper-insight-classification` | PyMuPDF (PDF layout parsing) |
 | `baseline-finder` | httpx, openai, pypdf |
 | `related-work-audit` | httpx, openai, pypdf |
+| `explainable-ai-detection` | The launcher installs CPU PyTorch, Transformers, Hugging Face Hub, FastAPI, Uvicorn and DetectorScope in an isolated venv. No API key required. |
 | `search-result-ranker` | jsonschema>=4.18,<5 |
 
 The eight research-workflow skills (`aminer-topic-selection` / `aminer-advisor-selection` / `aminer-paper-deep-reading` / `aminer-paper-writing` / `aminer-experiment-to-paper` / `aminer-thesis-writing` / `aminer-grant-application` / `aminer-patent-tech-intelligence`) depend on the standard library only — no extra installation needed.
+
+**Explainable AI Text Detection (DetectorScope)**: Skip the generic pip command. Use 64-bit Python 3.10 to 3.12, preferably 24 GiB RAM and 17 GiB of free disk space. First launch requires internet to download dependencies and about 11.76 GB of model files under the [Gemma terms](https://ai.google.dev/gemma/terms). Keep the entire skill directory, including `assets/zh.json.gz`.
+
+Ask your local agent to “Set up DetectorScope on CPU and start the editor,” or run `/explainable-ai-detection:detectorscope start` after installing the plugin. Open the returned address in a browser on that computer, paste English text and click **Analyze**. Replace `start` with `check` to check compatibility only, or `stop` to shut down and keep the model. See the [skill instructions](skills/explainable-ai-detection/SKILL.md) for terminal commands.
+
+For other skills that require manual dependency installation, use:
 
 ```bash
 python3 -m pip install -r skills/<skill-name>/requirements.txt

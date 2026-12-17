@@ -3,7 +3,7 @@
   <p>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
     <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.16.0-0969da"></a>
-    <a href="SKILLS.md"><img alt="Skills" src="https://img.shields.io/badge/skills-31-0ea5e9"></a>
+    <a href="SKILLS.md"><img alt="Skills" src="https://img.shields.io/badge/skills-32-0ea5e9"></a>
     <a href="INSTALL.md"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-111827"></a>
     <a href="README.en.md"><img alt="Language" src="https://img.shields.io/badge/language-中文%20%7C%20English-1f6feb"></a>
   </p>
@@ -62,7 +62,7 @@
 
 ## 本地技能
 
-其余 21 个技能安装到本地 Agent（Claude Code、Codex、OpenClaw 等）使用，安装见下方[快速安装](#快速安装)。点击类别后的链接查看完整说明与示例提示词。
+其余 22 个技能安装到本地 Agent（Claude Code、Codex、OpenClaw 等）使用，安装见下方[快速安装](#快速安装)。点击类别后的链接查看完整说明与示例提示词。
 
 **检索与发现** · [示例与详情 →](SKILLS.md#检索与发现)
 
@@ -93,6 +93,10 @@
 - [`baseline-finder`](skills/baseline-finder/SKILL.md)：核查论文是否遗漏应当比较的实验基线
 - [`related-work-audit`](skills/related-work-audit/SKILL.md)：核查论文可能遗漏的重要相关工作
 
+**AI 率可解释性检测** · [示例与详情 →](SKILLS.md#ai-率可解释性检测)
+
+- [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.zh.md)：在本机用 CPU 启动双语检测页，粘贴英文即可查看影响 AI 检测分数的特征及其在原文中的位置，无需 API Key
+
 **引用核查** · [示例与详情 →](SKILLS.md#引用核查)
 
 - [`pdf-citation-verifier`](skills/pdf-citation-verifier/SKILL.zh.md)：核验论文 PDF 的参考文献是否真实存在
@@ -120,7 +124,7 @@ Claude Code 用户也可以用插件方式安装，会同时注册技能自带�
 /plugin install aminer-free-academic@aminer-research-skills
 ```
 
-**2. 配置 Token**：在 [AMiner 控制台](https://www.aminer.cn/open/board?tab=control)生成 Token，并在 Agent 的运行环境中配置：
+**2. 按需配置 Token**：如果[技能目录](SKILLS.md)标明需要 AMiner Token，请在 [AMiner 控制台](https://www.aminer.cn/open/board?tab=control)生成并在 Agent 的运行环境中配置：
 
 ```bash
 export AMINER_API_KEY="<YOUR_TOKEN>"
