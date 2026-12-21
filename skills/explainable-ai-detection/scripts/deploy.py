@@ -113,7 +113,7 @@ def check(root, python):
   if sys.maxsize <= 2**32 or host not in {
       ('Darwin', 'arm64'), ('Windows', 'amd64'), ('Linux', 'x86_64')}:
     sys.exit('Use Apple Silicon, Linux x86-64 or Windows x64 with native Python.')
-  for file in ('assets/zh.json.gz', 'assets/report.html', 'scripts/detect.py',
+  for file in ('assets/zh.json.gz', 'assets/report.html', 'assets/report.js', 'scripts/detect.py',
                'scripts/review.py', 'requirements.txt'):
     if not (SKILL / file).is_file():
       sys.exit(f'Missing {file}. Install the complete skill folder before downloading the model.')
@@ -226,7 +226,7 @@ def main():
   parser.add_argument('--root', type=Path, help='Override the remembered installation directory')
   parser.add_argument('--input', type=Path, help='UTF-8 passage for analysis')
   parser.add_argument('--job', type=Path, help='New private review directory')
-  parser.add_argument('--lang', choices=['en', 'zh'], default='en', help='Report language')
+  parser.add_argument('--lang', choices=['en', 'zh'], default='en', help='Initial report language')
   args = parser.parse_args()
   if args.action == '_deps':
     check_dependencies()

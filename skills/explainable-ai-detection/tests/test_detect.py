@@ -35,11 +35,14 @@ class DetectionTest(unittest.TestCase):
     self.assertEqual(result.returncode, 0, result.stderr)
     state = json.loads((self.job / 'state.json').read_text(encoding='utf-8'))
     self.assertEqual(state['tokens'], 1024)
+    self.assertTrue(any(len(f['spans']) > 3 for f in state['features'].values()))
+    self.assertTrue(any(f['title'] != f['description'] for f in state['features'].values()))
     batch = json.loads(subprocess.check_output([sys.executable, '-I', SCRIPTS / 'review.py', self.job]))
     self.assertEqual(batch['status'], 'review')
     self.assertEqual(set(batch['choose_tau']), {'0.60', '0.65', '0.70', '0.75', '0.85'})
     self.assertTrue(batch['features'])
     for feature in batch['features'].values():
+      self.assertLessEqual(len(feature['peaks']), 3)
       self.assertTrue(feature['description'])
       self.assertRegex(feature['peaks'][0], r'【( The| rain| fell|\.)】')
 

@@ -46,7 +46,7 @@ python3 -I scripts/deploy.py check
 python3 -I -u scripts/deploy.py setup
 ```
 
-仅要求安装时，报告安装目录后结束。检测时将用户提交的原文原样保存为私有 UTF-8 文件。每段使用安装目录和技能目录之外的新任务目录。`analyze` 只在本机离线运行，一次提取供五档共用。替换示例路径，英文报告使用 `--lang en`。
+仅要求安装时，报告安装目录后结束。检测时将用户提交的原文原样保存为私有 UTF-8 文件。每段使用安装目录和技能目录之外的新任务目录。`analyze` 只在本机离线运行，一次提取供五档共用。替换示例路径，用 `--lang zh` 或 `--lang en` 设置双语报告的初始语言。
 
 ```bash
 python3 -I -u scripts/deploy.py analyze --input passage.txt --job review-01 --lang zh
@@ -66,10 +66,10 @@ python3 -I scripts/review.py review-01
 - C：证据不足或有歧义，隐藏说明但保留分数贡献。
 - D：所有提供的峰值上下文都明显不符，仅从修正分中移除带符号的贡献。不确定时选 C。
 
-为当前批次写 UTF-8 JSON 文件。照抄 `batch`，每个待审 ID 写一次 `[等级, 位置序号, 用报告语言写的简短理由]`，只有首批提供 `tau` 和 `why`。以下仅示意格式，不能套用评级：
+为当前批次写 UTF-8 JSON 文件。照抄 `batch`，每个待审 ID 写一次 `[等级, 位置序号, 理由]`，只有首批提供 `tau` 和 `why`。每条理由和 `why` 都用简体中文（`zh`）和英文（`en`）简述同一判断，引用原文时保留原样。以下仅示意格式，不能套用评级：
 
 ```json
-{"batch":"<batch>","tau":"0.65","why":"两侧说明均与原文相符。","grades":{"123":["A",1,"此处确为右圆括号。"]}}
+{"batch":"<batch>","tau":"0.65","why":{"zh":"两侧说明均与原文相符。","en":"Both descriptions match the passage."},"grades":{"123":["A",1,{"zh":"此处确为右圆括号。","en":"The token is the closing parenthesis."}]}}
 ```
 
 ```bash
@@ -80,11 +80,13 @@ python3 -I scripts/review.py review-01 --submit decisions.json
 
 ## 交付
 
-只有出现 `complete` 或 `fallback` 才把静态 `report.html` 作为附件发回会话。简述同一档的两套分数、回退情况和证据局限。修正分是假设移除错配贡献后的实验性参考值，未经概率校准。两者都不能证明作者身份，也不代表 AI 撰写的字数占比。报告含原文，仅私下交付，不分享工作文件。交付后清理自己创建的临时副本，保留用户原件。
+只有出现 `complete` 或 `fallback` 才把单文件 `report.html` 作为附件发回会话。右上角可离线切换中英文，原文不变。报告有特征时，提示用户点击特征卡片即可在原文中高亮对应位置。复核理由只针对注明的复核位置，其他高亮仅表示模型触发。如果附件预览不支持交互，请用浏览器打开文件。
+
+简述同一档的两套分数、回退情况和证据局限。修正分是假设移除错配贡献后的实验性参考值，未经概率校准。两者都不能证明作者身份，也不代表 AI 撰写的字数占比。报告含原文，仅私下交付，不分享工作文件。交付后清理自己创建的临时副本，保留用户原件。
 
 ## 文件说明
 
 - `commands/detectorscope.md`：Claude Code 插件命令。
 - `scripts/deploy.py` 和 `requirements.txt`：环境检查和隔离安装。
-- `scripts/detect.py`：离线 CPU 推理。`scripts/review.py` 和 `assets/report.html`：控制复核预算、按带符号贡献修正分数、生成只读报告。
+- `scripts/detect.py`：离线 CPU 推理。`scripts/review.py`：控制复核预算、按带符号贡献修正分数，并将 `assets/report.js` 嵌入 `assets/report.html`，生成可定位特征的只读报告。
 - `assets/manifest.json`：固定[模型版本](https://huggingface.co/liamdugan/detector-scope/tree/9baaff9e2d1cdb79cafa90cdb27811b847e69dae)。`assets/zh.json.gz` 按特征 ID 收录该版本的 65,471 条特征简述及关键词译文，不适用于其他模型。Liam Dugan 等人发布的原说明与简体中文译文均采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。

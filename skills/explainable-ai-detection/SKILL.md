@@ -46,7 +46,7 @@ The launcher remembers the verified directory and model fingerprint in `~/.detec
 python3 -I -u scripts/deploy.py setup
 ```
 
-For installation alone, report the directory and stop. For detection, save the passage verbatim as a private UTF-8 file. Use a new job directory per passage outside the installation and skill. `analyze` runs offline and extracts once for all five heads. Replace the example paths. Use `--lang zh` for a Chinese report.
+For installation alone, report the directory and stop. For detection, save the passage verbatim as a private UTF-8 file. Use a new job directory per passage outside the installation and skill. `analyze` runs offline and extracts once for all five heads. Replace the example paths. Set the bilingual report's initial language with `--lang en` or `--lang zh`.
 
 ```bash
 python3 -I -u scripts/deploy.py analyze --input passage.txt --job review-01 --lang en
@@ -66,10 +66,10 @@ For each unique ID inspect the marked spans, whole words and surrounding text at
 - C: insufficient or ambiguous evidence. Hide the explanation but retain its contribution.
 - D: clearly contradicted by the context at all supplied peaks. Exclude its signed contribution only from the adjusted score. If unsure, use C.
 
-Write a UTF-8 JSON file for the current batch. Copy `batch`, include every requested ID once as `[grade, location, short reason in the report language]`, and include `tau` and `why` only in the first batch. Example shape, not default grades:
+Write a UTF-8 JSON file for the current batch. Copy `batch`, include every requested ID once as `[grade, location, reason]`, and include `tau` and `why` only in the first batch. For each reason and `why`, give the same brief explanation in Simplified Chinese (`zh`) and English (`en`). Keep quoted passage text verbatim. Example shape, not default grades:
 
 ```json
-{"batch":"<batch>","tau":"0.65","why":"Both descriptions match the passage.","grades":{"123":["A",1,"The token is the closing parenthesis."]}}
+{"batch":"<batch>","tau":"0.65","why":{"zh":"两侧说明均与原文相符。","en":"Both descriptions match the passage."},"grades":{"123":["A",1,{"zh":"此处确为右圆括号。","en":"The token is the closing parenthesis."}]}}
 ```
 
 ```bash
@@ -80,11 +80,13 @@ Repeat only for newly printed batches. Running without `--submit` resumes the pe
 
 ## Deliver
 
-Only after `complete` or `fallback`, attach the static `report.html` to the conversation. Summarize both scores from the same head, any fallback and evidence limitations. The adjusted score is an experimental counterfactual, not a calibrated probability or proof of authorship. Neither score measures the fraction of AI-written words. The report contains the passage. Keep it private; do not share working files. Remove temporary copies you created after delivery, not the user's originals.
+Only after `complete` or `fallback`, attach the self-contained `report.html` to the conversation. The top-right language switch works offline and leaves the passage unchanged. When features are available, explain that selecting a card highlights the corresponding locations in the passage. The review reason refers to the marked review location, not every activation. If the preview blocks interaction, open the file in a browser.
+
+Summarize both scores from the same head, any fallback and evidence limitations. The adjusted score is an experimental counterfactual, not a calibrated probability or proof of authorship. Neither score measures the fraction of AI-written words. The report contains the passage. Keep it private; do not share working files. Remove temporary copies you created after delivery, not the user's originals.
 
 ## File map
 
 - `commands/detectorscope.md`: Claude Code plugin command.
 - `scripts/deploy.py` and `requirements.txt`: environment checks and isolated installation.
-- `scripts/detect.py`: offline CPU inference. `scripts/review.py` and `assets/report.html`: bounded review, signed adjustment and read-only report.
+- `scripts/detect.py`: offline CPU inference. `scripts/review.py`: bounded review and signed adjustment. It embeds `assets/report.js` in `assets/report.html` for read-only feature navigation.
 - `assets/manifest.json`: pinned [model revision](https://huggingface.co/liamdugan/detector-scope/tree/9baaff9e2d1cdb79cafa90cdb27811b847e69dae). `assets/zh.json.gz` translates 65,471 feature descriptions and keywords by ID for this revision only. Original descriptions by Liam Dugan et al. and the Simplified Chinese translation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

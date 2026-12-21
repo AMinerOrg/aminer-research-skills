@@ -47,11 +47,29 @@ class ReviewTest(unittest.TestCase):
     return result
 
   def decisions(self, batch, grade='A'):
-    grades = {i: [grade, 2, 'B <button>'] for i in batch['features']}
+    grades = {i: [grade, 2, {'en': 'B <button>', 'zh': '字母 B'}] for i in batch['features']}
     reply = {'batch': batch['batch'], 'grades': grades}
     if 'choose_tau' in batch:
-      reply.update(tau='0.65', why='Supports both sides.')
+      reply.update(tau='0.65', why={'en': 'Supports both sides.', 'zh': '两侧均有依据。'})
     return reply
+
+  def test_bilingual_review_requires_both_languages_and_escapes_alternate_text(self):
+    first = self.start({'1': 1}, {'2': -1})
+    reply = self.decisions(first)
+    self.review(reply | {'why': {'zh': '仅中文'}}, invalid=True)
+    reply['grades']['1'][2]['en'] = '  '
+    self.review(reply, invalid=True)
+    self.assertEqual(self.review(), first)
+    reply['grades']['1'][2] = {'en': 'Letter B', 'zh': '字母 "B" <script>'}
+    reply['grades']['2'] = ['D', 1, {'zh': '错配', 'en': 'Mismatch'}]
+    self.review(reply)
+    html = self.report.read_text(encoding='utf-8')
+    self.assertIn('<html lang="en">', html)
+    self.assertIn('data-other="Title 1">letter</span>', html)
+    self.assertIn('data-other="字母 &quot;B&quot; &lt;script&gt;">Letter B</span>', html)
+    self.assertIn('data-other="错配">Mismatch</span>', html)
+    self.assertIn('data-other="两侧均有依据。">Supports both sides.</span>', html)
+    self.assertEqual(html.count('<script'), 1)
 
   def test_signed_removal_and_short_lists(self):
     first = self.start({'1': 1, '2': 0.8, '3': 0.5}, {'4': -2})
@@ -66,9 +84,28 @@ class ReviewTest(unittest.TestCase):
     html = self.report.read_text(encoding='utf-8')
     self.assertIn('<mark>B</mark>', html)
     self.assertNotIn('Title 2', html)
-    self.assertNotRegex(html, r'<(script|button|input|form|textarea|select|a)\b')
+    self.assertNotRegex(html, r'<(input|form|textarea|select|a)\b|contenteditable')
+    self.assertEqual(html.count('<script'), 1)
+    self.assertIn("script-src 'sha256-", html)
     self.assertIn('&lt;script&gt;', html)
+    self.assertIn('&lt;button&gt;', html)
+    self.assertEqual(html.count('data-spans='), 1)
+    self.assertIn('data-id="3"', html)
     self.assertEqual(self.review(), result)
+
+  def test_review_limits_peaks_but_report_maps_every_distinct_location(self):
+    self.start({'1': 1}, {})
+    path = self.job / 'state.json'
+    state = json.loads(path.read_text())
+    state['text'] = '📚 A B C D'
+    state['features']['1']['spans'] = [[8, 9], [6, 7], [2, 3], [4, 5], [2, 3]]
+    path.write_text(json.dumps(state))
+    first = self.review()
+    self.assertEqual(len(first['features']['1']['peaks']), 3)
+    self.review(self.decisions(first))
+    html = self.report.read_text(encoding='utf-8')
+    self.assertIn('<mark>C</mark>', html)
+    self.assertIn('data-spans="[[2, 3], [4, 5], [6, 7], [8, 9]]" data-focus="2"', html)
 
   def test_resume_and_reject_skipped_replayed_or_changed_batches(self):
     first = self.start({'1': 1, '2': 0.5}, {'3': -1})

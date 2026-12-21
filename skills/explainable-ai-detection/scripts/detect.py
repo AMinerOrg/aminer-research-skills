@@ -52,8 +52,8 @@ def extract(model, text, lang):
           continue
         features[fid] = {
             'description': feature.description,
-            'title': translations[fid][0] if lang == 'zh' else feature.description,
-            'spans': spans[:3],
+            'title': translations[fid][0],
+            'spans': spans,
         }
       head['ai' if feature.importance > 0 else 'human'][fid] = feature.importance
     if head['ai'] or head['human']:
