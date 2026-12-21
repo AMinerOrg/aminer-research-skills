@@ -2,7 +2,7 @@
 
 [← Back to README](README.en.md) · [中文](SKILLS.md)
 
-`skills/` currently contains the following 31 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
+`skills/` currently contains the following 32 triggerable skills. Click a skill name for the full skill definition. The first 8 are research workflow skills, available online in the AMiner web app; the rest target local agents and are grouped by research stage.
 
 **Contents**:
 
@@ -11,6 +11,7 @@
 - [Reading and organizing](#reading-and-organizing)
 - [Research reports](#research-reports)
 - [Manuscript coverage checks](#manuscript-coverage-checks)
+- [Explainable AI Text Detection](#explainable-ai-text-detection)
 - [Citation checking](#citation-checking)
 - [Workflow support](#workflow-support)
 - [Choosing between similar skills](#choosing-between-similar-skills)
@@ -112,6 +113,18 @@
 - Check experimental baseline coverage (`baseline-finder`): Check whether this paper may be missing direct experimental baselines, and separate evidence-backed comparisons from leads that need author verification.
 - Check related-work coverage (`related-work-audit`): Check a paper for missing task, method, dataset, or evaluation precedents and explain each manuscript-specific relationship.
 
+## Explainable AI Text Detection
+
+| Skill | Purpose | Triggers | Token | Status |
+| --- | --- | --- | --- | --- |
+| [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.md) | Submit English text in chat for local CPU scoring and contextual review by the main agent. Get a read-only report comparing both scores | "explain the AI score for my abstract", "set up DetectorScope locally" | No additional API key; internet required for initial setup | Beta |
+
+**Example prompts**:
+
+- Explainable AI Text Detection (`explainable-ai-detection`): Check the attached English abstract, review the evidence and compare the original and adjusted scores.
+
+The adjusted score simulates removing clear mismatches and is uncalibrated. Neither score measures the percentage of words written by AI or establishes authorship.
+
 ## Citation checking
 
 | Skill | Purpose | Triggers | Token | Status |
@@ -153,6 +166,7 @@
 | How much a paper adds beyond its cited references (insight gain) | `paper-insight-classification` | `citation-faithfulness` (it checks whether a citation is supported by its source) |
 | Audit potentially missing direct experimental baselines | `baseline-finder` | `aminer-deep-search` (it gathers candidate papers; it does not assess baseline coverage) |
 | Audit potentially missing related work in a specific manuscript | `related-work-audit` | `aminer-deep-search` (it gathers papers; it does not compare them with the manuscript bibliography) |
+| Analyze an English passage's AI score and features locally | `explainable-ai-detection` | `aminer-pdf-ocr` (extracts text from PDFs; run OCR first for scans) |
 | Rank, filter, and deduplicate candidates already retrieved | `search-result-ranker` | `aminer-deep-search` (collects the candidate papers first) |
 | Save and reuse project execution experience | `experience-to-skill` | `search-result-ranker` (organizes search results) |
 | Convert a PDF to full-text Markdown | `aminer-pdf-ocr` | `aminer-exp-extraction` (only when the input is already Markdown) |

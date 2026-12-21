@@ -1,0 +1,6 @@
+# check accepts these ranges. setup selects tested CPU builds in an isolated venv.
+torch>=2.8,<3
+transformers>=4.57.6,<5
+huggingface-hub>=0.36.2,<1
+packaging>=20
+detectorscope @ https://codeload.github.com/google-deepmind/detectorscope/zip/52ecc87775154b35d4550911de22faad4fc68f40#sha256=e5cf27b6304f4974d9a00d94038cbc68de8453400b1a7c79c38cf2e5657fa08f

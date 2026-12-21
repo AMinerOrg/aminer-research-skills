@@ -2,7 +2,7 @@
 
 [← 返回 README](README.md) · [English](SKILLS.en.md)
 
-当前 `skills/` 下包含以下 31 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
+当前 `skills/` 下包含以下 32 个可触发技能。点击技能名查看完整技能定义。前 8 个为科研工作流技能，在 AMiner 网页版在线可用；其余面向本地 Agent，按科研阶段分组。
 
 **目录**：
 
@@ -11,6 +11,7 @@
 - [阅读与整理](#阅读与整理)
 - [调研报告](#调研报告)
 - [稿件覆盖核查](#稿件覆盖核查)
+- [AI 率可解释性检测](#ai-率可解释性检测)
 - [引用核查](#引用核查)
 - [工作流辅助](#工作流辅助)
 - [易混技能如何选择](#易混技能如何选择)
@@ -112,6 +113,18 @@
 - 检查实验基线覆盖（`baseline-finder`）：检查这篇论文的实验部分是否可能遗漏直接实验基线，并区分有证据支持的比较项与待作者核实的候选。
 - 核查相关工作覆盖（`related-work-audit`）：检查这篇论文可能遗漏的方法、任务、数据集或评测先例，并说明与稿件的具体关系。
 
+## AI 率可解释性检测
+
+| 技能 | 用途 | 触发词 | Token | 状态 |
+| --- | --- | --- | --- | --- |
+| [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.zh.md) | 在主会话提交英文稿件，本机 CPU 检测，主模型结合原文复核特征，生成双分对照的只读报告 | 「检测英文摘要的 AI 率并解释原因」「本机部署 DetectorScope」 | 无需额外 API Key；首次安装需联网 | Beta |
+
+**示例提示词**：
+
+- AI 率可解释性检测（`explainable-ai-detection`）：请检测附件中的英文摘要，逐条复核特征并对比修正前后的分数。
+
+修正参考分模拟移除明显错配特征后的变化，未经校准。两项分数均不代表 AI 撰写的字数占比，也不能证明作者身份。
+
 ## 引用核查
 
 | 技能 | 用途 | 触发词 | Token | 状态 |
@@ -153,6 +166,7 @@
 | 评估论文相对被引文献多讲了什么（洞察增量） | `paper-insight-classification` | `citation-faithfulness`（它判断引用是否被原文支持） |
 | 核查论文是否可能遗漏直接实验基线 | `baseline-finder` | `aminer-deep-search`（它收集候选论文，不评估基线覆盖） |
 | 核查特定稿件可能遗漏的相关工作 | `related-work-audit` | `aminer-deep-search`（它收集候选论文，不核查稿件书目） |
+| 在本机分析英文段落的 AI 检测分数和特征 | `explainable-ai-detection` | `aminer-pdf-ocr`（仅用于从 PDF 提取文字，扫描件需先做 OCR） |
 | 对已经取得的候选排序、筛选和去重 | `search-result-ranker` | `aminer-deep-search`（用于先收集候选论文） |
 | 保存和复用项目中的执行经验 | `experience-to-skill` | `search-result-ranker`（用于整理检索结果） |
 | 将 PDF 转换为全文 Markdown | `aminer-pdf-ocr` | `aminer-exp-extraction`（输入已是 Markdown 时才用） |

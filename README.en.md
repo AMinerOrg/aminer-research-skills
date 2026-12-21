@@ -3,7 +3,7 @@
   <p>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
     <a href=".claude-plugin/marketplace.json"><img alt="Version" src="https://img.shields.io/badge/version-1.16.0-0969da"></a>
-    <a href="SKILLS.en.md"><img alt="Skills" src="https://img.shields.io/badge/skills-31-0ea5e9"></a>
+    <a href="SKILLS.en.md"><img alt="Skills" src="https://img.shields.io/badge/skills-32-0ea5e9"></a>
     <a href="INSTALL.en.md"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20OpenClaw-111827"></a>
     <a href="README.md"><img alt="Language" src="https://img.shields.io/badge/language-English%20%7C%20中文-1f6feb"></a>
   </p>
@@ -62,7 +62,7 @@ The following 8 skills can be used directly in the AMiner web app: click the but
 
 ## Local skills
 
-The other 21 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
+The other 22 skills run in a local agent (Claude Code, Codex, OpenClaw, and others); see [Quick install](#quick-install) below. Follow the link after each category for full details and example prompts.
 
 **Search and discovery** · [Examples and details →](SKILLS.en.md#search-and-discovery)
 
@@ -93,6 +93,10 @@ The other 21 skills run in a local agent (Claude Code, Codex, OpenClaw, and othe
 - [`baseline-finder`](skills/baseline-finder/SKILL.md): Check whether a paper misses baselines it should compare against
 - [`related-work-audit`](skills/related-work-audit/SKILL.md): Check a paper for potentially missing related work
 
+**Explainable AI Text Detection** · [Examples and details →](SKILLS.en.md#explainable-ai-text-detection)
+
+- [`explainable-ai-detection`](skills/explainable-ai-detection/SKILL.md): Submit English text in chat. After local CPU inference, the main agent reviews the evidence and returns a read-only report comparing the original and adjusted scores. No additional API key required.
+
 **Citation checking** · [Examples and details →](SKILLS.en.md#citation-checking)
 
 - [`pdf-citation-verifier`](skills/pdf-citation-verifier/SKILL.md): Verify that the references in a paper PDF actually exist
@@ -120,7 +124,7 @@ Claude Code users can also install as plugins, which also registers each skill's
 /plugin install aminer-free-academic@aminer-research-skills
 ```
 
-**2. Configure the token**: generate one in the [AMiner Console](https://www.aminer.cn/open/board?tab=control) and set it in the agent's environment:
+**2. Configure the token when required**: if the [Skill Catalog](SKILLS.en.md) lists an AMiner token as a requirement, generate one in the [AMiner Console](https://www.aminer.cn/open/board?tab=control) and set it in the agent's environment:
 
 ```bash
 export AMINER_API_KEY="<YOUR_TOKEN>"
